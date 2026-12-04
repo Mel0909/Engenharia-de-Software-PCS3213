@@ -15684,6 +15684,867 @@
       </div>
       <!-- ================= END MODULE: TESTE DE SOFTWARE ================= -->
 
+      <!-- ================= MODULE: PROVA P3 2019 · LAVANDERIA ================= -->
+      <div class="module-page" data-module="prova-p3-2019" id="page-prova-p3-2019">
+
+        <div class="page-subnav">
+          <div class="page-subnav-inner">
+            <span class="psn-title">P3 · Prova 2019 · Lavanderia</span>
+            <div class="navlinks">
+              <button class="navlink" data-target="q19-prova">Modo prova</button>
+              <button class="navlink" data-target="q19-enunciado">Enunciado</button>
+              <button class="navlink" data-target="q19-q11">Q1.1 Classes</button>
+              <button class="navlink" data-target="q19-q12">Q1.2 Diagrama</button>
+              <button class="navlink" data-target="q19-q13">Q1.3 Tabela</button>
+              <button class="navlink" data-target="q19-q2">Q2 Sequência</button>
+              <button class="navlink" data-target="q19-q3">Q3 Estados</button>
+              <button class="navlink" data-target="q19-erros">Armadilhas</button>
+              <button class="navlink" data-target="q19-nota">Nota</button>
+              <button class="navlink" data-target="q19-quiz">Quiz</button>
+            </div>
+          </div>
+        </div>
+
+        <header class="hero" id="q19-hero">
+          <div class="wrap hero-grid">
+            <div>
+              <div class="eyebrow">P3 · Prova resolvida · 25/06/2019</div>
+              <h1>3ª Prova de 2019: <em>Sistema de Gerência da Lavanderia</em></h1>
+              <p class="lede">Uma prova inteira sobre <strong style="color:var(--ink)">um único caso de uso</strong>, Registrar pedido: as classes que ele usa, o diagrama de classes, as responsabilidades, o diagrama de sequência e o DTE da classe com estados. A solução é a dos comentários da professora — que avisam: "não é gabarito; é uma alternativa possível".</p>
+              <div class="hero-meta">
+                <span><strong>Data</strong> 25/06/2019</span>
+                <span><strong>Total</strong> 10 pontos</span>
+                <span><strong>Caso de uso</strong> Registrar pedido</span>
+              </div>
+            </div>
+            <div>
+              <div class="hero-card">
+                <div class="hp-titlebar">
+                  <span class="hp-dot r"></span><span class="hp-dot y"></span><span class="hp-dot g"></span>
+                  <span class="hp-label">provaP3_2019.abrir()</span>
+                </div>
+                <div class="src-list">
+                  <div class="src-item"><span class="uc-badge">1.1</span> conjunto de classes adequado? <span style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--amber);">1 pt</span></div>
+                  <div class="src-item"><span class="uc-badge">1.2</span> diagrama de classes <span style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--amber);">2 pt</span></div>
+                  <div class="src-item"><span class="uc-badge">1.3</span> responsabilidades e atributos <span style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--amber);">2 pt</span></div>
+                  <div class="src-item"><span class="uc-badge in">Q2</span> diagrama de sequência <span style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--amber);">4 pt</span></div>
+                  <div class="src-item"><span class="uc-badge">Q3</span> classe com DTE e seus estados <span style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--amber);">1 pt</span></div>
+                </div>
+                <div class="src-out">40% da nota está no diagrama de sequência</div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- ============ MODO PROVA ============ -->
+        <section class="section" id="q19-prova">
+          <div class="wrap">
+            <div class="eyebrow">Antes de começar</div>
+            <h2 class="reveal">Modo prova</h2>
+            <p class="intro reveal">Os comentários não trazem a duração; o cronômetro usa 1h40 só como referência de ritmo, como nos módulos das provas P1. Escreva as respostas nas caixas, depois revele a solução e marque a autocorreção de cada questão.</p>
+            <div class="pv-exambar reveal">
+              <div>
+                <div class="pv-clock" id="q19Clock">1:40:00</div>
+                <div class="pv-clock-sub" id="q19ClockSub">cronômetro parado</div>
+              </div>
+              <div>
+                <div class="pv-progress-lab"><span>Autocorreção preenchida</span><span><strong id="q19ProgTxt">0</strong> / <span id="q19ProgTot">0</span> critérios</span></div>
+                <div class="pv-progress"><i id="q19ProgBar"></i></div>
+                <div class="pv-progress-lab" style="margin:8px 0 0;"><span>Nota parcial</span><span><strong id="q19ProgNota">0,0</strong> / 10,0</span></div>
+              </div>
+              <div class="pv-clockbtns">
+                <button class="tab active" id="q19Start">Iniciar</button>
+                <button class="tab" id="q19Pause">Pausar</button>
+                <button class="tab" id="q19Reset">Zerar</button>
+              </div>
+            </div>
+            <div class="def-grid reveal" style="margin-top:28px;">
+              <div class="def-card"><span class="dc-k">Valores</span><h3>Questão 1: 5 · Questão 2: 4 · Questão 3: 1</h3><p>A questão 1 tem três itens (1 + 2 + 2 pontos). Tudo gira em torno do caso de uso <strong style="color:var(--ink)">Registrar pedido</strong>, cuja descrição vem no fim do enunciado.</p></div>
+              <div class="def-card"><span class="dc-k">Como ler a solução</span><h3>"Não é gabarito"</h3><p>Os comentários dizem que a solução é uma alternativa possível e que cada prova foi corrigida individualmente. O que mais vale estudar são os comentários sobre os erros da turma.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ ENUNCIADO ============ -->
+        <section class="section alt" id="q19-enunciado">
+          <div class="wrap">
+            <div class="eyebrow">Descrição do sistema</div>
+            <h2 class="reveal">A lavanderia e o caso de uso Registrar pedido</h2>
+            <div class="compare reveal">
+              <div class="compare-card a">
+                <h3>O enunciado, resumido</h3>
+                <ul>
+                  <li>O cliente, ao ser cadastrado, recebe um <strong style="color:var(--ink)">cartão de identificação</strong>. São registrados nome, RG, CPF e telefone, pelo menos. Só depois do cadastro a pessoa vira cliente.</li>
+                  <li>No balcão, a <strong style="color:var(--ink)">recepcionista</strong> cadastra o pedido: passa o cartão e informa os tipos de peça e as quantidades.</li>
+                  <li>O sistema calcula o valor total, estima a data de devolução, apresenta o pedido (data e hora, cliente, roupas com quantidade e preço unitário, total, previsão) e <strong style="color:var(--ink)">imprime o comprovante</strong>.</li>
+                  <li>O cliente consulta o estado do pedido pelo site, informando o CPF. Os estados — <strong style="color:var(--ink)">recebido, lavando, passando, pronto e entregue</strong>, pelo menos — são registrados pelos funcionários a cada tratamento.</li>
+                  <li>Na retirada, a recepcionista passa o cartão, escolhe o pedido e registra a retirada (dados usados para análise de eficiência).</li>
+                  <li>Funcionários consultam clientes, pedidos e preços por tipo de peça e mantêm os cadastros. O gerente pede relatórios diários, semanais ou mensais.</li>
+                </ul>
+              </div>
+              <div class="compare-card b">
+                <h3>Descrição do caso de uso</h3>
+                <p style="color:var(--ink-soft);margin:0 0 8px;"><strong style="color:var(--ink)">Registrar pedido</strong> — cria o pedido com os dados das roupas entregues. <strong style="color:var(--ink)">Ator</strong>: recepcionista. <strong style="color:var(--ink)">Pré-condição</strong>: recepcionista autenticada.</p>
+                <ol style="color:var(--ink-soft);margin:0;padding-left:20px;font-size:14.5px;">
+                  <li>Recepcionista solicita registro de pedido.</li>
+                  <li>Sistema pede os dados do cliente.</li>
+                  <li>Recepcionista passa o cartão do cliente na leitora.</li>
+                  <li>Sistema apresenta tipos de roupa e pede o preenchimento (tipos e quantidades).</li>
+                  <li>Recepcionista preenche o pedido e confirma.</li>
+                  <li>Sistema calcula o total, estima o prazo e apresenta o pedido.</li>
+                  <li>Sistema imprime o comprovante.</li>
+                </ol>
+                <p style="color:var(--ink-soft);margin:10px 0 0;font-size:14.5px;"><strong style="color:var(--ink)">Extensão</strong> (passo 3): cliente sem cartão → recepcionista informa o CPF, sistema verifica o cadastro e vai ao passo 4; se não houver cadastro, desvia para <em>Cadastrar cliente</em>.</p>
+                <div class="verdict">pós-condição: pedido registrado e comprovante impresso</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Q1.1 ============ -->
+        <section class="section" id="q19-q11">
+          <div class="wrap">
+            <div class="pv-qhead reveal"><span class="pv-qnum">Questão 1.1</span><span class="pv-pts">1 ponto</span></div>
+            <h2 class="reveal">O conjunto de classes está adequado?</h2>
+            <p class="intro reveal">"Analisar o caso de uso Registrar pedido e considerar as classes <strong style="color:var(--ink)">Pedido, ItemPedido, Cliente, TipoRoupa, Comprovante</strong>. Verificar se o conjunto está adequado e complete se julgar necessário."</p>
+            <div class="pv-try reveal">
+              <span class="pv-try-lab">Sua resposta · tente antes de abrir</span>
+              <p class="pv-ask">O conjunto basta? Falta alguma classe? Justifique.</p>
+              <textarea placeholder="O conjunto está / não está adequado porque..."></textarea>
+              <div class="pv-try-foot"><span>a justificativa vale tanto quanto a conclusão</span><span>~8 min</span></div>
+            </div>
+            <h3 class="reveal" style="font-family:var(--display);font-size:18px;margin:36px 0 10px;">Treino · entra no diagrama de classes?</h3>
+            <div class="cls-box reveal">
+              <div class="cls-counter" id="q19ClCounter">Candidato 1 de 9</div>
+              <div class="cls-stmt" id="q19ClStmt">—</div>
+              <div class="cls-opts" id="q19ClOpts">
+                <button class="tab" data-q19cl="S">Entra</button>
+                <button class="tab" data-q19cl="N">Não entra</button>
+              </div>
+              <div class="cls-feedback" id="q19ClFeedback">Escolha uma opção para ver a justificativa.</div>
+              <div class="cls-score" id="q19ClScore">Acertos: <strong>0</strong> / 0</div>
+              <div style="margin-top:16px;"><button class="sim-btn ghost" id="q19ClReset" style="margin-left:0">Reiniciar</button></div>
+            </div>
+            <div class="qa-card reveal" style="margin-top:28px;">
+              <span class="qlabel">Solução comentada</span>
+              <p class="q">Q1.1 — o conjunto de classes</p>
+              <button class="qa-toggle">Revelar resposta</button>
+              <div class="qa-answer">
+                <div class="verdict">Adequado — nenhuma classe foi acrescentada</div>
+                <p>As cinco classes bastam para o diagrama de classes de Registrar pedido. Mas a resposta precisa dizer <strong style="color:var(--ink)">por quê</strong>: "o conjunto parece adequado" não é resposta correta.</p>
+                <ul style="color:var(--ink-soft);">
+                  <li><strong style="color:var(--ink)">ItemPedido</strong> não aparece no texto do caso de uso, mas, como em provas e exercícios anteriores, é a classe que fornece os itens de um pedido.</li>
+                  <li><strong style="color:var(--ink)">TipoRoupa</strong> guarda os tipos que a lavanderia aceita lavar (camisa, terno, lençol…).</li>
+                  <li>Classes de <strong style="color:var(--ink)">interface com o usuário e de controle</strong> não precisam aparecer no diagrama de classes.</li>
+                  <li><strong style="color:var(--ink)">Sistema não é classe</strong>: o sistema é composto pelas classes. <strong style="color:var(--ink)">Recepcionista</strong> só seria classe se representasse o ator.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="pv-rub reveal" data-rq="1.1" style="margin-top:28px;"></div>
+          </div>
+        </section>
+
+        <!-- ============ Q1.2 ============ -->
+        <section class="section alt" id="q19-q12">
+          <div class="wrap">
+            <div class="pv-qhead reveal"><span class="pv-qnum">Questão 1.2</span><span class="pv-pts">2 pontos</span></div>
+            <h2 class="reveal">O diagrama de classes</h2>
+            <p class="intro reveal">"Elaborar o Diagrama de Classes do sistema, considerando todas as classes (as fornecidas e as identificadas no item 1)." Como nada foi acrescentado, ficam só as cinco.</p>
+            <div class="pv-try reveal">
+              <span class="pv-try-lab">Sua resposta · tente antes de abrir</span>
+              <p class="pv-ask">Liste as associações com nome e multiplicidade.</p>
+              <textarea placeholder="Cliente 1 —faz— 0..* Pedido&#10;..."></textarea>
+              <div class="pv-try-foot"><span>nome em toda associação</span><span>~15 min</span></div>
+            </div>
+            <div class="qa-card reveal" style="margin-top:28px;">
+              <span class="qlabel">Solução comentada</span>
+              <p class="q">Q1.2 — diagrama de classes</p>
+              <button class="qa-toggle">Revelar resposta</button>
+              <div class="qa-answer">
+                <div class="ad-wrap" style="margin-top:14px;"><svg class="cd-svg" id="q19Cd" viewBox="0 0 900 360" role="img" aria-label="Diagrama de classes da lavanderia: Cliente faz Pedido, Pedido é composto de ItemPedido, ItemPedido é de um TipoRoupa, Comprovante é classe de controle">
+<g class="cd-cls"><rect x="30" y="40" width="190" height="92" rx="4"/><line x1="30" y1="68" x2="220" y2="68"/><text class="cn" x="125" y="59" text-anchor="middle">Cliente</text><text class="cf" x="42" y="88">nome</text><text class="cf" x="42" y="103">RG</text><text class="cf" x="42" y="118">CPF, telefone</text></g>
+<g class="cd-cls"><rect x="345" y="40" width="210" height="92" rx="4"/><line x1="345" y1="68" x2="555" y2="68"/><text class="cn" x="450" y="59" text-anchor="middle">Pedido</text><text class="cf" x="357" y="88">idPedido</text><text class="cf" x="357" y="103">data/hora da geração</text><text class="cf" x="357" y="118">data/hora previstas e reais</text></g>
+<g class="cd-cls"><rect x="680" y="40" width="190" height="78" rx="4"/><line x1="680" y1="68" x2="870" y2="68"/><text class="cn" x="775" y="59" text-anchor="middle">ItemPedido</text><text class="cf" x="692" y="88">idItemPedido</text><text class="cf" x="692" y="103">quantidade</text></g>
+<g class="cd-cls"><rect x="680" y="236" width="190" height="64" rx="4"/><line x1="680" y1="264" x2="870" y2="264"/><text class="cn" x="775" y="255" text-anchor="middle">TipoRoupa</text><text class="cf" x="692" y="284">idTipoRoupa</text></g>
+<g class="cd-cls amber"><rect x="345" y="236" width="210" height="78" rx="4"/><line x1="345" y1="264" x2="555" y2="264"/><text class="cn" x="450" y="255" text-anchor="middle">Comprovante</text><text class="cf" x="357" y="284">«controle»</text><text class="cf" x="357" y="299">variáveis locais</text></g>
+<path class="cd-link" d="M220 86 L345 86"/><text class="cd-assoc" x="282" y="78" text-anchor="middle">faz ▸</text><text class="cd-mult" x="228" y="102">1</text><text class="cd-mult" x="337" y="102" text-anchor="end">0..*</text>
+<path class="cd-link" d="M571 79 L680 79"/><path class="cd-dia filled" d="M555 79 L563 74 L571 79 L563 84 Z"/><text class="cd-assoc" x="625" y="71" text-anchor="middle">contém</text><text class="cd-mult" x="577" y="96">1</text><text class="cd-mult" x="672" y="96" text-anchor="end">1..*</text>
+<path class="cd-link" d="M775 118 L775 236"/><text class="cd-assoc" x="785" y="180">é de ▾</text><text class="cd-mult" x="783" y="134">0..*</text><text class="cd-mult" x="783" y="230">1</text>
+<path class="cd-link dash" d="M450 236 L450 140"/><path d="M445 148 L450 138 L455 148" fill="none" stroke="var(--ink-faint)" stroke-width="1.5"/><text class="cd-note" x="460" y="196">usa os dados do pedido</text>
+</svg></div>
+                <ul style="color:var(--ink-soft);margin-top:14px;">
+                  <li><strong style="color:var(--ink)">Cliente — Pedido</strong>: um cliente pode ter vários pedidos ou nenhum; um pedido é de um cliente.</li>
+                  <li><strong style="color:var(--ink)">Pedido — ItemPedido</strong>: composição (um pedido é composto de vários itens) <em>ou</em> associação simples, com um pedido tendo vários itens e cada item sendo de um pedido.</li>
+                  <li><strong style="color:var(--ink)">ItemPedido — TipoRoupa</strong>: cada item é de um tipo de roupa; um tipo descreve vários itens de diversos pedidos.</li>
+                  <li><strong style="color:var(--ink)">Comprovante</strong>: classe de controle que recebe os dados necessários e gera o comprovante. A seta tracejada é uma ilustração deste guia.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="def-grid reveal" style="margin-top:24px;">
+              <div class="def-card"><span class="tag">Comentário de correção</span><h3>Nomeie as associações</h3><p>"É muito importante colocar o nome das associações no diagrama." E se você acrescentou classes em 1.1, elas <strong style="color:var(--ink)">têm</strong> que aparecer aqui.</p></div>
+              <div class="def-card"><span class="tag">Comentário de correção</span><h3>Na dúvida, associação</h3><p>Quem não domina agregação ou composição deve usar associação. E vários guardaram o comprovante como dado — não precisa: os dados do pedido já estão armazenados.</p></div>
+            </div>
+            <div class="pv-rub reveal" data-rq="1.2" style="margin-top:28px;"></div>
+          </div>
+        </section>
+
+        <!-- ============ Q1.3 ============ -->
+        <section class="section" id="q19-q13">
+          <div class="wrap">
+            <div class="pv-qhead reveal"><span class="pv-qnum">Questão 1.3</span><span class="pv-pts">2 pontos</span></div>
+            <h2 class="reveal">Responsabilidades e atributos</h2>
+            <p class="intro reveal">"Descrever as responsabilidades e definir os principais atributos das classes usando a Tabela 1."</p>
+            <div class="pv-try reveal">
+              <span class="pv-try-lab">Sua resposta · tente antes de abrir</span>
+              <p class="pv-ask">Uma linha por classe: responsabilidade e atributos principais.</p>
+              <textarea placeholder="Pedido · representa ... · idPedido, ..."></textarea>
+              <div class="pv-try-foot"><span>atributo de associação não entra na tabela</span><span>~12 min</span></div>
+            </div>
+            <div class="qa-card reveal" style="margin-top:28px;">
+              <span class="qlabel">Solução comentada</span>
+              <p class="q">Tabela 1 — descrição das classes</p>
+              <button class="qa-toggle">Revelar resposta</button>
+              <div class="qa-answer">
+                <div class="uctab-wrap" style="margin-top:14px;">
+                  <table class="datatab">
+                    <thead><tr><th>Classe</th><th>Responsabilidade</th><th>Atributos</th></tr></thead>
+                    <tbody>
+                      <tr><td>Pedido</td><td>Representa os pedidos dos clientes.</td><td>idPedido, data e hora da geração, data e hora previstas, data e hora reais</td></tr>
+                      <tr><td>ItemPedido</td><td>Representa um item de pedido.</td><td>idItemPedido, quantidade</td></tr>
+                      <tr><td>Cliente</td><td>Representa os clientes.</td><td>nome, RG, CPF, telefone</td></tr>
+                      <tr><td>TipoRoupa</td><td>Representa os tipos de roupa que a lavanderia lava.</td><td>idTipoRoupa</td></tr>
+                      <tr><td>Comprovante</td><td>Classe de controle que gera um comprovante a partir dos dados recebidos.</td><td>variáveis locais necessárias para gerar o comprovante</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p style="margin-top:14px;">Os atributos que correspondem às associações (por exemplo, o cliente de um pedido) <strong style="color:var(--ink)">não</strong> foram para a tabela: as associações já estão no diagrama.</p>
+              </div>
+            </div>
+            <div class="pv-rub reveal" data-rq="1.3" style="margin-top:28px;"></div>
+          </div>
+        </section>
+
+        <!-- ============ Q2 ============ -->
+        <section class="section alt" id="q19-q2">
+          <div class="wrap">
+            <div class="pv-qhead reveal"><span class="pv-qnum">Questão 2</span><span class="pv-pts">4 pontos</span></div>
+            <h2 class="reveal">O diagrama de sequência de Registrar pedido</h2>
+            <p class="intro reveal">"Quais classes seriam necessárias, além das consideradas na 1ª Questão, para o Diagrama de Sequência? Elaborar o diagrama do caso de uso Registrar pedido, considerando as extensões."</p>
+            <div class="pv-try reveal">
+              <span class="pv-try-lab">Sua resposta · tente antes de abrir</span>
+              <p class="pv-ask">Que classe falta? Depois, liste as mensagens em ordem.</p>
+              <textarea placeholder="Falta a classe ... &#10;1. ... → ... : registrarPedido()"></textarea>
+              <div class="pv-try-foot"><span>não esqueça a extensão do cliente sem cadastro</span><span>~35 min</span></div>
+            </div>
+            <div class="callout cyan reveal">
+              <div class="eyebrow">A classe que falta</div>
+              <p>As classes da Tabela 1 <strong>mais a classe de controle</strong> do caso de uso, que recebe e fornece os dados para a classe de interface com o usuário. A interface pode ou não ser representada — na solução ela foi omitida, como recomendado nas aulas. Se for representada: o ator fala com a Interface, a Interface fala com o Controle, e o Controle comanda as demais classes.</p>
+            </div>
+            <div class="ad-wrap reveal" style="margin-top:24px;">
+              <svg class="seq-svg" id="q19SeqSvg" viewBox="0 0 960 896" role="img" aria-label="Diagrama de sequência de Registrar pedido da lavanderia" style="min-width:760px;">
+<g class="seq-box act"><rect x="22" y="40" width="96" height="44" rx="4" style="stroke-dasharray:5 4"/><text x="70" y="61" text-anchor="middle">Interface</text><text class="sb-st" x="70" y="75" text-anchor="middle">não representada</text></g>
+<line class="seq-life" x1="70" y1="84" x2="70" y2="888"/>
+<g class="seq-box ctr"><rect x="162" y="40" width="96" height="44" rx="4"/><text x="210" y="61" text-anchor="middle">:Controle</text><text class="sb-st" x="210" y="75" text-anchor="middle">«controle»</text></g>
+<line class="seq-life" x1="210" y1="84" x2="210" y2="888"/>
+<g class="seq-box ent"><rect x="297" y="40" width="96" height="44" rx="4"/><text x="345" y="61" text-anchor="middle">:Cliente</text><text class="sb-st" x="345" y="75" text-anchor="middle"></text></g>
+<line class="seq-life" x1="345" y1="84" x2="345" y2="888"/>
+<g class="seq-box ent"><rect x="430" y="40" width="100" height="44" rx="4"/><text x="480" y="61" text-anchor="middle">:TipoRoupa</text><text class="sb-st" x="480" y="75" text-anchor="middle"></text></g>
+<line class="seq-life" x1="480" y1="84" x2="480" y2="888"/>
+<g class="seq-box ent"><rect x="567" y="40" width="96" height="44" rx="4"/><text x="615" y="61" text-anchor="middle">:Pedido</text><text class="sb-st" x="615" y="75" text-anchor="middle"></text></g>
+<line class="seq-life" x1="615" y1="84" x2="615" y2="888"/>
+<g class="seq-box ent"><rect x="696" y="40" width="108" height="44" rx="4"/><text x="750" y="61" text-anchor="middle">:ItemPedido</text><text class="sb-st" x="750" y="75" text-anchor="middle"></text></g>
+<line class="seq-life" x1="750" y1="84" x2="750" y2="888"/>
+<g class="seq-box ctr"><rect x="827" y="40" width="116" height="44" rx="4"/><text x="885" y="61" text-anchor="middle">:Comprovante</text><text class="sb-st" x="885" y="75" text-anchor="middle">«controle»</text></g>
+<line class="seq-life" x1="885" y1="84" x2="885" y2="888"/>
+<g class="seq-step" data-seq="1"><line class="seq-arrow" x1="70" y1="154" x2="206" y2="154"/><path class="seq-arrow" d="M198 149 L207 154 L198 159"/><text class="seq-msg" x="78" y="147">1 · registrarPedido()</text></g>
+<g class="seq-step" data-seq="2"><line class="seq-arrow ret" x1="210" y1="190" x2="74" y2="190"/><path class="seq-arrow ret" d="M82 185 L73 190 L82 195"/><text class="seq-msg ret" x="78" y="183">2 · pedir dados do cliente</text></g>
+<g class="seq-step" data-seq="3"><line class="seq-arrow" x1="70" y1="226" x2="206" y2="226"/><path class="seq-arrow" d="M198 221 L207 226 L198 231"/><text class="seq-msg" x="78" y="219">3 · dadosCliente(cpf)</text></g>
+<g class="seq-step" data-seq="4"><line class="seq-arrow" x1="210" y1="262" x2="341" y2="262"/><path class="seq-arrow" d="M333 257 L342 262 L333 267"/><text class="seq-msg" x="218" y="255">4 · buscarCliente(cpf)</text></g>
+<g class="seq-step" data-seq="5"><line class="seq-arrow ret" x1="345" y1="298" x2="214" y2="298"/><path class="seq-arrow ret" d="M222 293 L213 298 L222 303"/><text class="seq-msg ret" x="218" y="291">5 · dados do cliente | não achou</text></g>
+<g class="seq-step" data-seq="6"><g class="seq-frame"><rect x="190" y="316" width="330" height="56"/><path class="fr-tab" d="M190 316 h49 v12 l-7 7 h-42 Z"/><text class="fr-op" x="196" y="329">opt</text><text class="fr-cond" x="247" y="330">[cliente não cadastrado]</text></g><path class="seq-arrow" d="M210 344 h30 v16 h-26"/><path class="seq-arrow" d="M220 355 L211 360 L220 365"/><text class="seq-msg" x="246" y="356">6 · Cadastrar cliente (caso de uso)</text></g>
+<g class="seq-step" data-seq="7"><line class="seq-arrow" x1="210" y1="394" x2="476" y2="394"/><path class="seq-arrow" d="M468 389 L477 394 L468 399"/><text class="seq-msg" x="218" y="387">7 · listarTiposRoupa()</text></g>
+<g class="seq-step" data-seq="8"><line class="seq-arrow ret" x1="480" y1="430" x2="214" y2="430"/><path class="seq-arrow ret" d="M222 425 L213 430 L222 435"/><text class="seq-msg ret" x="218" y="423">8 · tipos de roupa</text></g>
+<g class="seq-step" data-seq="9"><line class="seq-arrow ret" x1="210" y1="466" x2="74" y2="466"/><path class="seq-arrow ret" d="M82 461 L73 466 L82 471"/><text class="seq-msg ret" x="78" y="459">9 · formulário + tipos de roupa</text></g>
+<g class="seq-step" data-seq="10"><line class="seq-arrow" x1="70" y1="502" x2="206" y2="502"/><path class="seq-arrow" d="M198 497 L207 502 L198 507"/><text class="seq-msg" x="78" y="495">10 · dadosPedido(itens)</text></g>
+<g class="seq-step" data-seq="11"><line class="seq-arrow mk" x1="210" y1="538" x2="611" y2="538"/><path class="seq-arrow mk" d="M603 533 L612 538 L603 543"/><text class="seq-msg mk" x="218" y="531">11 · «create» armazenarPedido(dados)</text></g>
+<g class="seq-step" data-seq="12"><g class="seq-frame"><rect x="455" y="550" width="405" height="128"/><path class="fr-tab" d="M455 550 h58 v12 l-7 7 h-51 Z"/><text class="fr-op" x="461" y="563">loop</text><text class="fr-cond" x="521" y="564">[para cada item do pedido]</text></g><line class="seq-arrow" x1="615" y1="592" x2="484" y2="592"/><path class="seq-arrow" d="M492 587 L483 592 L492 597"/><text class="seq-msg" x="488" y="585">12a · obterDados(tipo)</text><line class="seq-arrow ret" x1="480" y1="628" x2="611" y2="628"/><path class="seq-arrow ret" d="M603 623 L612 628 L603 633"/><text class="seq-msg ret" x="488" y="621">preço, prazo</text></g>
+<g class="seq-step" data-seq="13"><line class="seq-arrow mk" x1="615" y1="664" x2="746" y2="664"/><path class="seq-arrow mk" d="M738 659 L747 664 L738 669"/><text class="seq-msg mk" x="623" y="657">12b · «create» criar(tipo, qtd, valorUnit)</text></g>
+<g class="seq-step" data-seq="14"><path class="seq-arrow" d="M615 692 h30 v16 h-26"/><path class="seq-arrow" d="M625 703 L616 708 L625 713"/><text class="seq-msg" x="651" y="704">13 · calcularTotal(), estimarPrazo()</text></g>
+<g class="seq-step" data-seq="15"><line class="seq-arrow ret" x1="615" y1="742" x2="214" y2="742"/><path class="seq-arrow ret" d="M222 737 L213 742 L222 747"/><text class="seq-msg ret" x="218" y="735">14 · dados do pedido</text></g>
+<g class="seq-step" data-seq="16"><line class="seq-arrow ret" x1="210" y1="778" x2="74" y2="778"/><path class="seq-arrow ret" d="M82 773 L73 778 L82 783"/><text class="seq-msg ret" x="78" y="771">15 · dados do pedido</text></g>
+<g class="seq-step" data-seq="17"><line class="seq-arrow" x1="210" y1="814" x2="881" y2="814"/><path class="seq-arrow" d="M873 809 L882 814 L873 819"/><text class="seq-msg" x="218" y="807">16 · gerarComprovante(dadosPedido)</text></g>
+<g class="seq-step" data-seq="18"><line class="seq-arrow ret" x1="885" y1="850" x2="74" y2="850"/><path class="seq-arrow ret" d="M82 845 L73 850 L82 855"/><text class="seq-msg ret" x="78" y="843">17 · comprovante (impressão)</text></g>
+</svg>
+              <div class="seq-readout"><div class="sr-n" id="q19SeqN">passo 0 de 18</div><p class="sr-t" id="q19SeqT">—</p></div>
+              <div class="seq-controls">
+                <button class="sim-btn" id="q19SeqNext">Avançar</button>
+                <button class="sim-btn ghost" id="q19SeqAuto">Rodar tudo</button>
+                <button class="sim-btn ghost" id="q19SeqReset">Reiniciar</button>
+                <div class="seq-dots" id="q19SeqDots"></div>
+              </div>
+            </div>
+            <div class="flow-note reveal">A numeração do desenho segue a descrição dos comentários (15 passos), com o passo 11 dividido em 12a/12b dentro do laço. Os nomes das mensagens são uma escrita possível.</div>
+            <div class="def-grid reveal" style="margin-top:24px;">
+              <div class="def-card"><span class="tag">Comentário de correção</span><h3>Sistema nunca é classe dele mesmo</h3><p>O sistema é constituído por todas as classes que realizam os casos de uso. Uma linha de vida chamada "Sistema" é erro.</p></div>
+              <div class="def-card"><span class="tag">Comentário de correção</span><h3>Sem controle, sem lógica</h3><p>Vários alunos não consideraram a classe de controle — e isso dificulta entender a lógica do diagrama.</p></div>
+            </div>
+            <div class="pv-rub reveal" data-rq="2" style="margin-top:28px;"></div>
+          </div>
+        </section>
+
+        <!-- ============ Q3 ============ -->
+        <section class="section" id="q19-q3">
+          <div class="wrap">
+            <div class="pv-qhead reveal"><span class="pv-qnum">Questão 3</span><span class="pv-pts">1 ponto</span></div>
+            <h2 class="reveal">Qual classe merece um DTE?</h2>
+            <p class="intro reveal">"Para qual classe seria interessante elaborar um Diagrama de Transição de Estados? Quais seriam os estados possíveis dessa classe?"</p>
+            <div class="pv-try reveal">
+              <span class="pv-try-lab">Sua resposta · tente antes de abrir</span>
+              <p class="pv-ask">A classe e os estados.</p>
+              <textarea placeholder="Classe: ...&#10;Estados: ..."></textarea>
+              <div class="pv-try-foot"><span>o enunciado entrega a resposta</span><span>~5 min</span></div>
+            </div>
+            <div class="qa-card reveal" style="margin-top:28px;">
+              <span class="qlabel">Solução comentada</span>
+              <p class="q">Q3 — DTE do Pedido</p>
+              <button class="qa-toggle">Revelar resposta</button>
+              <div class="qa-answer">
+                <div class="verdict">Pedido · recebido, lavando, passando, pronto, entregue</div>
+                <div class="ad-wrap" style="margin-top:14px;"><svg class="dte-svg" id="q19Dte" viewBox="0 0 940 150" role="img" aria-label="Diagrama de transição de estados do Pedido: recebido, lavando, passando, pronto e entregue"><circle class="dte-init" cx="40" cy="80" r="9"/><line class="dte-tr" x1="49" y1="80" x2="98" y2="80"/><path class="dte-tr-head" d="M90 75 L99 80 L90 85 Z"/><text class="dte-lbl" x="74" y="50" text-anchor="middle"><tspan class="ev">registrar pedido</tspan></text><g class="dte-state" data-st="0" tabindex="0"><rect x="100" y="60" width="100" height="40" rx="12"/><text x="150" y="84" text-anchor="middle">Recebido</text></g><line class="dte-tr" x1="200" y1="80" x2="268" y2="80"/><path class="dte-tr-head" d="M260 75 L269 80 L260 85 Z"/><text class="dte-lbl" x="234" y="122" text-anchor="middle"><tspan class="ev">início da lavagem</tspan></text><g class="dte-state" data-st="1" tabindex="0"><rect x="270" y="60" width="100" height="40" rx="12"/><text x="320" y="84" text-anchor="middle">Lavando</text></g><line class="dte-tr" x1="370" y1="80" x2="438" y2="80"/><path class="dte-tr-head" d="M430 75 L439 80 L430 85 Z"/><text class="dte-lbl" x="404" y="50" text-anchor="middle"><tspan class="ev">início de passar</tspan></text><g class="dte-state" data-st="2" tabindex="0"><rect x="440" y="60" width="100" height="40" rx="12"/><text x="490" y="84" text-anchor="middle">Passando</text></g><line class="dte-tr" x1="540" y1="80" x2="608" y2="80"/><path class="dte-tr-head" d="M600 75 L609 80 L600 85 Z"/><text class="dte-lbl" x="574" y="122" text-anchor="middle"><tspan class="ev">roupas empacotadas</tspan></text><g class="dte-state" data-st="3" tabindex="0"><rect x="610" y="60" width="100" height="40" rx="12"/><text x="660" y="84" text-anchor="middle">Pronto</text></g><line class="dte-tr" x1="710" y1="80" x2="778" y2="80"/><path class="dte-tr-head" d="M770 75 L779 80 L770 85 Z"/><text class="dte-lbl" x="744" y="50" text-anchor="middle"><tspan class="ev">retirada registrada</tspan></text><g class="dte-state" data-st="4" tabindex="0"><rect x="780" y="60" width="100" height="40" rx="12"/><text x="830" y="84" text-anchor="middle">Entregue</text></g><line class="dte-tr" x1="880" y1="80" x2="906" y2="80"/><path class="dte-tr-head" d="M900 75 L909 80 L900 85 Z"/><circle class="dte-final-outer" cx="922" cy="80" r="11"/><circle class="dte-final-inner" cx="922" cy="80" r="6"/></svg></div>
+                <div class="pmx-read" id="q19DteT" style="margin-top:12px;">Clique em um estado.</div>
+                <p style="margin-top:12px;">Os estados estão no enunciado. Os nomes dos eventos nas transições são uma leitura deste guia: o enunciado diz que o estado é registrado pelos funcionários a cada tratamento e que a recepcionista registra a retirada.</p>
+              </div>
+            </div>
+            <div class="pv-rub reveal" data-rq="3" style="margin-top:28px;"></div>
+          </div>
+        </section>
+
+        <!-- ============ ARMADILHAS ============ -->
+        <section class="section alt" id="q19-erros">
+          <div class="wrap">
+            <div class="eyebrow">Comentários de correção</div>
+            <h2 class="reveal">As armadilhas desta prova</h2>
+            <div class="def-grid three reveal">
+              <div class="def-card"><span class="dc-k">Q1.1</span><h3>"Parece adequado"</h3><p>Concluir sem justificar não vale. Diga por que cada classe é necessária e por que nenhuma falta.</p></div>
+              <div class="def-card"><span class="dc-k">Q1.1 · Q2</span><h3>Sistema como classe</h3><p>Aparece três vezes nos comentários. O sistema é o conjunto das classes — nunca uma delas.</p></div>
+              <div class="def-card"><span class="dc-k">Q1.1</span><h3>Recepcionista como classe</h3><p>Só se a classe representar o ator. Ator interage com o sistema; não é parte dele.</p></div>
+              <div class="def-card"><span class="dc-k">Q1.2</span><h3>Associação sem nome</h3><p>"Muito importante colocar o nome das associações."</p></div>
+              <div class="def-card"><span class="dc-k">Q1.2</span><h3>Composição sem saber</h3><p>Use associação se não domina agregação e composição — um losango errado custa mais que nenhum.</p></div>
+              <div class="def-card"><span class="dc-k">Q1.2 · Q1.3</span><h3>Comprovante como depósito</h3><p>Ele é controle: recebe os dados e gera o comprovante. Guardar o comprovante duplica os dados do pedido.</p></div>
+              <div class="def-card"><span class="dc-k">Q1.2</span><h3>Classe sumida</h3><p>A classe acrescentada em 1.1 tem que aparecer no diagrama de 1.2.</p></div>
+              <div class="def-card"><span class="dc-k">Q2</span><h3>Sem classe de controle</h3><p>Sem ela, ninguém coordena as classes de entidade e a lógica do diagrama se perde.</p></div>
+              <div class="def-card"><span class="dc-k">Q2</span><h3>Extensões esquecidas</h3><p>A questão pede "considerando as extensões": cliente sem cartão (CPF) e cliente sem cadastro (Cadastrar cliente).</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ NOTA ============ -->
+        <section class="section" id="q19-nota">
+          <div class="wrap">
+            <div class="eyebrow">Fechamento</div>
+            <h2 class="reveal">Sua nota estimada</h2>
+            <p class="intro reveal">Soma das autocorreções marcadas. Os critérios e os pesos dentro de cada questão são deste guia, montados a partir dos comentários de correção — a prova só informa o valor total de cada questão.</p>
+            <div class="pv-final reveal">
+              <div class="pv-bignum" id="q19FinalNum">0,0<small> / 10,0</small></div>
+              <p id="q19FinalMsg">Marque os critérios nas autocorreções de cada questão para montar o diagnóstico.</p>
+              <div class="pv-breakdown" id="q19Breakdown"></div>
+              <div style="margin-top:22px;"><button class="tab" id="q19RubReset">Limpar todas as autocorreções</button></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ QUIZ ============ -->
+        <section class="section alt" id="q19-quiz">
+          <div class="wrap">
+            <div class="eyebrow">Quiz</div>
+            <h2 class="reveal">Certo ou errado?</h2>
+            <div class="cls-box reveal">
+              <div class="cls-counter" id="q19QzCounter">Afirmação 1 de 9</div>
+              <div class="cls-stmt" id="q19QzStmt">—</div>
+              <div class="cls-opts" id="q19QzOpts">
+                <button class="tab" data-q19qz="C">Certo</button>
+                <button class="tab" data-q19qz="E">Errado</button>
+              </div>
+              <div class="cls-feedback" id="q19QzFeedback">Escolha uma opção para ver a justificativa.</div>
+              <div class="cls-score" id="q19QzScore">Acertos: <strong>0</strong> / 0</div>
+              <div style="margin-top:16px;"><button class="sim-btn ghost" id="q19QzReset" style="margin-left:0">Reiniciar</button></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="module-footer">
+          <div class="wrap">
+            <div class="refs">
+              PCS 3213 — Comentários da 3ª Prova, 25/06/2019 · Sistema de Gerência da Lavanderia<br>
+              [1] Solução apresentada nos comentários: "não é gabarito; é uma alternativa possível para o sistema"<br>
+              [2] Módulos P1 · 06–08 (classes), P1 · 10–11 (sequência) e P2 · 01 (estados) deste guia
+            </div>
+            <div class="credit">P3 · Prova 2019 · PCS 3213 Engenharia de Software — EPUSP</div>
+          </div>
+        </div>
+
+      </div>
+      <!-- ================= END MODULE: PROVA P3 2019 ================= -->
+
+      <!-- ================= MODULE: PROVA P3 2025 · CITY TOUR ================= -->
+      <div class="module-page" data-module="prova-p3-2025" id="page-prova-p3-2025">
+
+        <div class="page-subnav">
+          <div class="page-subnav-inner">
+            <span class="psn-title">P3 · Prova 2025 · City Tour</span>
+            <div class="navlinks">
+              <button class="navlink" data-target="q25-prova">Modo prova</button>
+              <button class="navlink" data-target="q25-enunciado">Enunciado</button>
+              <button class="navlink" data-target="q25-q1ficha">Q1 Caso de uso</button>
+              <button class="navlink" data-target="q25-q1tab">Q1 Tabela 1</button>
+              <button class="navlink" data-target="q25-q1seq">Q1 Sequência</button>
+              <button class="navlink" data-target="q25-q2mvc">Q2 MVC</button>
+              <button class="navlink" data-target="q25-q2cam">Q2 Camadas</button>
+              <button class="navlink" data-target="q25-erros">Armadilhas</button>
+              <button class="navlink" data-target="q25-nota">Nota</button>
+              <button class="navlink" data-target="q25-quiz">Quiz</button>
+            </div>
+          </div>
+        </div>
+
+        <header class="hero" id="q25-hero">
+          <div class="wrap hero-grid">
+            <div>
+              <div class="eyebrow">P3 · Prova 2025 · solução proposta</div>
+              <h1>3ª Prova de 2025: <em>Sistema City Tour</em></h1>
+              <p class="lede">O mesmo SCT da 1ª prova de 2025, agora cobrado em projeto: o diagrama de sequência de <strong style="color:var(--ink)">Criar passeio</strong> e a arquitetura MVC e em camadas de <strong style="color:var(--ink)">Cadastrar roteiro</strong>. O arquivo traz só o enunciado — a solução aqui foi montada por este guia, seguindo os roteiros das aulas (construção do diagrama de sequência e o Exercício 6 de arquitetura).</p>
+              <div class="hero-meta">
+                <span><strong>Ano</strong> 2025</span>
+                <span><strong>Sistema</strong> SCT · agência de turismo</span>
+                <span><strong>Externo</strong> IARoteiro</span>
+              </div>
+            </div>
+            <div>
+              <div class="hero-card">
+                <div class="hp-titlebar">
+                  <span class="hp-dot r"></span><span class="hp-dot y"></span><span class="hp-dot g"></span>
+                  <span class="hp-label">provaP3_2025.abrir()</span>
+                </div>
+                <div class="src-list">
+                  <div class="src-item"><span class="uc-badge">1.3</span> Tabela 1 · classes e responsabilidades <span style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--amber);">1,5 pt</span></div>
+                  <div class="src-item"><span class="uc-badge in">1.4</span> diagrama de sequência de Criar passeio <span style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--amber);">3,5 pt</span></div>
+                  <div class="src-item"><span class="uc-badge">2.1</span> Tabela 1 · View, Controller, Model <span style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--amber);">?</span></div>
+                  <div class="src-item"><span class="uc-badge">2.2</span> Tabela 2 · módulos por camada <span style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--amber);">?</span></div>
+                  <div class="src-item"><span class="uc-badge">2.3</span> Figura 1 · arquitetura em camadas <span style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--amber);">?</span></div>
+                </div>
+                <div class="src-out">a questão 2 não traz valor; o guia assume <strong>5 pontos</strong></div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- ============ MODO PROVA ============ -->
+        <section class="section" id="q25-prova">
+          <div class="wrap">
+            <div class="eyebrow">Antes de começar</div>
+            <h2 class="reveal">Modo prova</h2>
+            <p class="intro reveal">Cronômetro de referência em 1h40, como nos outros módulos de prova. Tente cada questão na caixa antes de abrir a solução proposta.</p>
+            <div class="pv-exambar reveal">
+              <div>
+                <div class="pv-clock" id="q25Clock">1:40:00</div>
+                <div class="pv-clock-sub" id="q25ClockSub">cronômetro parado</div>
+              </div>
+              <div>
+                <div class="pv-progress-lab"><span>Autocorreção preenchida</span><span><strong id="q25ProgTxt">0</strong> / <span id="q25ProgTot">0</span> critérios</span></div>
+                <div class="pv-progress"><i id="q25ProgBar"></i></div>
+                <div class="pv-progress-lab" style="margin:8px 0 0;"><span>Nota parcial</span><span><strong id="q25ProgNota">0,0</strong> / 10,0</span></div>
+              </div>
+              <div class="pv-clockbtns">
+                <button class="tab active" id="q25Start">Iniciar</button>
+                <button class="tab" id="q25Pause">Pausar</button>
+                <button class="tab" id="q25Reset">Zerar</button>
+              </div>
+            </div>
+            <div class="def-grid reveal" style="margin-top:28px;">
+              <div class="def-card"><span class="dc-k">Instruções da capa</span><h3>Anote as hipóteses</h3><p>Ler atentamente; respostas claras, organizadas e sem ambiguidades; e <strong style="color:var(--ink)">todas as considerações sobre o enunciado e as hipóteses assumidas devem ser anotadas na prova</strong>. Nesta prova isso pesa: há pelo menos uma inconsistência no enunciado (veja Armadilhas).</p></div>
+              <div class="def-card"><span class="dc-k">Sobre a solução</span><h3>Proposta, não gabarito</h3><p>Não há documento oficial de solução para esta prova. Tabelas, diagramas e critérios de autocorreção abaixo são desta página, construídos com os roteiros das aulas. Divergências justificadas podem estar certas.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ ENUNCIADO ============ -->
+        <section class="section alt" id="q25-enunciado">
+          <div class="wrap">
+            <div class="eyebrow">Contexto</div>
+            <h2 class="reveal">O SCT e os seis casos de uso da prova</h2>
+            <p class="intro reveal">O enunciado repete a descrição da agência de turismo da 1ª prova (veja o módulo P1 · Prova 2025). Resumo do que importa para as duas questões:</p>
+            <div class="def-grid reveal">
+              <div class="def-card"><span class="dc-k">Roteiros</span><h3>Pontos turísticos e de encontro</h3><p>Cada roteiro tem pontos turísticos (identificação, localização, fotos, descrição, duração) e pontos de encontro (hotéis, endereços de fácil acesso). Um ponto pode estar em vários roteiros. A manutenção é dos <strong style="color:var(--ink)">especialistas em turismo</strong>.</p></div>
+              <div class="def-card"><span class="dc-k">Passeios</span><h3>Roteiro + data + recursos</h3><p>O <strong style="color:var(--ink)">gerente de passeios</strong> cria um passeio a partir de um roteiro, com data e horário, alocando veículo, motorista e guia. Só depois o passeio fica liberado para reservas.</p></div>
+            </div>
+            <div class="uctab-wrap reveal" style="margin-top:24px;">
+              <table class="datatab">
+                <thead><tr><th>#</th><th>Caso de uso</th><th>Resumo</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>Cadastrar roteiro</td><td>O especialista seleciona pontos turísticos e de encontro; o sistema pede ao sistema externo <strong>IARoteiro</strong> (IA) que verifique a coerência e gere um itinerário otimizado pela distância.</td></tr>
+                  <tr><td>2</td><td>Criar passeio</td><td>O gerente de passeios cria o passeio a partir de um roteiro, com data e horário, alocando veículo, motorista e guia.</td></tr>
+                  <tr><td>3</td><td>Reservar vagas no passeio</td><td>O cliente reserva vagas, podendo incluir participantes.</td></tr>
+                  <tr><td>4</td><td>Registrar chegada no passeio</td><td>O guia registra o cliente que entra no ponto de encontro.</td></tr>
+                  <tr><td>5</td><td>Registrar saída do passeio</td><td>O guia registra o cliente que sai no ponto de encontro.</td></tr>
+                  <tr><td>6</td><td>Finalizar passeio</td><td>O guia informa o horário de término e os clientes que chegaram ao ponto final.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Q1 FICHA ============ -->
+        <section class="section" id="q25-q1ficha">
+          <div class="wrap">
+            <div class="pv-qhead reveal"><span class="pv-qnum">Questão 1</span><span class="pv-pts">5 pontos</span></div>
+            <h2 class="reveal">O caso de uso Criar passeio</h2>
+            <p class="intro reveal">A prova entrega a descrição detalhada e o diagrama de classes parcial. Pede a Tabela 1 (1,5 pt) e o diagrama de sequência (3,5 pt), seguindo a seção 5 da apostila <em>Construção do Modelo de Interação</em> (módulo P1 · 11 deste guia).</p>
+            <div class="compare reveal">
+              <div class="compare-card a">
+                <h3>Descrição detalhada</h3>
+                <p style="color:var(--ink-soft);margin:0 0 8px;"><strong style="color:var(--ink)">Ator</strong>: Gerente de passeios (GP) · <strong style="color:var(--ink)">Pré-condição</strong>: GP autenticado.</p>
+                <ol style="color:var(--ink-soft);margin:0;padding-left:20px;font-size:14.5px;">
+                  <li>GP solicita a criação de um passeio.</li>
+                  <li>Sistema solicita roteiro, tipos de veículo, motorista e guia.</li>
+                  <li>GP fornece os dados.</li>
+                  <li>Sistema acessa a agenda do roteiro e apresenta a partir da primeira data com vaga (supõe-se que sempre há algum par data/horário).</li>
+                  <li>GP seleciona data e horário de início.</li>
+                  <li>Sistema atualiza a agenda do roteiro e cria um passeio.</li>
+                  <li>Sistema busca um recurso de cada tipo, reserva-os e apresenta-os.</li>
+                  <li>Sistema pede confirmação.</li>
+                  <li>GP confirma os recursos.</li>
+                  <li>Sistema apresenta o passeio criado.</li>
+                </ol>
+                <p style="color:var(--ink-soft);margin:10px 0 0;font-size:14.5px;"><strong style="color:var(--ink)">Extensões</strong>: (1) tipos sem recurso disponível <em>(passo 4)</em> → apresenta os tipos e encerra; (2) GP não confirma <em>(passo 8)</em> → encerra. <strong style="color:var(--ink)">Inclusões</strong>: (preencher).</p>
+              </div>
+              <div class="compare-card b">
+                <h3>Diagrama de classes parcial</h3>
+                <svg class="cd-svg" id="q25Cd" viewBox="0 0 820 380" role="img" aria-label="Diagrama de classes parcial do SCT: Agenda, Roteiro, Passeio, Veículo, Motorista, Guia, Ponto de encontro e Ponto turístico"><g class="cd-cls"><rect x="120" y="20" width="130" height="40" rx="4"/><text class="cn" x="185" y="45" text-anchor="middle">Agenda</text></g><g class="cd-cls"><rect x="120" y="150" width="130" height="40" rx="4"/><text class="cn" x="185" y="175" text-anchor="middle">Roteiro</text></g><g class="cd-cls"><rect x="430" y="150" width="130" height="40" rx="4"/><text class="cn" x="495" y="175" text-anchor="middle">Passeio</text></g><g class="cd-cls"><rect x="430" y="20" width="130" height="40" rx="4"/><text class="cn" x="495" y="45" text-anchor="middle">Veículo</text></g><g class="cd-cls"><rect x="660" y="150" width="130" height="40" rx="4"/><text class="cn" x="725" y="175" text-anchor="middle">Guia</text></g><g class="cd-cls"><rect x="430" y="300" width="130" height="40" rx="4"/><text class="cn" x="495" y="325" text-anchor="middle">Motorista</text></g><g class="cd-cls cyan"><rect x="20" y="300" width="140" height="40" rx="4"/><text class="cn" x="90" y="325" text-anchor="middle">Ponto encontro</text></g><g class="cd-cls cyan"><rect x="200" y="300" width="140" height="40" rx="4"/><text class="cn" x="270" y="325" text-anchor="middle">Ponto turístico</text></g><path class="cd-link" d="M185 60 L185 150"/><text class="cd-mult" x="193" y="76" text-anchor="start">1</text><text class="cd-mult" x="193" y="144" text-anchor="start">1</text><text class="cd-assoc" x="150" y="108" text-anchor="start">tem</text><path class="cd-link" d="M250 170 L430 170"/><text class="cd-mult" x="258" y="164" text-anchor="start">1</text><text class="cd-mult" x="422" y="164" text-anchor="end">1..n</text><text class="cd-assoc" x="340" y="162" text-anchor="middle">tem ▸</text><path class="cd-link" d="M495 60 L495 150"/><text class="cd-mult" x="503" y="76" text-anchor="start">0..1</text><text class="cd-mult" x="503" y="144" text-anchor="start">1</text><text class="cd-assoc" x="460" y="108" text-anchor="start">tem</text><path class="cd-link" d="M560 170 L660 170"/><text class="cd-mult" x="568" y="164" text-anchor="start">1</text><text class="cd-mult" x="652" y="164" text-anchor="end">0..1</text><text class="cd-assoc" x="610" y="162" text-anchor="middle">tem ▸</text><path class="cd-link" d="M495 190 L495 300"/><text class="cd-mult" x="503" y="206" text-anchor="start">1</text><text class="cd-mult" x="503" y="294" text-anchor="start">0..1</text><text class="cd-assoc" x="460" y="248" text-anchor="start">tem</text><path class="cd-link" d="M150 190 L90 300"/><text class="cd-mult" x="150" y="208" text-anchor="start">1..n</text><text class="cd-mult" x="96" y="292" text-anchor="start">1..n</text><text class="cd-assoc" x="88" y="248" text-anchor="start">tem</text><path class="cd-link" d="M220 190 L270 300"/><text class="cd-mult" x="228" y="208" text-anchor="start">1..n</text><text class="cd-mult" x="276" y="292" text-anchor="start">1..n</text><text class="cd-assoc" x="256" y="248" text-anchor="start">tem</text></svg>
+                <div class="verdict">passeio: 1 veículo, 1 motorista e 1 guia (0..1 enquanto não alocados)</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ Q1 TABELA ============ -->
+        <section class="section alt" id="q25-q1tab">
+          <div class="wrap">
+            <div class="pv-qhead reveal"><span class="pv-qnum">Questão 1.3</span><span class="pv-pts">1,5 ponto</span></div>
+            <h2 class="reveal">Tabela 1 · classes participantes e responsabilidades</h2>
+            <p class="intro reveal">Percorra a descrição passo a passo e pergunte, em cada um, que classe guarda o dado ou faz a ação. Os pontos turísticos e de encontro estão no diagrama, mas o caso de uso não mexe com eles.</p>
+            <div class="pv-try reveal">
+              <span class="pv-try-lab">Sua resposta · tente antes de abrir</span>
+              <p class="pv-ask">Nome da classe e responsabilidade, uma por linha.</p>
+              <textarea placeholder="Controlador · ...&#10;Roteiro · ..."></textarea>
+              <div class="pv-try-foot"><span>não esqueça a classe de controle</span><span>~12 min</span></div>
+            </div>
+            <h3 class="reveal" style="font-family:var(--display);font-size:18px;margin:36px 0 10px;">Treino · participa do diagrama de Criar passeio?</h3>
+            <div class="cls-box reveal">
+              <div class="cls-counter" id="q25PcCounter">Candidato 1 de 10</div>
+              <div class="cls-stmt" id="q25PcStmt">—</div>
+              <div class="cls-opts" id="q25PcOpts">
+                <button class="tab" data-q25pc="S">Participa</button>
+                <button class="tab" data-q25pc="N">Não participa</button>
+              </div>
+              <div class="cls-feedback" id="q25PcFeedback">Escolha uma opção para ver a justificativa.</div>
+              <div class="cls-score" id="q25PcScore">Acertos: <strong>0</strong> / 0</div>
+              <div style="margin-top:16px;"><button class="sim-btn ghost" id="q25PcReset" style="margin-left:0">Reiniciar</button></div>
+            </div>
+            <div class="qa-card reveal" style="margin-top:28px;">
+              <span class="qlabel">Solução proposta</span>
+              <p class="q">Tabela 1 — classes e responsabilidade</p>
+              <button class="qa-toggle">Revelar resposta</button>
+              <div class="qa-answer">
+                <div class="uctab-wrap" style="margin-top:14px;">
+                  <table class="datatab">
+                    <thead><tr><th>Nome</th><th>Responsabilidade</th></tr></thead>
+                    <tbody>
+                      <tr><td>Controlador (Criar passeio)</td><td>Classe de controle: recebe os pedidos do GP e coordena as demais classes na ordem do caso de uso.</td></tr>
+                      <tr><td>Roteiro</td><td>Representa os roteiros; identifica o roteiro escolhido e dá acesso à sua agenda.</td></tr>
+                      <tr><td>Agenda</td><td>Guarda os pares (data, horário) do roteiro: informa os disponíveis e registra o escolhido.</td></tr>
+                      <tr><td>Passeio</td><td>Representa um passeio de um roteiro em uma data/horário, com os recursos alocados.</td></tr>
+                      <tr><td>Veículo</td><td>Representa os veículos; busca um disponível do tipo pedido e o reserva.</td></tr>
+                      <tr><td>Motorista</td><td>Representa os motoristas; busca um disponível e o reserva.</td></tr>
+                      <tr><td>Guia</td><td>Representa os guias; busca um disponível e o reserva.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p style="margin-top:14px;">A classe de interface (tela do GP) pode entrar na tabela se você a representar no diagrama — a solução de 2019 mostra que omiti-la é aceito. Ponto turístico e ponto de encontro <strong style="color:var(--ink)">não</strong> participam: o caso de uso usa o roteiro já pronto.</p>
+              </div>
+            </div>
+            <div class="pv-rub reveal" data-rq="1.3" style="margin-top:28px;"></div>
+          </div>
+        </section>
+
+        <!-- ============ Q1 SEQUÊNCIA ============ -->
+        <section class="section" id="q25-q1seq">
+          <div class="wrap">
+            <div class="pv-qhead reveal"><span class="pv-qnum">Questão 1.4</span><span class="pv-pts">3,5 pontos</span></div>
+            <h2 class="reveal">O diagrama de sequência de Criar passeio</h2>
+            <p class="intro reveal">Um passo da descrição vira uma ou mais mensagens; o controlador fala com o ator e coordena as entidades; as duas extensões viram fragmentos.</p>
+            <div class="pv-try reveal">
+              <span class="pv-try-lab">Sua resposta · tente antes de abrir</span>
+              <p class="pv-ask">Liste as mensagens (origem → destino : mensagem) e marque os fragmentos.</p>
+              <textarea placeholder="1. GP → Controlador : criarPasseio()&#10;..."></textarea>
+              <div class="pv-try-foot"><span>as duas extensões precisam aparecer</span><span>~35 min</span></div>
+            </div>
+            <div class="ad-wrap reveal" style="margin-top:24px;">
+              <svg class="seq-svg" id="q25SeqSvg" viewBox="0 0 990 1190" role="img" aria-label="Diagrama de sequência de Criar passeio do Sistema City Tour" style="min-width:760px;">
+<g class="seq-box act"><rect x="12" y="40" width="96" height="44" rx="4"/><text x="60" y="61" text-anchor="middle">GP</text><text class="sb-st" x="60" y="75" text-anchor="middle">ator</text></g>
+<line class="seq-life" x1="60" y1="84" x2="60" y2="1182"/>
+<g class="seq-box ctr"><rect x="142" y="40" width="116" height="44" rx="4"/><text x="200" y="61" text-anchor="middle">:Controlador</text><text class="sb-st" x="200" y="75" text-anchor="middle">«controller»</text></g>
+<line class="seq-life" x1="200" y1="84" x2="200" y2="1182"/>
+<g class="seq-box ent"><rect x="287" y="40" width="96" height="44" rx="4"/><text x="335" y="61" text-anchor="middle">:Roteiro</text><text class="sb-st" x="335" y="75" text-anchor="middle"></text></g>
+<line class="seq-life" x1="335" y1="84" x2="335" y2="1182"/>
+<g class="seq-box ent"><rect x="407" y="40" width="96" height="44" rx="4"/><text x="455" y="61" text-anchor="middle">:Agenda</text><text class="sb-st" x="455" y="75" text-anchor="middle"></text></g>
+<line class="seq-life" x1="455" y1="84" x2="455" y2="1182"/>
+<g class="seq-box ent"><rect x="527" y="40" width="96" height="44" rx="4"/><text x="575" y="61" text-anchor="middle">:Passeio</text><text class="sb-st" x="575" y="75" text-anchor="middle"></text></g>
+<line class="seq-life" x1="575" y1="84" x2="575" y2="1182"/>
+<g class="seq-box ent"><rect x="647" y="40" width="96" height="44" rx="4"/><text x="695" y="61" text-anchor="middle">:Veículo</text><text class="sb-st" x="695" y="75" text-anchor="middle"></text></g>
+<line class="seq-life" x1="695" y1="84" x2="695" y2="1182"/>
+<g class="seq-box ent"><rect x="765" y="40" width="100" height="44" rx="4"/><text x="815" y="61" text-anchor="middle">:Motorista</text><text class="sb-st" x="815" y="75" text-anchor="middle"></text></g>
+<line class="seq-life" x1="815" y1="84" x2="815" y2="1182"/>
+<g class="seq-box ent"><rect x="887" y="40" width="96" height="44" rx="4"/><text x="935" y="61" text-anchor="middle">:Guia</text><text class="sb-st" x="935" y="75" text-anchor="middle"></text></g>
+<line class="seq-life" x1="935" y1="84" x2="935" y2="1182"/>
+<g class="seq-step" data-seq="1"><line class="seq-arrow" x1="60" y1="154" x2="196" y2="154"/><path class="seq-arrow" d="M188 149 L197 154 L188 159"/><text class="seq-msg" x="68" y="147">1 · criarPasseio()</text></g>
+<g class="seq-step" data-seq="2"><line class="seq-arrow ret" x1="200" y1="190" x2="64" y2="190"/><path class="seq-arrow ret" d="M72 185 L63 190 L72 195"/><text class="seq-msg ret" x="68" y="183">2 · pedir roteiro e tipos de recurso</text></g>
+<g class="seq-step" data-seq="3"><line class="seq-arrow" x1="60" y1="226" x2="196" y2="226"/><path class="seq-arrow" d="M188 221 L197 226 L188 231"/><text class="seq-msg" x="68" y="219">3 · informarDados(idRoteiro, tipos)</text></g>
+<g class="seq-step" data-seq="4"><line class="seq-arrow" x1="200" y1="262" x2="331" y2="262"/><path class="seq-arrow" d="M323 257 L332 262 L323 267"/><text class="seq-msg" x="208" y="255">4 · buscarDatasLivres()</text><line class="seq-arrow" x1="335" y1="298" x2="451" y2="298"/><path class="seq-arrow" d="M443 293 L452 298 L443 303"/><text class="seq-msg" x="343" y="291">consultarAgenda()</text><line class="seq-arrow ret" x1="455" y1="334" x2="339" y2="334"/><path class="seq-arrow ret" d="M347 329 L338 334 L347 339"/><text class="seq-msg ret" x="343" y="327">(data, horário) com vaga</text><line class="seq-arrow ret" x1="335" y1="370" x2="204" y2="370"/><path class="seq-arrow ret" d="M212 365 L203 370 L212 375"/><text class="seq-msg ret" x="208" y="363">datas livres</text></g>
+<g class="seq-step" data-seq="5"><line class="seq-arrow ret" x1="200" y1="406" x2="64" y2="406"/><path class="seq-arrow ret" d="M72 401 L63 406 L72 411"/><text class="seq-msg ret" x="68" y="399">5 · datas a partir da 1ª com vaga</text></g>
+<g class="seq-step" data-seq="6"><line class="seq-arrow" x1="60" y1="442" x2="196" y2="442"/><path class="seq-arrow" d="M188 437 L197 442 L188 447"/><text class="seq-msg" x="68" y="435">6 · selecionar(data, horário)</text></g>
+<g class="seq-step" data-seq="7"><line class="seq-arrow" x1="200" y1="478" x2="451" y2="478"/><path class="seq-arrow" d="M443 473 L452 478 L443 483"/><text class="seq-msg" x="208" y="471">7 · atualizarAgenda(data, horário)</text></g>
+<g class="seq-step" data-seq="8"><line class="seq-arrow mk" x1="200" y1="514" x2="571" y2="514"/><path class="seq-arrow mk" d="M563 509 L572 514 L563 519"/><text class="seq-msg mk" x="208" y="507">8 · «create» criar(roteiro, data, horário)</text></g>
+<g class="seq-step" data-seq="9"><line class="seq-arrow" x1="200" y1="550" x2="691" y2="550"/><path class="seq-arrow" d="M683 545 L692 550 L683 555"/><text class="seq-msg" x="208" y="543">9 · buscarDisponível(tipo)</text><line class="seq-arrow ret" x1="695" y1="586" x2="204" y2="586"/><path class="seq-arrow ret" d="M212 581 L203 586 L212 591"/><text class="seq-msg ret" x="208" y="579">veículo | nenhum</text></g>
+<g class="seq-step" data-seq="10"><line class="seq-arrow" x1="200" y1="622" x2="811" y2="622"/><path class="seq-arrow" d="M803 617 L812 622 L803 627"/><text class="seq-msg" x="208" y="615">10 · buscarDisponível()</text><line class="seq-arrow ret" x1="815" y1="658" x2="204" y2="658"/><path class="seq-arrow ret" d="M212 653 L203 658 L212 663"/><text class="seq-msg ret" x="208" y="651">motorista | nenhum</text></g>
+<g class="seq-step" data-seq="11"><line class="seq-arrow" x1="200" y1="694" x2="931" y2="694"/><path class="seq-arrow" d="M923 689 L932 694 L923 699"/><text class="seq-msg" x="208" y="687">11 · buscarDisponível()</text><line class="seq-arrow ret" x1="935" y1="730" x2="204" y2="730"/><path class="seq-arrow ret" d="M212 725 L203 730 L212 735"/><text class="seq-msg ret" x="208" y="723">guia | nenhum</text></g>
+<g class="seq-step" data-seq="12"><g class="seq-frame"><rect x="24" y="742" width="396" height="56"/><path class="fr-tab" d="M24 742 h49 v12 l-7 7 h-42 Z"/><text class="fr-op" x="30" y="755">opt</text><text class="fr-cond" x="81" y="756">[algum tipo sem recurso disponível] · extensão 1</text></g><line class="seq-arrow ret" x1="200" y1="784" x2="64" y2="784"/><path class="seq-arrow ret" d="M72 779 L63 784 L72 789"/><text class="seq-msg ret" x="68" y="777">12 · tipos sem recurso · fim</text></g>
+<g class="seq-step" data-seq="13"><line class="seq-arrow" x1="200" y1="820" x2="691" y2="820"/><path class="seq-arrow" d="M683 815 L692 820 L683 825"/><text class="seq-msg" x="208" y="813">13 · reservar(passeio)</text><line class="seq-arrow" x1="200" y1="856" x2="811" y2="856"/><path class="seq-arrow" d="M803 851 L812 856 L803 861"/><text class="seq-msg" x="208" y="849">reservar(passeio)</text><line class="seq-arrow" x1="200" y1="892" x2="931" y2="892"/><path class="seq-arrow" d="M923 887 L932 892 L923 897"/><text class="seq-msg" x="208" y="885">reservar(passeio)</text></g>
+<g class="seq-step" data-seq="14"><line class="seq-arrow" x1="200" y1="928" x2="571" y2="928"/><path class="seq-arrow" d="M563 923 L572 928 L563 933"/><text class="seq-msg" x="208" y="921">14 · alocar(veículo, motorista, guia)</text></g>
+<g class="seq-step" data-seq="15"><line class="seq-arrow ret" x1="200" y1="964" x2="64" y2="964"/><path class="seq-arrow ret" d="M72 959 L63 964 L72 969"/><text class="seq-msg ret" x="68" y="957">15 · recursos reservados · confirma?</text></g>
+<g class="seq-step" data-seq="16"><g class="seq-frame"><rect x="24" y="976" width="396" height="182"/><path class="fr-tab" d="M24 976 h49 v12 l-7 7 h-42 Z"/><text class="fr-op" x="30" y="989">alt</text><text class="fr-cond" x="81" y="990">[GP confirma]</text><line class="fr-sep" x1="24" y1="1066" x2="420" y2="1066"/><text class="fr-cond" x="32" y="1079">[GP cancela] · extensão 2</text></g><line class="seq-arrow" x1="60" y1="1018" x2="196" y2="1018"/><path class="seq-arrow" d="M188 1013 L197 1018 L188 1023"/><text class="seq-msg" x="68" y="1011">16 · confirmar()</text><line class="seq-arrow ret" x1="200" y1="1054" x2="64" y2="1054"/><path class="seq-arrow ret" d="M72 1049 L63 1054 L72 1059"/><text class="seq-msg ret" x="68" y="1047">17 · passeio criado</text></g>
+<g class="seq-step" data-seq="17"><line class="seq-arrow" x1="60" y1="1108" x2="196" y2="1108"/><path class="seq-arrow" d="M188 1103 L197 1108 L188 1113"/><text class="seq-msg" x="68" y="1101">18 · cancelar()</text><line class="seq-arrow ret" x1="200" y1="1144" x2="64" y2="1144"/><path class="seq-arrow ret" d="M72 1139 L63 1144 L72 1149"/><text class="seq-msg ret" x="68" y="1137">fim do caso de uso</text></g>
+</svg>
+              <div class="seq-readout"><div class="sr-n" id="q25SeqN">passo 0 de 17</div><p class="sr-t" id="q25SeqT">—</p></div>
+              <div class="seq-controls">
+                <button class="sim-btn" id="q25SeqNext">Avançar</button>
+                <button class="sim-btn ghost" id="q25SeqAuto">Rodar tudo</button>
+                <button class="sim-btn ghost" id="q25SeqReset">Reiniciar</button>
+                <div class="seq-dots" id="q25SeqDots"></div>
+              </div>
+            </div>
+            <div class="callout amber reveal" style="margin-top:24px;">
+              <div class="eyebrow">Hipóteses que este diagrama assume — anote as suas na prova</div>
+              <p>(1) A extensão 1 diz "passo 4", mas os recursos só são buscados no <strong>passo 7</strong>; o diagrama a põe depois das buscas. (2) Como o passeio já foi criado no passo 6, quem encerra nas extensões teria de desfazê-lo — a descrição não pede, e o diagrama só encerra. (3) A interface do GP foi omitida; o ator fala direto com o controlador.</p>
+            </div>
+            <div class="pv-rub reveal" data-rq="1.4" style="margin-top:28px;"></div>
+          </div>
+        </section>
+
+        <!-- ============ Q2 MVC ============ -->
+        <section class="section alt" id="q25-q2mvc">
+          <div class="wrap">
+            <div class="pv-qhead reveal"><span class="pv-qnum">Questão 2.1</span><span class="pv-pts">sem valor no enunciado</span></div>
+            <h2 class="reveal">Cadastrar roteiro em MVC</h2>
+            <p class="intro reveal">Mesmo roteiro do Exercício 6 (P3 · Exercício SGRB): telas onde o ator age vão para a View; um Controller por caso de uso; as classes de negócio — com as funções que o usuário observa — vão para o Model.</p>
+            <div class="compare reveal">
+              <div class="compare-card a">
+                <h3>Descrição de Cadastrar roteiro</h3>
+                <p style="color:var(--ink-soft);margin:0 0 8px;"><strong style="color:var(--ink)">Atores</strong>: Especialista em turismo (ET), IARoteiro.</p>
+                <ol style="color:var(--ink-soft);margin:0;padding-left:20px;font-size:14.5px;">
+                  <li>ET solicita cadastro do roteiro.</li>
+                  <li>Sistema solicita pontos turísticos e de encontro.</li>
+                  <li>ET fornece os pontos.</li>
+                  <li>Sistema pede ao IARoteiro a geração de um roteiro com esses pontos.</li>
+                  <li>IARoteiro analisa, gera um roteiro e o devolve.</li>
+                  <li>Sistema apresenta o resultado e pede confirmação.</li>
+                  <li>ET confirma.</li>
+                  <li>Sistema armazena o roteiro e apresenta "cadastro realizado".</li>
+                </ol>
+                <p style="color:var(--ink-soft);margin:10px 0 0;font-size:14.5px;"><strong style="color:var(--ink)">Extensões</strong>: dados não configuram um roteiro (passo 5) → mensagem com os motivos, volta ao passo 2; ET não confirma (passo 7) → volta ao passo 2.</p>
+              </div>
+              <div class="compare-card b">
+                <h3>Onde fica o IARoteiro?</h3>
+                <p style="color:var(--ink-soft);margin:0;">O IARoteiro é um <strong style="color:var(--ink)">ator</strong> (sistema externo), não uma classe do SCT. O SCT precisa de um elemento que converse com ele. Como não é interface com o usuário, esta solução não o põe na View: ele vira um módulo de negócio no Model, <em>Interface IARoteiro</em>, chamado pelo controlador. Anote essa hipótese — a aula não trata sistemas externos no MVC.</p>
+                <div class="verdict">ator externo ≠ classe · a interface com ele é classe</div>
+              </div>
+            </div>
+            <div class="pv-try reveal">
+              <span class="pv-try-lab">Sua resposta · tente antes de abrir</span>
+              <p class="pv-ask">Preencha a Tabela 1: View (IHC) · Controller · Model.</p>
+              <textarea placeholder="View: Tela ...&#10;Controller: ...&#10;Model: ..."></textarea>
+              <div class="pv-try-foot"><span>uma tela para cada momento em que o ator age ou vê resultado</span><span>~10 min</span></div>
+            </div>
+            <h3 class="reveal" style="font-family:var(--display);font-size:18px;margin:36px 0 10px;">Treino · View, Controller ou Model?</h3>
+            <div class="cls-box reveal">
+              <div class="cls-counter" id="q25MvCounter">Elemento 1 de 9</div>
+              <div class="cls-stmt" id="q25MvStmt">—</div>
+              <div class="cls-opts" id="q25MvOpts">
+                <button class="tab" data-q25mv="V">View</button>
+                <button class="tab" data-q25mv="C">Controller</button>
+                <button class="tab" data-q25mv="M">Model</button>
+                <button class="tab" data-q25mv="X">Nenhum</button>
+              </div>
+              <div class="cls-feedback" id="q25MvFeedback">Escolha uma opção para ver a justificativa.</div>
+              <div class="cls-score" id="q25MvScore">Acertos: <strong>0</strong> / 0</div>
+              <div style="margin-top:16px;"><button class="sim-btn ghost" id="q25MvReset" style="margin-left:0">Reiniciar</button></div>
+            </div>
+            <div class="qa-card reveal" style="margin-top:28px;">
+              <span class="qlabel">Solução proposta</span>
+              <p class="q">Tabela 1 — elementos ou classes do MVC</p>
+              <button class="qa-toggle">Revelar resposta</button>
+              <div class="qa-answer">
+                <div class="uctab-wrap" style="margin-top:14px;">
+                  <table class="datatab">
+                    <thead><tr><th>View (IHC)</th><th>Controller</th><th>Model</th></tr></thead>
+                    <tbody>
+                      <tr><td>Tela de Cadastro de Roteiro (seleção dos pontos)</td><td>Controlador</td><td>Roteiro</td></tr>
+                      <tr><td>Tela de Confirmação do Roteiro (resultado gerado)</td><td></td><td>Ponto Turístico</td></tr>
+                      <tr><td>Tela de Mensagem (cadastro realizado / roteiro não gerado)</td><td></td><td>Ponto de Encontro</td></tr>
+                      <tr><td></td><td></td><td>Interface IARoteiro</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p style="margin-top:14px;">A Tela de Mensagem pode ser parte da Tela de Confirmação; o que importa é que toda resposta do sistema exibida ao ET tenha uma tela. O Controller fica como "Controlador", como pediu o item 2c do Exercício 6.</p>
+              </div>
+            </div>
+            <div class="pv-rub reveal" data-rq="2.1" style="margin-top:28px;"></div>
+          </div>
+        </section>
+
+        <!-- ============ Q2 CAMADAS ============ -->
+        <section class="section" id="q25-q2cam">
+          <div class="wrap">
+            <div class="pv-qhead reveal"><span class="pv-qnum">Questões 2.2 e 2.3</span><span class="pv-pts">sem valor no enunciado</span></div>
+            <h2 class="reveal">Tabela 2 e Figura 1 · arquitetura em camadas</h2>
+            <p class="intro reveal">Regras do Exercício 6: View vai para a <strong style="color:var(--ink)">apresentação</strong>; Controller e Model vão para a <strong style="color:var(--ink)">lógica de negócios</strong>; para cada módulo de negócio cria-se uma classe de <strong style="color:var(--ink)">persistência</strong>. Cada elemento fica em uma camada só.</p>
+            <div class="pv-try reveal">
+              <span class="pv-try-lab">Sua resposta · tente antes de abrir</span>
+              <p class="pv-ask">Preencha a Tabela 2 e distribua os módulos entre cliente e servidor.</p>
+              <textarea placeholder="Apresentação: ...&#10;Lógica de Negócios: ...&#10;Persistência: ..."></textarea>
+              <div class="pv-try-foot"><span>a Interface IARoteiro precisa de banco?</span><span>~15 min</span></div>
+            </div>
+            <div class="qa-card reveal" style="margin-top:28px;">
+              <span class="qlabel">Solução proposta</span>
+              <p class="q">Tabela 2 — elementos da arquitetura em camadas</p>
+              <button class="qa-toggle">Revelar resposta</button>
+              <div class="qa-answer">
+                <div class="uctab-wrap" style="margin-top:14px;">
+                  <table class="datatab">
+                    <thead><tr><th>Apresentação</th><th>Lógica de Negócios</th><th>Persistência</th></tr></thead>
+                    <tbody>
+                      <tr><td>Tela de Cadastro de Roteiro</td><td>Controlador</td><td>DB Roteiro</td></tr>
+                      <tr><td>Tela de Confirmação do Roteiro</td><td>Módulo Roteiro</td><td>DB Ponto Turístico</td></tr>
+                      <tr><td>Tela de Mensagem</td><td>Módulo Ponto Turístico</td><td>DB Ponto de Encontro</td></tr>
+                      <tr><td></td><td>Módulo Ponto de Encontro</td><td></td></tr>
+                      <tr><td></td><td>Módulo Interface IARoteiro</td><td></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p style="margin-top:14px;">A Interface IARoteiro não guarda dados: só repassa o pedido e devolve o roteiro gerado. Por isso, nesta solução, ela não tem DB — a regra "uma persistência por módulo de negócio" vale para os módulos que têm dados persistentes (P3 · 06).</p>
+                <div class="xa-arq" style="margin-top:20px;">
+                  <div class="xa-cols">
+                    <div class="xa-side">
+                      <h4>Cliente <small>(Front)</small></h4>
+                      <div class="xa-ly ap"><div class="xl-n">Apresentação</div><div class="xa-chips"><span class="xa-chip">Tela de Cadastro de Roteiro</span><span class="xa-chip">Tela de Confirmação do Roteiro</span><span class="xa-chip">Tela de Mensagem</span></div></div>
+                      <div class="xa-ly ln"><div class="xl-n">Lógica de Negócios</div><div class="xa-chips"><span class="xa-chip">Controlador</span></div></div>
+                      <div class="xa-ly pe"><div class="xl-n">Persistência</div><div class="xa-empty">vazia</div></div>
+                    </div>
+                    <div class="xa-side">
+                      <h4>Servidor <small>(Backend)</small></h4>
+                      <div class="xa-ly ap"><div class="xl-n">Apresentação</div><div class="xa-empty">vazia</div></div>
+                      <div class="xa-ly ln"><div class="xl-n">Lógica de Negócios</div><div class="xa-chips"><span class="xa-chip">Módulo Roteiro</span><span class="xa-chip">Módulo Ponto Turístico</span><span class="xa-chip">Módulo Ponto de Encontro</span><span class="xa-chip">Módulo Interface IARoteiro ⇄ IARoteiro</span></div></div>
+                      <div class="xa-ly pe"><div class="xl-n">Persistência</div><div class="xa-chips"><span class="xa-chip">DB Roteiro</span><span class="xa-chip">DB Ponto Turístico</span><span class="xa-chip">DB Ponto de Encontro</span></div></div>
+                    </div>
+                  </div>
+                </div>
+                <p style="margin-top:14px;">Figura 1 com a mesma divisão do slide 8 do Exercício 6: telas e controlador no cliente, módulos de negócio e bancos no servidor. A seta ⇄ indica a comunicação com o sistema externo, que fica fora das duas colunas.</p>
+              </div>
+            </div>
+            <div class="pv-rub reveal" data-rq="2.2" style="margin-top:28px;"></div>
+          </div>
+        </section>
+
+        <!-- ============ ARMADILHAS ============ -->
+        <section class="section alt" id="q25-erros">
+          <div class="wrap">
+            <div class="eyebrow">Onde é fácil perder ponto</div>
+            <h2 class="reveal">Armadilhas desta prova</h2>
+            <p class="intro reveal">Não há comentários de correção de 2025 — esta lista junta os erros apontados nas correções de 2019 (P3) e de 2025 (P1) com as inconsistências deste enunciado.</p>
+            <div class="def-grid three reveal">
+              <div class="def-card"><span class="dc-k">Q1 · enunciado</span><h3>Extensão no passo errado</h3><p>A extensão 1 aponta o passo 4, mas a busca de recursos é no passo 7. Anote a hipótese e posicione o fragmento depois das buscas.</p></div>
+              <div class="def-card"><span class="dc-k">Q1 · enunciado</span><h3>"Inclusões: (preencher)"</h3><p>As duas fichas deixam o campo em aberto. Preencha — nem que seja "não há" — e justifique.</p></div>
+              <div class="def-card"><span class="dc-k">Q1</span><h3>"Sistema" como linha de vida</h3><p>O sistema é o conjunto das classes. Quem recebe o pedido do ator é o controlador (ou a interface).</p></div>
+              <div class="def-card"><span class="dc-k">Q1</span><h3>Sem controlador</h3><p>Sem a classe de controle a lógica do diagrama se perde — foi a crítica de 2019.</p></div>
+              <div class="def-card"><span class="dc-k">Q1</span><h3>Classes que não participam</h3><p>Ponto turístico e ponto de encontro estão no diagrama de classes, mas Criar passeio não troca mensagens com eles.</p></div>
+              <div class="def-card"><span class="dc-k">Q2</span><h3>IARoteiro como classe do SCT</h3><p>É ator externo. O SCT tem uma classe/módulo de interface com ele — essa sim entra na arquitetura.</p></div>
+              <div class="def-card"><span class="dc-k">Q2</span><h3>Passo interno virando tela</h3><p>"Sistema solicita a geração ao IARoteiro" não tem ação do ET: é função, não tela.</p></div>
+              <div class="def-card"><span class="dc-k">Q2</span><h3>Elemento em duas camadas</h3><p>Cada elemento fica em uma camada só. Banco de dados é sempre persistência.</p></div>
+              <div class="def-card"><span class="dc-k">Q2</span><h3>Só uma figura</h3><p>A Figura 1 é obrigatória além das tabelas: a questão 2.3 pede o modelo com os elementos alocados.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ NOTA ============ -->
+        <section class="section" id="q25-nota">
+          <div class="wrap">
+            <div class="eyebrow">Fechamento</div>
+            <h2 class="reveal">Sua nota estimada</h2>
+            <p class="intro reveal">Questão 1 com os valores do enunciado (1,5 + 3,5); questão 2 com os 5 pontos assumidos por este guia. É diagnóstico, não previsão.</p>
+            <div class="pv-final reveal">
+              <div class="pv-bignum" id="q25FinalNum">0,0<small> / 10,0</small></div>
+              <p id="q25FinalMsg">Marque os critérios nas autocorreções de cada questão para montar o diagnóstico.</p>
+              <div class="pv-breakdown" id="q25Breakdown"></div>
+              <div style="margin-top:22px;"><button class="tab" id="q25RubReset">Limpar todas as autocorreções</button></div>
+            </div>
+            <div class="compare reveal" style="margin-top:32px;">
+              <div class="compare-card a">
+                <h3>P3 2019 · Lavanderia</h3>
+                <p>Análise de um caso de uso até o fim: classes, diagrama, responsabilidades, sequência e estados.</p>
+                <div class="verdict">modelos de análise</div>
+              </div>
+              <div class="compare-card b">
+                <h3>P3 2025 · City Tour</h3>
+                <p>Sequência de um caso de uso e arquitetura MVC/camadas de outro.</p>
+                <div class="verdict">da interação para a arquitetura</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ QUIZ ============ -->
+        <section class="section alt" id="q25-quiz">
+          <div class="wrap">
+            <div class="eyebrow">Quiz</div>
+            <h2 class="reveal">Certo ou errado?</h2>
+            <div class="cls-box reveal">
+              <div class="cls-counter" id="q25QzCounter">Afirmação 1 de 9</div>
+              <div class="cls-stmt" id="q25QzStmt">—</div>
+              <div class="cls-opts" id="q25QzOpts">
+                <button class="tab" data-q25qz="C">Certo</button>
+                <button class="tab" data-q25qz="E">Errado</button>
+              </div>
+              <div class="cls-feedback" id="q25QzFeedback">Escolha uma opção para ver a justificativa.</div>
+              <div class="cls-score" id="q25QzScore">Acertos: <strong>0</strong> / 0</div>
+              <div style="margin-top:16px;"><button class="sim-btn ghost" id="q25QzReset" style="margin-left:0">Reiniciar</button></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="module-footer">
+          <div class="wrap">
+            <div class="refs">
+              PCS 3213 — 3ª Prova de 2025 · Sistema City Tour (enunciado)<br>
+              [1] Solução, critérios e armadilhas: propostos por este guia, sem documento oficial de correção<br>
+              [2] Módulos P1 · 11 (construção do diagrama de sequência), P3 · 03 e P3 · Exercício SGRB (arquitetura) e P1 · Prova 2025 deste guia
+            </div>
+            <div class="credit">P3 · Prova 2025 · PCS 3213 Engenharia de Software — EPUSP</div>
+          </div>
+        </div>
+
+      </div>
+      <!-- ================= END MODULE: PROVA P3 2025 ================= -->
+
+
 
 
 
@@ -15728,7 +16589,9 @@
     {id:'exercicio-arquitetura-sgrb', group:'P3', title:'Exercício: Modelo de Arquitetura do SGRB'},
     {id:'projeto-ihc', group:'P3', title:'Projeto da Interface Humano-Computador'},
     {id:'projeto-dados', group:'P3', title:'Projeto de Dados'},
-    {id:'teste-software', group:'P3', title:'Teste de Software'}
+    {id:'teste-software', group:'P3', title:'Teste de Software'},
+    {id:'prova-p3-2019', group:'P3', title:'Prova P3 2019 · Lavanderia'},
+    {id:'prova-p3-2025', group:'P3', title:'Prova P3 2025 · Sistema City Tour'}
   ];
 
   const nav = document.getElementById('moduleNav');
@@ -20953,6 +21816,253 @@
     {t:'Inserir mensagens de log para entender em que ponto o cálculo diverge.', a:'D', w:'Investigação da causa — atividade não determinística que se beneficia de modelos e código de qualidade.'},
     {t:'Registrar que 3 de 40 casos de teste falharam.', a:'T', w:'Registro e avaliação dos resultados do teste; a taxa de erros alimenta a avaliação da qualidade.'}
   ], {T:'Teste', D:'Depuração'}, 'Atividade');
+
+
+  /* ============================================================
+     P3 · PROVAS 2019 (LAVANDERIA) E 2025 (CITY TOUR)
+     ============================================================ */
+  function makeExam(p, pageId, RUB, msgs){
+    var page = $(pageId); if(!page) return;
+    var fmt = function(v){ return v.toFixed(1).replace('.', ','); };
+    /* cronômetro */
+    (function(){
+      var clock = $(p + 'Clock'), sub = $(p + 'ClockSub'); if(!clock) return;
+      var TOTAL = 100 * 60, left = TOTAL, timer = null;
+      function f(s){ var neg = s < 0; if(neg) s = -s; var h = Math.floor(s/3600), m = Math.floor((s%3600)/60), x = s%60;
+        return (neg?'-':'') + h + ':' + String(m).padStart(2,'0') + ':' + String(x).padStart(2,'0'); }
+      function paint(){ clock.textContent = f(left); clock.classList.toggle('warn', left <= 900 && left > 0); clock.classList.toggle('over', left <= 0); }
+      $(p + 'Start').addEventListener('click', function(){ if(timer) return; timer = setInterval(function(){ left--; paint(); if(left === 0) sub.textContent = 'tempo esgotado'; }, 1000); sub.textContent = 'correndo · 1h40 de referência'; });
+      $(p + 'Pause').addEventListener('click', function(){ if(!timer) return; clearInterval(timer); timer = null; sub.textContent = 'pausado em ' + f(left); });
+      $(p + 'Reset').addEventListener('click', function(){ if(timer){ clearInterval(timer); timer = null; } left = TOTAL; paint(); sub.textContent = 'cronômetro parado'; });
+      paint();
+    })();
+    /* autocorreção */
+    var keys = Object.keys(RUB), state = {}, totalCrit = 0, totalPts = 0;
+    keys.forEach(function(q){ state[q] = {}; totalCrit += RUB[q].crit.length; totalPts += RUB[q].pts; });
+    $(p + 'ProgTot').textContent = totalCrit;
+    function qScore(q){ var s = 0; RUB[q].crit.forEach(function(c, i){ if(state[q][i]) s += c.w; }); return s; }
+    function update(){
+      var marked = 0, nota = 0;
+      keys.forEach(function(q){ marked += Object.keys(state[q]).filter(function(k){ return state[q][k]; }).length; nota += qScore(q); });
+      $(p + 'ProgTxt').textContent = marked;
+      $(p + 'ProgBar').style.width = (marked / totalCrit * 100) + '%';
+      $(p + 'ProgNota').textContent = fmt(nota);
+      $(p + 'FinalNum').innerHTML = fmt(nota) + '<small> / ' + fmt(totalPts) + '</small>';
+      $(p + 'Breakdown').innerHTML = keys.map(function(q){
+        var s = qScore(q), full = Math.abs(s - RUB[q].pts) < 0.001;
+        return '<div class="pv-bd' + (full ? ' full' : (s === 0 ? ' zero' : '')) + '"><div class="bdq">Questão ' + q + '</div><div class="bdv">' + fmt(s) +
+          '<span style="font-size:12px;color:var(--ink-faint);"> / ' + fmt(RUB[q].pts) + '</span></div></div>';
+      }).join('');
+      var msg = $(p + 'FinalMsg');
+      if(marked === 0){ msg.textContent = 'Marque os critérios nas autocorreções de cada questão para montar o diagnóstico.'; return; }
+      var pior = null;
+      keys.forEach(function(q){ var fr = qScore(q) / RUB[q].pts; if(pior === null || fr < pior.f) pior = {q:q, f:fr}; });
+      msg.innerHTML = nota >= 9 ? msgs.top : 'Seu ponto mais fraco está na <strong style="color:var(--ink)">questão ' + pior.q + '</strong>. ' + msgs.weak;
+    }
+    page.querySelectorAll('.pv-rub[data-rq]').forEach(function(box){
+      var q = box.dataset.rq, r = RUB[q]; if(!r) return;
+      box.innerHTML = '<div class="pv-rub-head"><h4>Autocorreção da questão ' + q + '</h4><div class="pv-rub-sc">nota: <strong>0,0</strong> / ' + fmt(r.pts) + '</div></div>' +
+        r.crit.map(function(c, i){ return '<button class="pv-crit" data-i="' + i + '"><span class="pv-box">✓</span><span>' + c.t + '</span><span class="pv-w">' + fmt(c.w) + ' pt</span></button>'; }).join('');
+      var sc = box.querySelector('.pv-rub-sc');
+      box.querySelectorAll('.pv-crit').forEach(function(b){
+        b.addEventListener('click', function(){
+          var i = +b.dataset.i; state[q][i] = !state[q][i]; b.classList.toggle('on', !!state[q][i]);
+          sc.innerHTML = 'nota: <strong>' + fmt(qScore(q)) + '</strong> / ' + fmt(r.pts); update();
+        });
+      });
+    });
+    $(p + 'RubReset').addEventListener('click', function(){
+      keys.forEach(function(q){ state[q] = {}; });
+      page.querySelectorAll('.pv-crit').forEach(function(b){ b.classList.remove('on'); });
+      page.querySelectorAll('.pv-rub[data-rq]').forEach(function(box){ var r = RUB[box.dataset.rq]; if(r) box.querySelector('.pv-rub-sc').innerHTML = 'nota: <strong>0,0</strong> / ' + fmt(r.pts); });
+      update();
+    });
+    update();
+  }
+
+  /* ---------- P3 2019 · Lavanderia ---------- */
+  makeExam('q19', 'page-prova-p3-2019', {
+    '1.1': {pts:1, crit:[
+      {t:'Concluí que o conjunto é adequado e justifiquei, em vez de só dizer "parece adequado".', w:0.4},
+      {t:'Expliquei o papel de ItemPedido (itens do pedido) e de TipoRoupa (tipos que a lavanderia lava).', w:0.3},
+      {t:'Não acrescentei Sistema, interface, controle ou Recepcionista como classe do diagrama.', w:0.3}
+    ]},
+    '1.2': {pts:2, crit:[
+      {t:'Cliente 1 — 0..* Pedido.', w:0.4},
+      {t:'Pedido 1 — 1..* ItemPedido (composição ou associação, usada corretamente).', w:0.5},
+      {t:'ItemPedido 0..* — 1 TipoRoupa.', w:0.4},
+      {t:'Dei nome a todas as associações.', w:0.4},
+      {t:'Comprovante aparece como classe de controle, sem guardar os dados do pedido.', w:0.3}
+    ]},
+    '1.3': {pts:2, crit:[
+      {t:'Escrevi a responsabilidade das cinco classes.', w:0.8},
+      {t:'Atributos principais: idPedido e datas/horas no Pedido; quantidade no ItemPedido; nome, RG, CPF e telefone no Cliente.', w:0.8},
+      {t:'Não repeti na tabela atributos que representam associações.', w:0.4}
+    ]},
+    '2': {pts:4, crit:[
+      {t:'Acrescentei a classe de controle (e, se representei, a interface fala só com o controle).', w:0.8},
+      {t:'Busca do cliente pelo CPF obtido do cartão ou digitado.', w:0.6},
+      {t:'Extensão: cliente não cadastrado aciona Cadastrar cliente.', w:0.6},
+      {t:'Listagem dos tipos de roupa antes do preenchimento do pedido.', w:0.4},
+      {t:'Criação do Pedido e de um ItemPedido por item, consultando o TipoRoupa (laço).', w:0.8},
+      {t:'Cálculo do total e do prazo, devolução dos dados e geração do comprovante.', w:0.5},
+      {t:'Nenhuma linha de vida chamada "Sistema".', w:0.3}
+    ]},
+    '3': {pts:1, crit:[
+      {t:'Escolhi a classe Pedido.', w:0.4},
+      {t:'Listei os estados recebido, lavando, passando, pronto e entregue.', w:0.6}
+    ]}
+  }, {top:'Prova praticamente fechada. Releia as armadilhas: os descontos de 2019 vieram de "Sistema" como classe e de classe de controle esquecida.',
+      weak:'Abra a solução comentada dessa questão e refaça a resposta.'});
+
+  makeClassifier('q19Cl', 'q19cl', [
+    {t:'Pedido', a:'S', w:'Classe dada no enunciado e central no caso de uso.'},
+    {t:'Sistema', a:'N', w:'"Sistema não é classe. O sistema é composto pelas classes."'},
+    {t:'ItemPedido', a:'S', w:'Não aparece no texto do caso de uso, mas é a classe que fornece os itens de um pedido.'},
+    {t:'Recepcionista', a:'N', w:'É ator. Só seria classe se representasse o ator — e não é o caso no diagrama de classes.'},
+    {t:'Controlador de Registrar pedido', a:'N', w:'Classes de controle não precisam aparecer no diagrama de classes. Elas entram no diagrama de sequência (Q2).'},
+    {t:'TipoRoupa', a:'S', w:'Guarda os tipos de roupa que a lavanderia aceita lavar.'},
+    {t:'Tela de registro do pedido', a:'N', w:'Classe de interface com o usuário: não precisa estar no diagrama de classes.'},
+    {t:'Cliente', a:'S', w:'Classe dada: nome, RG, CPF, telefone.'},
+    {t:'Comprovante', a:'S', w:'Dada no enunciado. Na solução, é uma classe de controle que gera o comprovante.'}
+  ], {S:'entra', N:'não entra'}, 'Candidato');
+
+  makeStepper('q19Seq', [
+    'A <em>Interface</em> (omitida na solução) envia <strong>registrarPedido()</strong> ao Controle.',
+    'O Controle pede à Interface os dados do cliente.',
+    'A Interface obtém os dados pelo cartão ou pela recepcionista. Supõe-se que o cartão contém o <strong>CPF</strong>: o Controle recebe o CPF de qualquer forma — isso já cobre a extensão "cliente sem cartão".',
+    'O Controle envia <strong>buscarCliente(cpf)</strong> à classe Cliente.',
+    'Cliente responde com os dados ou com "não achou".',
+    'Fragmento <strong>opt [cliente não cadastrado]</strong>: o Controle aciona o caso de uso <em>Cadastrar cliente</em> (extensão).',
+    'Com o cliente, o Controle envia <strong>listarTiposRoupa()</strong> a TipoRoupa.',
+    'TipoRoupa devolve os tipos.',
+    'O Controle pede à Interface o formulário do pedido com os tipos de roupa.',
+    'A Interface interage com a recepcionista e, no fim do preenchimento, envia os dados do pedido.',
+    'O Controle <strong>cria um Pedido</strong> e manda armazenar os dados.',
+    '<strong>loop [para cada item]</strong>: o Pedido pede os dados do TipoRoupa (preço, prazo)…',
+    '…e cria um <strong>ItemPedido</strong> com tipo, quantidade e valor unitário.',
+    'O Pedido calcula o valor total e estima o prazo de entrega com os dados dos tipos de roupa.',
+    'O Pedido devolve os dados ao Controle.',
+    'O Controle envia os dados do pedido à Interface (apresentação).',
+    'O Controle envia <strong>gerarComprovante()</strong> ao Comprovante (classe de controle)…',
+    '…que envia o comprovante para impressão. Pós-condição atingida: pedido registrado e comprovante impresso.'
+  ], 'Avance pelo diagrama de Registrar pedido. A Interface aparece tracejada: a solução não a representa, mas as mensagens chegam dela.');
+
+  (function(){
+    var svg = $('q19Dte'), out = $('q19DteT'); if(!svg) return;
+    var T = ['<strong>Recebido</strong> · o pedido acabou de ser criado e as roupas estão na recepção.',
+             '<strong>Lavando</strong> · o funcionário registrou o início do processo de lavagem.',
+             '<strong>Passando</strong> · as roupas começaram a ser passadas.',
+             '<strong>Pronto</strong> · roupas empacotadas, aguardando a retirada.',
+             '<strong>Entregue</strong> · roupas entregues ao cliente (a recepcionista registra a retirada).'];
+    svg.querySelectorAll('.dte-state').forEach(function(g){
+      function pick(){ svg.querySelectorAll('.dte-state').forEach(function(x){ x.classList.toggle('on', x === g); }); out.innerHTML = T[+g.dataset.st]; }
+      g.style.cursor = 'pointer';
+      g.addEventListener('click', pick);
+      g.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(); } });
+    });
+  })();
+
+  makeClassifier('q19Qz', 'q19qz', [
+    {t:'"O conjunto parece adequado" é resposta suficiente para a questão 1.1.', a:'E', w:'Os comentários dizem explicitamente que não é resposta correta: falta justificar.'},
+    {t:'O diagrama de classes precisa incluir as classes de interface e de controle.', a:'E', w:'"No Diagrama de Classe não é necessário representar as classes de interface com usuário nem as classes de controle."'},
+    {t:'Comprovante foi tratado como classe de controle, e não como depósito de dados.', a:'C', w:'Ele recebe os dados de um pedido e gera o comprovante; os dados já estão no Pedido.'},
+    {t:'Pedido–ItemPedido pode ser composição ou associação.', a:'C', w:'A solução aceita as duas — e recomenda associação para quem não domina composição.'},
+    {t:'Na Tabela 1, o Pedido deve ter um atributo "cliente".', a:'E', w:'Atributos que correspondem a associações não foram para a tabela: a associação já está no diagrama.'},
+    {t:'Para o diagrama de sequência, além das classes da Tabela 1, é necessária a classe de controle do caso de uso.', a:'C', w:'É a resposta da primeira parte da questão 2.'},
+    {t:'A classe de interface é obrigatória no diagrama de sequência.', a:'E', w:'Pode ou não ser representada; a solução a omitiu, como recomendado nas aulas.'},
+    {t:'"Sistema" pode aparecer como objeto no diagrama de sequência, recebendo as mensagens do ator.', a:'E', w:'"Sistema nunca é classe dele mesmo."'},
+    {t:'A classe com DTE interessante é Pedido, e os estados estão no enunciado.', a:'C', w:'Recebido, lavando, passando, pronto e entregue.'}
+  ], {C:'certo', E:'errado'}, 'Afirmação');
+
+  /* ---------- P3 2025 · City Tour ---------- */
+  makeExam('q25', 'page-prova-p3-2025', {
+    '1.3': {pts:1.5, crit:[
+      {t:'Incluí a classe de controle do caso de uso.', w:0.4},
+      {t:'Incluí Roteiro, Agenda e Passeio.', w:0.4},
+      {t:'Incluí Veículo, Motorista e Guia.', w:0.3},
+      {t:'Escrevi a responsabilidade de cada uma, e não incluí ponto turístico, ponto de encontro nem "Sistema".', w:0.4}
+    ]},
+    '1.4': {pts:3.5, crit:[
+      {t:'O ator só fala com o controlador (ou com a interface), nunca com as entidades.', w:0.5},
+      {t:'Consulta à agenda do roteiro e apresentação das datas com vaga.', w:0.5},
+      {t:'Atualização da agenda e criação do Passeio (mensagem de criação).', w:0.5},
+      {t:'Busca e reserva de um recurso de cada tipo (veículo, motorista, guia).', w:0.6},
+      {t:'Fragmento para a extensão 1 (recurso indisponível) com encerramento.', w:0.5},
+      {t:'Fragmento para a extensão 2 (GP não confirma) com encerramento.', w:0.5},
+      {t:'Anotei as hipóteses (passo da extensão 1, interface omitida etc.).', w:0.4}
+    ]},
+    '2.1': {pts:1.5, crit:[
+      {t:'View com uma tela para cada momento em que o ET age ou vê resultado.', w:0.5},
+      {t:'Um Controller para o caso de uso, chamado "Controlador".', w:0.4},
+      {t:'Model com Roteiro, Ponto Turístico, Ponto de Encontro e a interface com o IARoteiro — sem o IARoteiro como classe.', w:0.6}
+    ]},
+    '2.2': {pts:3.5, crit:[
+      {t:'Tabela 2: telas na apresentação; controlador e módulos na lógica de negócios.', w:0.8},
+      {t:'Uma persistência (DB) para cada módulo de negócio com dados.', w:0.7},
+      {t:'Nenhum elemento em duas camadas.', w:0.5},
+      {t:'Figura 1 com cliente (telas, controlador) e servidor (módulos, DBs).', w:0.9},
+      {t:'Comunicação com o IARoteiro indicada fora do SCT.', w:0.6}
+    ]}
+  }, {top:'Prova praticamente fechada. Confira se as hipóteses estão anotadas — é o que separa uma solução certa de uma solução ambígua.',
+      weak:'Abra a solução proposta dessa questão e compare com a sua.'});
+
+  makeClassifier('q25Pc', 'q25pc', [
+    {t:'Controlador do caso de uso Criar passeio', a:'S', w:'Recebe o pedido do GP e coordena as entidades.'},
+    {t:'Agenda', a:'S', w:'Passo 4: o sistema acessa a agenda do roteiro; passo 6: atualiza a agenda.'},
+    {t:'Ponto turístico', a:'N', w:'Está no diagrama de classes, mas Criar passeio usa o roteiro pronto — nenhuma mensagem para os pontos.'},
+    {t:'Passeio', a:'S', w:'É criado no passo 6 e recebe os recursos.'},
+    {t:'Sistema', a:'N', w:'O sistema é o conjunto das classes, nunca uma linha de vida.'},
+    {t:'Veículo', a:'S', w:'Passo 7: busca de um recurso do tipo de veículo pedido.'},
+    {t:'Gerente de passeios', a:'S', w:'Participa como ator (linha de vida do ator), não como classe da Tabela 1. Se a Tabela 1 só pede classes, não liste o GP.'},
+    {t:'Ponto de encontro', a:'N', w:'Mesmo caso do ponto turístico.'},
+    {t:'Guia', a:'S', w:'Um dos três tipos de recurso alocados.'},
+    {t:'IARoteiro', a:'N', w:'É ator de Cadastrar roteiro, não de Criar passeio.'}
+  ], {S:'participa', N:'não participa'}, 'Candidato');
+
+  makeStepper('q25Seq', [
+    'O GP solicita <strong>criarPasseio()</strong> ao Controlador (passo 1).',
+    'O Controlador pede o roteiro e os tipos de veículo, motorista e guia (passo 2).',
+    'O GP informa os dados (passo 3).',
+    'O Controlador pede ao <strong>Roteiro</strong> as datas livres; o Roteiro consulta a sua <strong>Agenda</strong>, que devolve os pares (data, horário) com vaga (passo 4).',
+    'O Controlador apresenta as datas a partir da primeira com vaga.',
+    'O GP seleciona data e horário (passo 5).',
+    'O Controlador manda a <strong>Agenda</strong> registrar a data escolhida (passo 6, primeira metade).',
+    'E <strong>cria o Passeio</strong> do roteiro naquela data (passo 6, segunda metade).',
+    'Passo 7: busca um <strong>veículo</strong> disponível do tipo pedido…',
+    '…um <strong>motorista</strong>…',
+    '…e um <strong>guia</strong>.',
+    'Fragmento <strong>opt</strong> — extensão 1: se algum tipo não tem recurso, o sistema apresenta os tipos indisponíveis e encerra. A ficha diz "passo 4", mas a busca é no passo 7: hipótese anotada.',
+    'Reserva dos três recursos para o passeio (passo 7).',
+    'O Passeio recebe os recursos alocados.',
+    'Os recursos são apresentados e o sistema pede confirmação (passos 7 e 8).',
+    'Fragmento <strong>alt</strong>, primeiro operando: o GP confirma (passo 9) e o sistema apresenta o passeio criado (passo 10).',
+    'Segundo operando — extensão 2: o GP cancela e o caso de uso termina.'
+  ], 'Avance pelo diagrama proposto de Criar passeio. A interface do GP foi omitida.');
+
+  makeClassifier('q25Mv', 'q25mv', [
+    {t:'Tela de Cadastro de Roteiro, onde o ET escolhe os pontos', a:'V', w:'O ator age nela: View.'},
+    {t:'Controlador do caso de uso', a:'C', w:'Sincroniza a ação na View com as funções do Model.'},
+    {t:'Roteiro', a:'M', w:'Classe de negócio com os dados do roteiro.'},
+    {t:'IARoteiro', a:'X', w:'É ator externo: fica fora do SCT. O que entra é a interface com ele.'},
+    {t:'Interface IARoteiro (repassa o pedido e recebe o roteiro gerado)', a:'M', w:'Hipótese desta solução: módulo de negócio no Model, chamado pelo controlador. Não é interface com usuário.'},
+    {t:'Tela que mostra o roteiro gerado e pede confirmação', a:'V', w:'Resposta do sistema exibida ao ET (passo 6).'},
+    {t:'Ponto de Encontro', a:'M', w:'Classe de negócio.'},
+    {t:'"Sistema solicita a geração de um roteiro ao IARoteiro" (passo 4)', a:'X', w:'É passo interno, sem ação do usuário: vira função (de controlador/módulo), não um elemento próprio.'},
+    {t:'Mensagem "roteiro não gerado", com os motivos', a:'V', w:'Resposta exibida ao ET (extensão 1): precisa de tela.'}
+  ], {V:'View', C:'Controller', M:'Model', X:'nenhum'}, 'Elemento');
+
+  makeClassifier('q25Qz', 'q25qz', [
+    {t:'O IARoteiro é uma classe do Model do SCT.', a:'E', w:'É ator (sistema externo). O SCT tem um elemento de interface com ele.'},
+    {t:'No diagrama de Criar passeio, o GP envia mensagens diretamente para Agenda e Passeio.', a:'E', w:'O ator fala com o controlador (ou com a interface), que coordena as entidades.'},
+    {t:'A extensão 1 de Criar passeio cita o passo 4, mas faz sentido no passo 7.', a:'C', w:'Os recursos só são buscados no passo 7. É uma inconsistência a anotar como hipótese.'},
+    {t:'Controller e Model vão para a camada de lógica de negócios.', a:'C', w:'Regra do Exercício 6 (item 4b).'},
+    {t:'Pontos turísticos participam do diagrama de sequência de Criar passeio.', a:'E', w:'O caso de uso usa o roteiro pronto; não há mensagem para os pontos.'},
+    {t:'Cada passo da descrição detalhada gera uma tela no View.', a:'E', w:'Só os passos em que o ator age ou vê uma resposta. Passos internos viram funções.'},
+    {t:'As duas extensões de Criar passeio devem aparecer como fragmentos no diagrama.', a:'C', w:'São fluxos alternativos que encerram o caso de uso: opt/alt.'},
+    {t:'Um banco de dados pode ficar na camada de lógica, junto do seu módulo.', a:'E', w:'Bancos de dados formam a camada de persistência; cada elemento em uma camada só.'},
+    {t:'"Inclusões: (preencher)" pode ficar em branco, porque não vale ponto.', a:'E', w:'A prova manda preencher; e a capa exige anotar as hipóteses. Escreva, nem que seja "não há".'}
+  ], {C:'certo', E:'errado'}, 'Afirmação');
 
 })();
 </script>

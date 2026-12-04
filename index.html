@@ -16110,9 +16110,9 @@
         <header class="hero" id="q25-hero">
           <div class="wrap hero-grid">
             <div>
-              <div class="eyebrow">P3 · Prova 2025 · solução proposta</div>
+              <div class="eyebrow">P3 · Prova 2025 · gabarito comentado</div>
               <h1>3ª Prova de 2025: <em>Sistema City Tour</em></h1>
-              <p class="lede">O mesmo SCT da 1ª prova de 2025, agora cobrado em projeto: o diagrama de sequência de <strong style="color:var(--ink)">Criar passeio</strong> e a arquitetura MVC e em camadas de <strong style="color:var(--ink)">Cadastrar roteiro</strong>. O arquivo traz só o enunciado — a solução aqui foi montada por este guia, seguindo os roteiros das aulas (construção do diagrama de sequência e o Exercício 6 de arquitetura).</p>
+              <p class="lede">O mesmo SCT da 1ª prova de 2025, agora cobrado em projeto: o diagrama de sequência de <strong style="color:var(--ink)">Criar passeio</strong> e a arquitetura MVC e em camadas de <strong style="color:var(--ink)">Cadastrar roteiro</strong>. O gabarito oficial ("Uma possível solução") traz as classes, uma versão do diagrama de sequência e as tabelas e a figura da questão 2. Esta página segue o gabarito e comenta o que ele deixa em aberto.</p>
               <div class="hero-meta">
                 <span><strong>Ano</strong> 2025</span>
                 <span><strong>Sistema</strong> SCT · agência de turismo</span>
@@ -16132,7 +16132,7 @@
                   <div class="src-item"><span class="uc-badge">2.2</span> Tabela 2 · módulos por camada <span style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--amber);">?</span></div>
                   <div class="src-item"><span class="uc-badge">2.3</span> Figura 1 · arquitetura em camadas <span style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--amber);">?</span></div>
                 </div>
-                <div class="src-out">a questão 2 não traz valor; o guia assume <strong>5 pontos</strong></div>
+                <div class="src-out">nem o enunciado nem o gabarito dão valor à questão 2; o guia assume <strong>5 pontos</strong></div>
               </div>
             </div>
           </div>
@@ -16143,7 +16143,7 @@
           <div class="wrap">
             <div class="eyebrow">Antes de começar</div>
             <h2 class="reveal">Modo prova</h2>
-            <p class="intro reveal">Cronômetro de referência em 1h40, como nos outros módulos de prova. Tente cada questão na caixa antes de abrir a solução proposta.</p>
+            <p class="intro reveal">Cronômetro de referência em 1h40, como nos outros módulos de prova. Tente cada questão na caixa antes de abrir o gabarito.</p>
             <div class="pv-exambar reveal">
               <div>
                 <div class="pv-clock" id="q25Clock">1:40:00</div>
@@ -16162,7 +16162,7 @@
             </div>
             <div class="def-grid reveal" style="margin-top:28px;">
               <div class="def-card"><span class="dc-k">Instruções da capa</span><h3>Anote as hipóteses</h3><p>Ler atentamente; respostas claras, organizadas e sem ambiguidades; e <strong style="color:var(--ink)">todas as considerações sobre o enunciado e as hipóteses assumidas devem ser anotadas na prova</strong>. Nesta prova isso pesa: há pelo menos uma inconsistência no enunciado (veja Armadilhas).</p></div>
-              <div class="def-card"><span class="dc-k">Sobre a solução</span><h3>Proposta, não gabarito</h3><p>Não há documento oficial de solução para esta prova. Tabelas, diagramas e critérios de autocorreção abaixo são desta página, construídos com os roteiros das aulas. Divergências justificadas podem estar certas.</p></div>
+              <div class="def-card"><span class="dc-k">Sobre a solução</span><h3>Gabarito: "uma possível solução"</h3><p>O documento oficial apresenta uma versão de cada resposta. As tabelas e os diagramas abaixo seguem esse gabarito. Onde ele é omisso (as responsabilidades da Tabela 1 e o valor da questão 2), a página completa e avisa. Os critérios de autocorreção são deste guia, e divergências justificadas podem ser aceitas.</p></div>
             </div>
           </div>
         </section>
@@ -16236,7 +16236,7 @@
               <span class="pv-try-lab">Sua resposta · tente antes de abrir</span>
               <p class="pv-ask">Nome da classe e responsabilidade, uma por linha.</p>
               <textarea placeholder="Controlador · ...&#10;Roteiro · ..."></textarea>
-              <div class="pv-try-foot"><span>não esqueça a classe de controle</span><span>~12 min</span></div>
+              <div class="pv-try-foot"><span>o gabarito lista seis classes</span><span>~12 min</span></div>
             </div>
             <h3 class="reveal" style="font-family:var(--display);font-size:18px;margin:36px 0 10px;">Treino · participa do diagrama de Criar passeio?</h3>
             <div class="cls-box reveal">
@@ -16251,7 +16251,7 @@
               <div style="margin-top:16px;"><button class="sim-btn ghost" id="q25PcReset" style="margin-left:0">Reiniciar</button></div>
             </div>
             <div class="qa-card reveal" style="margin-top:28px;">
-              <span class="qlabel">Solução proposta</span>
+              <span class="qlabel">Gabarito</span>
               <p class="q">Tabela 1 — classes e responsabilidade</p>
               <button class="qa-toggle">Revelar resposta</button>
               <div class="qa-answer">
@@ -16259,17 +16259,16 @@
                   <table class="datatab">
                     <thead><tr><th>Nome</th><th>Responsabilidade</th></tr></thead>
                     <tbody>
-                      <tr><td>Controlador (Criar passeio)</td><td>Classe de controle: recebe os pedidos do GP e coordena as demais classes na ordem do caso de uso.</td></tr>
-                      <tr><td>Roteiro</td><td>Representa os roteiros; identifica o roteiro escolhido e dá acesso à sua agenda.</td></tr>
-                      <tr><td>Agenda</td><td>Guarda os pares (data, horário) do roteiro: informa os disponíveis e registra o escolhido.</td></tr>
-                      <tr><td>Passeio</td><td>Representa um passeio de um roteiro em uma data/horário, com os recursos alocados.</td></tr>
-                      <tr><td>Veículo</td><td>Representa os veículos; busca um disponível do tipo pedido e o reserva.</td></tr>
-                      <tr><td>Motorista</td><td>Representa os motoristas; busca um disponível e o reserva.</td></tr>
-                      <tr><td>Guia</td><td>Representa os guias; busca um disponível e o reserva.</td></tr>
+                      <tr><td>Roteiro</td><td>Busca as datas disponíveis na sua agenda, ocupa a data escolhida, cria o passeio e pede a alocação (ou a liberação) dos recursos.</td></tr>
+                      <tr><td>Agenda</td><td>Guarda as datas e horários do roteiro: devolve a lista de datas disponíveis e ocupa a data escolhida.</td></tr>
+                      <tr><td>Passeio</td><td>Representa o passeio criado; aloca veículo, motorista e guia e, se preciso, libera os recursos.</td></tr>
+                      <tr><td>Veículo</td><td>Aloca um veículo disponível do tipo pedido e devolve o id (ou "não existe"); libera quando pedido.</td></tr>
+                      <tr><td>Guia</td><td>Aloca um guia disponível e devolve o id (ou "não existe"); libera quando pedido.</td></tr>
+                      <tr><td>Motorista</td><td>Aloca um motorista disponível e devolve o id (ou "não existe"); libera quando pedido.</td></tr>
                     </tbody>
                   </table>
                 </div>
-                <p style="margin-top:14px;">A classe de interface (tela do GP) pode entrar na tabela se você a representar no diagrama — a solução de 2019 mostra que omiti-la é aceito. Ponto turístico e ponto de encontro <strong style="color:var(--ink)">não</strong> participam: o caso de uso usa o roteiro já pronto.</p>
+                <p style="margin-top:14px;">O gabarito lista só os seis nomes, nesta ordem, e deixa a coluna de responsabilidade em branco. As responsabilidades acima foram escritas por este guia a partir das mensagens do diagrama do gabarito. A classe de controle (<strong style="color:var(--ink)">:Controle</strong>) aparece no diagrama, mas não na tabela: incluí-la não deve custar ponto. Ponto turístico e ponto de encontro <strong style="color:var(--ink)">não</strong> participam, porque o caso de uso usa o roteiro já pronto.</p>
               </div>
             </div>
             <div class="pv-rub reveal" data-rq="1.3" style="margin-top:28px;"></div>
@@ -16281,50 +16280,48 @@
           <div class="wrap">
             <div class="pv-qhead reveal"><span class="pv-qnum">Questão 1.4</span><span class="pv-pts">3,5 pontos</span></div>
             <h2 class="reveal">O diagrama de sequência de Criar passeio</h2>
-            <p class="intro reveal">Um passo da descrição vira uma ou mais mensagens; o controlador fala com o ator e coordena as entidades; as duas extensões viram fragmentos.</p>
+            <p class="intro reveal">No gabarito, o :Controle fala com o ator e delega ao <strong style="color:var(--ink)">Roteiro</strong>, que consulta a Agenda, cria o Passeio e pede a ele a alocação dos recursos. As duas extensões viram dois fragmentos ALT, um dentro do outro.</p>
             <div class="pv-try reveal">
               <span class="pv-try-lab">Sua resposta · tente antes de abrir</span>
               <p class="pv-ask">Liste as mensagens (origem → destino : mensagem) e marque os fragmentos.</p>
-              <textarea placeholder="1. GP → Controlador : criarPasseio()&#10;..."></textarea>
+              <textarea placeholder="1. GP → :Controle : criar passeio&#10;..."></textarea>
               <div class="pv-try-foot"><span>as duas extensões precisam aparecer</span><span>~35 min</span></div>
             </div>
             <div class="ad-wrap reveal" style="margin-top:24px;">
-              <svg class="seq-svg" id="q25SeqSvg" viewBox="0 0 990 1190" role="img" aria-label="Diagrama de sequência de Criar passeio do Sistema City Tour" style="min-width:760px;">
+              <svg class="seq-svg" id="q25SeqSvg" viewBox="0 0 990 1580" role="img" aria-label="Diagrama de sequência de Criar passeio do Sistema City Tour" style="min-width:760px;">
 <g class="seq-box act"><rect x="12" y="40" width="96" height="44" rx="4"/><text x="60" y="61" text-anchor="middle">GP</text><text class="sb-st" x="60" y="75" text-anchor="middle">ator</text></g>
-<line class="seq-life" x1="60" y1="84" x2="60" y2="1182"/>
-<g class="seq-box ctr"><rect x="142" y="40" width="116" height="44" rx="4"/><text x="200" y="61" text-anchor="middle">:Controlador</text><text class="sb-st" x="200" y="75" text-anchor="middle">«controller»</text></g>
-<line class="seq-life" x1="200" y1="84" x2="200" y2="1182"/>
+<line class="seq-life" x1="60" y1="84" x2="60" y2="1572"/>
+<g class="seq-box ctr"><rect x="152" y="40" width="96" height="44" rx="4"/><text x="200" y="61" text-anchor="middle">:Controle</text><text class="sb-st" x="200" y="75" text-anchor="middle">«controle»</text></g>
+<line class="seq-life" x1="200" y1="84" x2="200" y2="1572"/>
 <g class="seq-box ent"><rect x="287" y="40" width="96" height="44" rx="4"/><text x="335" y="61" text-anchor="middle">:Roteiro</text><text class="sb-st" x="335" y="75" text-anchor="middle"></text></g>
-<line class="seq-life" x1="335" y1="84" x2="335" y2="1182"/>
+<line class="seq-life" x1="335" y1="84" x2="335" y2="1572"/>
 <g class="seq-box ent"><rect x="407" y="40" width="96" height="44" rx="4"/><text x="455" y="61" text-anchor="middle">:Agenda</text><text class="sb-st" x="455" y="75" text-anchor="middle"></text></g>
-<line class="seq-life" x1="455" y1="84" x2="455" y2="1182"/>
+<line class="seq-life" x1="455" y1="84" x2="455" y2="1572"/>
 <g class="seq-box ent"><rect x="527" y="40" width="96" height="44" rx="4"/><text x="575" y="61" text-anchor="middle">:Passeio</text><text class="sb-st" x="575" y="75" text-anchor="middle"></text></g>
-<line class="seq-life" x1="575" y1="84" x2="575" y2="1182"/>
+<line class="seq-life" x1="575" y1="84" x2="575" y2="1572"/>
 <g class="seq-box ent"><rect x="647" y="40" width="96" height="44" rx="4"/><text x="695" y="61" text-anchor="middle">:Veículo</text><text class="sb-st" x="695" y="75" text-anchor="middle"></text></g>
-<line class="seq-life" x1="695" y1="84" x2="695" y2="1182"/>
+<line class="seq-life" x1="695" y1="84" x2="695" y2="1572"/>
 <g class="seq-box ent"><rect x="765" y="40" width="100" height="44" rx="4"/><text x="815" y="61" text-anchor="middle">:Motorista</text><text class="sb-st" x="815" y="75" text-anchor="middle"></text></g>
-<line class="seq-life" x1="815" y1="84" x2="815" y2="1182"/>
+<line class="seq-life" x1="815" y1="84" x2="815" y2="1572"/>
 <g class="seq-box ent"><rect x="887" y="40" width="96" height="44" rx="4"/><text x="935" y="61" text-anchor="middle">:Guia</text><text class="sb-st" x="935" y="75" text-anchor="middle"></text></g>
-<line class="seq-life" x1="935" y1="84" x2="935" y2="1182"/>
-<g class="seq-step" data-seq="1"><line class="seq-arrow" x1="60" y1="154" x2="196" y2="154"/><path class="seq-arrow" d="M188 149 L197 154 L188 159"/><text class="seq-msg" x="68" y="147">1 · criarPasseio()</text></g>
-<g class="seq-step" data-seq="2"><line class="seq-arrow ret" x1="200" y1="190" x2="64" y2="190"/><path class="seq-arrow ret" d="M72 185 L63 190 L72 195"/><text class="seq-msg ret" x="68" y="183">2 · pedir roteiro e tipos de recurso</text></g>
-<g class="seq-step" data-seq="3"><line class="seq-arrow" x1="60" y1="226" x2="196" y2="226"/><path class="seq-arrow" d="M188 221 L197 226 L188 231"/><text class="seq-msg" x="68" y="219">3 · informarDados(idRoteiro, tipos)</text></g>
-<g class="seq-step" data-seq="4"><line class="seq-arrow" x1="200" y1="262" x2="331" y2="262"/><path class="seq-arrow" d="M323 257 L332 262 L323 267"/><text class="seq-msg" x="208" y="255">4 · buscarDatasLivres()</text><line class="seq-arrow" x1="335" y1="298" x2="451" y2="298"/><path class="seq-arrow" d="M443 293 L452 298 L443 303"/><text class="seq-msg" x="343" y="291">consultarAgenda()</text><line class="seq-arrow ret" x1="455" y1="334" x2="339" y2="334"/><path class="seq-arrow ret" d="M347 329 L338 334 L347 339"/><text class="seq-msg ret" x="343" y="327">(data, horário) com vaga</text><line class="seq-arrow ret" x1="335" y1="370" x2="204" y2="370"/><path class="seq-arrow ret" d="M212 365 L203 370 L212 375"/><text class="seq-msg ret" x="208" y="363">datas livres</text></g>
-<g class="seq-step" data-seq="5"><line class="seq-arrow ret" x1="200" y1="406" x2="64" y2="406"/><path class="seq-arrow ret" d="M72 401 L63 406 L72 411"/><text class="seq-msg ret" x="68" y="399">5 · datas a partir da 1ª com vaga</text></g>
-<g class="seq-step" data-seq="6"><line class="seq-arrow" x1="60" y1="442" x2="196" y2="442"/><path class="seq-arrow" d="M188 437 L197 442 L188 447"/><text class="seq-msg" x="68" y="435">6 · selecionar(data, horário)</text></g>
-<g class="seq-step" data-seq="7"><line class="seq-arrow" x1="200" y1="478" x2="451" y2="478"/><path class="seq-arrow" d="M443 473 L452 478 L443 483"/><text class="seq-msg" x="208" y="471">7 · atualizarAgenda(data, horário)</text></g>
-<g class="seq-step" data-seq="8"><line class="seq-arrow mk" x1="200" y1="514" x2="571" y2="514"/><path class="seq-arrow mk" d="M563 509 L572 514 L563 519"/><text class="seq-msg mk" x="208" y="507">8 · «create» criar(roteiro, data, horário)</text></g>
-<g class="seq-step" data-seq="9"><line class="seq-arrow" x1="200" y1="550" x2="691" y2="550"/><path class="seq-arrow" d="M683 545 L692 550 L683 555"/><text class="seq-msg" x="208" y="543">9 · buscarDisponível(tipo)</text><line class="seq-arrow ret" x1="695" y1="586" x2="204" y2="586"/><path class="seq-arrow ret" d="M212 581 L203 586 L212 591"/><text class="seq-msg ret" x="208" y="579">veículo | nenhum</text></g>
-<g class="seq-step" data-seq="10"><line class="seq-arrow" x1="200" y1="622" x2="811" y2="622"/><path class="seq-arrow" d="M803 617 L812 622 L803 627"/><text class="seq-msg" x="208" y="615">10 · buscarDisponível()</text><line class="seq-arrow ret" x1="815" y1="658" x2="204" y2="658"/><path class="seq-arrow ret" d="M212 653 L203 658 L212 663"/><text class="seq-msg ret" x="208" y="651">motorista | nenhum</text></g>
-<g class="seq-step" data-seq="11"><line class="seq-arrow" x1="200" y1="694" x2="931" y2="694"/><path class="seq-arrow" d="M923 689 L932 694 L923 699"/><text class="seq-msg" x="208" y="687">11 · buscarDisponível()</text><line class="seq-arrow ret" x1="935" y1="730" x2="204" y2="730"/><path class="seq-arrow ret" d="M212 725 L203 730 L212 735"/><text class="seq-msg ret" x="208" y="723">guia | nenhum</text></g>
-<g class="seq-step" data-seq="12"><g class="seq-frame"><rect x="24" y="742" width="396" height="56"/><path class="fr-tab" d="M24 742 h49 v12 l-7 7 h-42 Z"/><text class="fr-op" x="30" y="755">opt</text><text class="fr-cond" x="81" y="756">[algum tipo sem recurso disponível] · extensão 1</text></g><line class="seq-arrow ret" x1="200" y1="784" x2="64" y2="784"/><path class="seq-arrow ret" d="M72 779 L63 784 L72 789"/><text class="seq-msg ret" x="68" y="777">12 · tipos sem recurso · fim</text></g>
-<g class="seq-step" data-seq="13"><line class="seq-arrow" x1="200" y1="820" x2="691" y2="820"/><path class="seq-arrow" d="M683 815 L692 820 L683 825"/><text class="seq-msg" x="208" y="813">13 · reservar(passeio)</text><line class="seq-arrow" x1="200" y1="856" x2="811" y2="856"/><path class="seq-arrow" d="M803 851 L812 856 L803 861"/><text class="seq-msg" x="208" y="849">reservar(passeio)</text><line class="seq-arrow" x1="200" y1="892" x2="931" y2="892"/><path class="seq-arrow" d="M923 887 L932 892 L923 897"/><text class="seq-msg" x="208" y="885">reservar(passeio)</text></g>
-<g class="seq-step" data-seq="14"><line class="seq-arrow" x1="200" y1="928" x2="571" y2="928"/><path class="seq-arrow" d="M563 923 L572 928 L563 933"/><text class="seq-msg" x="208" y="921">14 · alocar(veículo, motorista, guia)</text></g>
-<g class="seq-step" data-seq="15"><line class="seq-arrow ret" x1="200" y1="964" x2="64" y2="964"/><path class="seq-arrow ret" d="M72 959 L63 964 L72 969"/><text class="seq-msg ret" x="68" y="957">15 · recursos reservados · confirma?</text></g>
-<g class="seq-step" data-seq="16"><g class="seq-frame"><rect x="24" y="976" width="396" height="182"/><path class="fr-tab" d="M24 976 h49 v12 l-7 7 h-42 Z"/><text class="fr-op" x="30" y="989">alt</text><text class="fr-cond" x="81" y="990">[GP confirma]</text><line class="fr-sep" x1="24" y1="1066" x2="420" y2="1066"/><text class="fr-cond" x="32" y="1079">[GP cancela] · extensão 2</text></g><line class="seq-arrow" x1="60" y1="1018" x2="196" y2="1018"/><path class="seq-arrow" d="M188 1013 L197 1018 L188 1023"/><text class="seq-msg" x="68" y="1011">16 · confirmar()</text><line class="seq-arrow ret" x1="200" y1="1054" x2="64" y2="1054"/><path class="seq-arrow ret" d="M72 1049 L63 1054 L72 1059"/><text class="seq-msg ret" x="68" y="1047">17 · passeio criado</text></g>
-<g class="seq-step" data-seq="17"><line class="seq-arrow" x1="60" y1="1108" x2="196" y2="1108"/><path class="seq-arrow" d="M188 1103 L197 1108 L188 1113"/><text class="seq-msg" x="68" y="1101">18 · cancelar()</text><line class="seq-arrow ret" x1="200" y1="1144" x2="64" y2="1144"/><path class="seq-arrow ret" d="M72 1139 L63 1144 L72 1149"/><text class="seq-msg ret" x="68" y="1137">fim do caso de uso</text></g>
+<line class="seq-life" x1="935" y1="84" x2="935" y2="1572"/>
+<g class="seq-step" data-seq="1"><line class="seq-arrow" x1="60" y1="154" x2="196" y2="154"/><path class="seq-arrow" d="M188 149 L197 154 L188 159"/><text class="seq-msg" x="68" y="147">criar passeio</text></g>
+<g class="seq-step" data-seq="2"><line class="seq-arrow ret" x1="200" y1="190" x2="64" y2="190"/><path class="seq-arrow ret" d="M72 185 L63 190 L72 195"/><text class="seq-msg ret" x="68" y="183">solicitar dados</text></g>
+<g class="seq-step" data-seq="3"><line class="seq-arrow" x1="60" y1="226" x2="196" y2="226"/><path class="seq-arrow" d="M188 221 L197 226 L188 231"/><text class="seq-msg" x="68" y="219">dados</text></g>
+<g class="seq-step" data-seq="4"><line class="seq-arrow" x1="200" y1="262" x2="331" y2="262"/><path class="seq-arrow" d="M323 257 L332 262 L323 267"/><text class="seq-msg" x="208" y="255">buscar data disponível</text><line class="seq-arrow" x1="335" y1="298" x2="451" y2="298"/><path class="seq-arrow" d="M443 293 L452 298 L443 303"/><text class="seq-msg" x="343" y="291">buscar data disponível</text><line class="seq-arrow ret" x1="455" y1="334" x2="339" y2="334"/><path class="seq-arrow ret" d="M347 329 L338 334 L347 339"/><text class="seq-msg ret" x="343" y="327">lista de datas disponíveis</text><line class="seq-arrow ret" x1="335" y1="370" x2="204" y2="370"/><path class="seq-arrow ret" d="M212 365 L203 370 L212 375"/><text class="seq-msg ret" x="208" y="363">lista de datas disponíveis</text></g>
+<g class="seq-step" data-seq="5"><line class="seq-arrow ret" x1="200" y1="406" x2="64" y2="406"/><path class="seq-arrow ret" d="M72 401 L63 406 L72 411"/><text class="seq-msg ret" x="68" y="399">solicitar seleção</text></g>
+<g class="seq-step" data-seq="6"><line class="seq-arrow" x1="60" y1="442" x2="196" y2="442"/><path class="seq-arrow" d="M188 437 L197 442 L188 447"/><text class="seq-msg" x="68" y="435">data selecionada</text></g>
+<g class="seq-step" data-seq="7"><line class="seq-arrow" x1="200" y1="478" x2="331" y2="478"/><path class="seq-arrow" d="M323 473 L332 478 L323 483"/><text class="seq-msg" x="208" y="471">criar passeio</text><line class="seq-arrow" x1="335" y1="514" x2="451" y2="514"/><path class="seq-arrow" d="M443 509 L452 514 L443 519"/><text class="seq-msg" x="343" y="507">ocupar data</text><line class="seq-arrow ret" x1="455" y1="550" x2="339" y2="550"/><path class="seq-arrow ret" d="M347 545 L338 550 L347 555"/><text class="seq-msg ret" x="343" y="543">data ocupada</text></g>
+<g class="seq-step" data-seq="8"><line class="seq-arrow mk" x1="335" y1="586" x2="571" y2="586"/><path class="seq-arrow mk" d="M563 581 L572 586 L563 591"/><text class="seq-msg mk" x="343" y="579">«create» criar</text></g>
+<g class="seq-step" data-seq="9"><line class="seq-arrow" x1="335" y1="622" x2="571" y2="622"/><path class="seq-arrow" d="M563 617 L572 622 L563 627"/><text class="seq-msg" x="343" y="615">alocar recursos</text><line class="seq-arrow" x1="575" y1="658" x2="691" y2="658"/><path class="seq-arrow" d="M683 653 L692 658 L683 663"/><text class="seq-msg" x="583" y="651">alocar veículo</text><line class="seq-arrow ret" x1="695" y1="694" x2="579" y2="694"/><path class="seq-arrow ret" d="M587 689 L578 694 L587 699"/><text class="seq-msg ret" x="583" y="687">idVeiculo/não existe</text></g>
+<g class="seq-step" data-seq="10"><line class="seq-arrow" x1="575" y1="730" x2="811" y2="730"/><path class="seq-arrow" d="M803 725 L812 730 L803 735"/><text class="seq-msg" x="583" y="723">alocar motorista</text><line class="seq-arrow ret" x1="815" y1="766" x2="579" y2="766"/><path class="seq-arrow ret" d="M587 761 L578 766 L587 771"/><text class="seq-msg ret" x="583" y="759">idMotorista/não existe</text></g>
+<g class="seq-step" data-seq="11"><line class="seq-arrow" x1="575" y1="802" x2="931" y2="802"/><path class="seq-arrow" d="M923 797 L932 802 L923 807"/><text class="seq-msg" x="583" y="795">alocar guia</text><line class="seq-arrow ret" x1="935" y1="838" x2="579" y2="838"/><path class="seq-arrow ret" d="M587 833 L578 838 L587 843"/><text class="seq-msg ret" x="583" y="831">idGuia/não existe</text><line class="seq-arrow ret" x1="575" y1="874" x2="339" y2="874"/><path class="seq-arrow ret" d="M347 869 L338 874 L347 879"/><text class="seq-msg ret" x="343" y="867">resultado da alocação</text></g>
+<g class="seq-step" data-seq="12"><g class="seq-frame"><rect x="20" y="886" width="955" height="662"/><path class="fr-tab" d="M20 886 h49 v12 l-7 7 h-42 Z"/><text class="fr-op" x="26" y="899">alt</text><text class="fr-cond" x="77" y="900">[tem recursos]</text><line class="fr-sep" x1="20" y1="1312" x2="975" y2="1312"/><text class="fr-cond" x="28" y="1325">[faltam recursos] · extensão 1</text></g><line class="seq-arrow ret" x1="335" y1="928" x2="204" y2="928"/><path class="seq-arrow ret" d="M212 923 L203 928 L212 933"/><text class="seq-msg ret" x="208" y="921">passeio criado</text><line class="seq-arrow ret" x1="200" y1="964" x2="64" y2="964"/><path class="seq-arrow ret" d="M72 959 L63 964 L72 969"/><text class="seq-msg ret" x="68" y="957">pedir confirmação</text><line class="seq-arrow" x1="60" y1="1000" x2="196" y2="1000"/><path class="seq-arrow" d="M188 995 L197 1000 L188 1005"/><text class="seq-msg" x="68" y="993">resposta</text></g>
+<g class="seq-step" data-seq="13"><g class="seq-frame"><rect x="30" y="1012" width="935" height="290"/><path class="fr-tab" d="M30 1012 h49 v12 l-7 7 h-42 Z"/><text class="fr-op" x="36" y="1025">alt</text><text class="fr-cond" x="87" y="1026">[confirma]</text><line class="fr-sep" x1="30" y1="1066" x2="965" y2="1066"/><text class="fr-cond" x="38" y="1079">[não confirma] · extensão 2</text></g><line class="seq-arrow ret" x1="200" y1="1054" x2="64" y2="1054"/><path class="seq-arrow ret" d="M72 1049 L63 1054 L72 1059"/><text class="seq-msg ret" x="68" y="1047">apresentar m1</text></g>
+<g class="seq-step" data-seq="14"><line class="seq-arrow" x1="200" y1="1108" x2="331" y2="1108"/><path class="seq-arrow" d="M323 1103 L332 1108 L323 1113"/><text class="seq-msg" x="208" y="1101">não confirma</text><line class="seq-arrow" x1="335" y1="1144" x2="571" y2="1144"/><path class="seq-arrow" d="M563 1139 L572 1144 L563 1149"/><text class="seq-msg" x="343" y="1137">liberar recursos</text><line class="seq-arrow" x1="575" y1="1180" x2="691" y2="1180"/><path class="seq-arrow" d="M683 1175 L692 1180 L683 1185"/><text class="seq-msg" x="583" y="1173">liberar</text><line class="seq-arrow" x1="575" y1="1216" x2="811" y2="1216"/><path class="seq-arrow" d="M803 1211 L812 1216 L803 1221"/><text class="seq-msg" x="583" y="1209">liberar</text><line class="seq-arrow" x1="575" y1="1252" x2="931" y2="1252"/><path class="seq-arrow" d="M923 1247 L932 1252 L923 1257"/><text class="seq-msg" x="583" y="1245">liberar</text><line class="seq-arrow ret" x1="200" y1="1288" x2="64" y2="1288"/><path class="seq-arrow ret" d="M72 1283 L63 1288 L72 1293"/><text class="seq-msg ret" x="68" y="1281">apresentar m2</text></g>
+<g class="seq-step" data-seq="15"><line class="seq-arrow" x1="335" y1="1354" x2="571" y2="1354"/><path class="seq-arrow" d="M563 1349 L572 1354 L563 1359"/><text class="seq-msg" x="343" y="1347">liberar recursos</text><line class="seq-arrow" x1="575" y1="1390" x2="691" y2="1390"/><path class="seq-arrow" d="M683 1385 L692 1390 L683 1395"/><text class="seq-msg" x="583" y="1383">liberar</text><line class="seq-arrow" x1="575" y1="1426" x2="811" y2="1426"/><path class="seq-arrow" d="M803 1421 L812 1426 L803 1431"/><text class="seq-msg" x="583" y="1419">liberar</text><line class="seq-arrow" x1="575" y1="1462" x2="931" y2="1462"/><path class="seq-arrow" d="M923 1457 L932 1462 L923 1467"/><text class="seq-msg" x="583" y="1455">liberar</text><line class="seq-arrow ret" x1="335" y1="1498" x2="204" y2="1498"/><path class="seq-arrow ret" d="M212 1493 L203 1498 L212 1503"/><text class="seq-msg ret" x="208" y="1491">passeio sem recursos</text><line class="seq-arrow ret" x1="200" y1="1534" x2="64" y2="1534"/><path class="seq-arrow ret" d="M72 1529 L63 1534 L72 1539"/><text class="seq-msg ret" x="68" y="1527">apresentar m3</text></g>
 </svg>
-              <div class="seq-readout"><div class="sr-n" id="q25SeqN">passo 0 de 17</div><p class="sr-t" id="q25SeqT">—</p></div>
+              <div class="seq-readout"><div class="sr-n" id="q25SeqN">passo 0 de 15</div><p class="sr-t" id="q25SeqT">—</p></div>
               <div class="seq-controls">
                 <button class="sim-btn" id="q25SeqNext">Avançar</button>
                 <button class="sim-btn ghost" id="q25SeqAuto">Rodar tudo</button>
@@ -16333,8 +16330,8 @@
               </div>
             </div>
             <div class="callout amber reveal" style="margin-top:24px;">
-              <div class="eyebrow">Hipóteses que este diagrama assume — anote as suas na prova</div>
-              <p>(1) A extensão 1 diz "passo 4", mas os recursos só são buscados no <strong>passo 7</strong>; o diagrama a põe depois das buscas. (2) Como o passeio já foi criado no passo 6, quem encerra nas extensões teria de desfazê-lo — a descrição não pede, e o diagrama só encerra. (3) A interface do GP foi omitida; o ator fala direto com o controlador.</p>
+              <div class="eyebrow">Como o gabarito resolve o enunciado</div>
+              <p>(1) A extensão 1 cita o "passo 4", mas o gabarito trata a falta de recursos <strong>depois da alocação</strong> (passo 7), no operando [faltam recursos]. A hipótese precisa ser anotada na prova. (2) Nas duas saídas alternativas o Passeio <strong>libera os recursos</strong> já alocados, algo que a descrição não pede, mas que evita recursos presos. (3) Mensagens do sistema: <strong>m1</strong> passeio criado com sucesso; <strong>m2</strong> criação do passeio cancelada pelo ator; <strong>m3</strong> não existem recursos dos tipos solicitados. (4) No gabarito, o GP não tem caixa (só as setas dele aparecem) e dois retornos não têm rótulo; aqui eles aparecem como "data ocupada" e "resultado da alocação".</p>
             </div>
             <div class="pv-rub reveal" data-rq="1.4" style="margin-top:28px;"></div>
           </div>
@@ -16345,7 +16342,7 @@
           <div class="wrap">
             <div class="pv-qhead reveal"><span class="pv-qnum">Questão 2.1</span><span class="pv-pts">sem valor no enunciado</span></div>
             <h2 class="reveal">Cadastrar roteiro em MVC</h2>
-            <p class="intro reveal">Mesmo roteiro do Exercício 6 (P3 · Exercício SGRB): telas onde o ator age vão para a View; um Controller por caso de uso; as classes de negócio — com as funções que o usuário observa — vão para o Model.</p>
+            <p class="intro reveal">Mesmo roteiro do Exercício 6 (P3 · Exercício SGRB): telas onde o ator age vão para a View; um Controller por caso de uso; as funções que o usuário observa vão para o Model. No gabarito, o Model tem módulos com nome de função (cadastrar, solicitar, gerar), e não entidades.</p>
             <div class="compare reveal">
               <div class="compare-card a">
                 <h3>Descrição de Cadastrar roteiro</h3>
@@ -16364,7 +16361,7 @@
               </div>
               <div class="compare-card b">
                 <h3>Onde fica o IARoteiro?</h3>
-                <p style="color:var(--ink-soft);margin:0;">O IARoteiro é um <strong style="color:var(--ink)">ator</strong> (sistema externo), não uma classe do SCT. O SCT precisa de um elemento que converse com ele. Como não é interface com o usuário, esta solução não o põe na View: ele vira um módulo de negócio no Model, <em>Interface IARoteiro</em>, chamado pelo controlador. Anote essa hipótese — a aula não trata sistemas externos no MVC.</p>
+                <p style="color:var(--ink-soft);margin:0;">O IARoteiro é um <strong style="color:var(--ink)">ator</strong> (sistema externo), não uma classe do SCT. No gabarito, quem conversa com ele é o <em>Solicitador de roteiro para IA</em>, no Model. Na Figura 2, aparece ainda uma <em>Interface Comm. IARoteiro</em> na persistência do servidor.</p>
                 <div class="verdict">ator externo ≠ classe · a interface com ele é classe</div>
               </div>
             </div>
@@ -16389,7 +16386,7 @@
               <div style="margin-top:16px;"><button class="sim-btn ghost" id="q25MvReset" style="margin-left:0">Reiniciar</button></div>
             </div>
             <div class="qa-card reveal" style="margin-top:28px;">
-              <span class="qlabel">Solução proposta</span>
+              <span class="qlabel">Gabarito</span>
               <p class="q">Tabela 1 — elementos ou classes do MVC</p>
               <button class="qa-toggle">Revelar resposta</button>
               <div class="qa-answer">
@@ -16397,14 +16394,14 @@
                   <table class="datatab">
                     <thead><tr><th>View (IHC)</th><th>Controller</th><th>Model</th></tr></thead>
                     <tbody>
-                      <tr><td>Tela de Cadastro de Roteiro (seleção dos pontos)</td><td>Controlador</td><td>Roteiro</td></tr>
-                      <tr><td>Tela de Confirmação do Roteiro (resultado gerado)</td><td></td><td>Ponto Turístico</td></tr>
-                      <tr><td>Tela de Mensagem (cadastro realizado / roteiro não gerado)</td><td></td><td>Ponto de Encontro</td></tr>
-                      <tr><td></td><td></td><td>Interface IARoteiro</td></tr>
+                      <tr><td>Cadastro de roteiro</td><td>Controller 1</td><td>Cadastrador de roteiro</td></tr>
+                      <tr><td>Com pontos turísticos e pontos de encontro</td><td></td><td>Solicitador de roteiro para IA rot</td></tr>
+                      <tr><td>Tela de roteiro final</td><td></td><td>Gerador de roteiro</td></tr>
+                      <tr><td>Msg de cadastro realizado</td><td></td><td></td></tr>
                     </tbody>
                   </table>
                 </div>
-                <p style="margin-top:14px;">A Tela de Mensagem pode ser parte da Tela de Confirmação; o que importa é que toda resposta do sistema exibida ao ET tenha uma tela. O Controller fica como "Controlador", como pediu o item 2c do Exercício 6.</p>
+                <p style="margin-top:14px;">Tabela transcrita do gabarito. A segunda linha da View continua a primeira: é a tela de cadastro, onde o ET escolhe os pontos turísticos e de encontro. "IA rot" é o IARoteiro. O Model não lista Roteiro nem os pontos como entidades: são três módulos, cada um com uma função do caso de uso. O gabarito não traz tela para a mensagem de roteiro não gerado (extensão 1); incluí-la é uma boa hipótese.</p>
               </div>
             </div>
             <div class="pv-rub reveal" data-rq="2.1" style="margin-top:28px;"></div>
@@ -16421,10 +16418,10 @@
               <span class="pv-try-lab">Sua resposta · tente antes de abrir</span>
               <p class="pv-ask">Preencha a Tabela 2 e distribua os módulos entre cliente e servidor.</p>
               <textarea placeholder="Apresentação: ...&#10;Lógica de Negócios: ...&#10;Persistência: ..."></textarea>
-              <div class="pv-try-foot"><span>a Interface IARoteiro precisa de banco?</span><span>~15 min</span></div>
+              <div class="pv-try-foot"><span>o solicitador precisa de armazenador?</span><span>~15 min</span></div>
             </div>
             <div class="qa-card reveal" style="margin-top:28px;">
-              <span class="qlabel">Solução proposta</span>
+              <span class="qlabel">Gabarito</span>
               <p class="q">Tabela 2 — elementos da arquitetura em camadas</p>
               <button class="qa-toggle">Revelar resposta</button>
               <div class="qa-answer">
@@ -16432,32 +16429,33 @@
                   <table class="datatab">
                     <thead><tr><th>Apresentação</th><th>Lógica de Negócios</th><th>Persistência</th></tr></thead>
                     <tbody>
-                      <tr><td>Tela de Cadastro de Roteiro</td><td>Controlador</td><td>DB Roteiro</td></tr>
-                      <tr><td>Tela de Confirmação do Roteiro</td><td>Módulo Roteiro</td><td>DB Ponto Turístico</td></tr>
-                      <tr><td>Tela de Mensagem</td><td>Módulo Ponto Turístico</td><td>DB Ponto de Encontro</td></tr>
-                      <tr><td></td><td>Módulo Ponto de Encontro</td><td></td></tr>
-                      <tr><td></td><td>Módulo Interface IARoteiro</td><td></td></tr>
+                      <tr><td>Tela de cadastro roteiro</td><td>Cadastrador de Roteiros</td><td>Armazenador do cadastrador</td></tr>
+                      <tr><td>Tela de gerador de roteiro</td><td>Solicitador de roteiros</td><td></td></tr>
+                      <tr><td></td><td>Gerador de Roteiro</td><td>Armazenador de roteiros</td></tr>
                     </tbody>
                   </table>
                 </div>
-                <p style="margin-top:14px;">A Interface IARoteiro não guarda dados: só repassa o pedido e devolve o roteiro gerado. Por isso, nesta solução, ela não tem DB — a regra "uma persistência por módulo de negócio" vale para os módulos que têm dados persistentes (P3 · 06).</p>
+                <p style="margin-top:14px;">Só o Solicitador fica sem armazenador: ele não guarda dados, apenas repassa o pedido ao IARoteiro. O Controller não aparece na Tabela 2, mas está na Figura 2.</p>
                 <div class="xa-arq" style="margin-top:20px;">
                   <div class="xa-cols">
                     <div class="xa-side">
                       <h4>Cliente <small>(Front)</small></h4>
-                      <div class="xa-ly ap"><div class="xl-n">Apresentação</div><div class="xa-chips"><span class="xa-chip">Tela de Cadastro de Roteiro</span><span class="xa-chip">Tela de Confirmação do Roteiro</span><span class="xa-chip">Tela de Mensagem</span></div></div>
-                      <div class="xa-ly ln"><div class="xl-n">Lógica de Negócios</div><div class="xa-chips"><span class="xa-chip">Controlador</span></div></div>
-                      <div class="xa-ly pe"><div class="xl-n">Persistência</div><div class="xa-empty">vazia</div></div>
+                      <div class="xa-ly ap"><div class="xl-n">Apresentação</div><div class="xa-chips"><span class="xa-chip">Tela de Cadastro de Roteiro</span><span class="xa-chip">Tela de Gerador de Roteiro</span></div></div>
+                      <div class="xa-ly ln"><div class="xl-n">Lógica de Negócios</div><div class="xa-chips"><span class="xa-chip">Controlador</span><span class="xa-chip">Gerador de Roteiro</span></div></div>
+                      <div class="xa-ly pe"><div class="xl-n">Persistência</div><div class="xa-chips"><span class="xa-chip">Armazenador de Roteiros</span></div></div>
                     </div>
                     <div class="xa-side">
                       <h4>Servidor <small>(Backend)</small></h4>
                       <div class="xa-ly ap"><div class="xl-n">Apresentação</div><div class="xa-empty">vazia</div></div>
-                      <div class="xa-ly ln"><div class="xl-n">Lógica de Negócios</div><div class="xa-chips"><span class="xa-chip">Módulo Roteiro</span><span class="xa-chip">Módulo Ponto Turístico</span><span class="xa-chip">Módulo Ponto de Encontro</span><span class="xa-chip">Módulo Interface IARoteiro ⇄ IARoteiro</span></div></div>
-                      <div class="xa-ly pe"><div class="xl-n">Persistência</div><div class="xa-chips"><span class="xa-chip">DB Roteiro</span><span class="xa-chip">DB Ponto Turístico</span><span class="xa-chip">DB Ponto de Encontro</span></div></div>
+                      <div class="xa-ly ln"><div class="xl-n">Lógica de Negócios</div><div class="xa-chips"><span class="xa-chip">Cadastrador de Roteiro</span><span class="xa-chip">Solicitador de Roteiro</span></div></div>
+                      <div class="xa-ly pe"><div class="xl-n">Persistência</div><div class="xa-chips"><span class="xa-chip">Armazenador cadastrador</span><span class="xa-chip">Interface Comm. IARoteiro</span></div></div>
                     </div>
                   </div>
                 </div>
-                <p style="margin-top:14px;">Figura 1 com a mesma divisão do slide 8 do Exercício 6: telas e controlador no cliente, módulos de negócio e bancos no servidor. A seta ⇄ indica a comunicação com o sistema externo, que fica fora das duas colunas.</p>
+                <p style="margin-top:14px;">Figura 2 do gabarito ("uma possível versão"): cliente e servidor, cada um com as três camadas, ligados por um barramento. O gabarito divide os módulos entre os dois lados: o Gerador e o seu armazenador ficam no cliente; o Cadastrador, o Solicitador, o armazenador do cadastrador e a interface de comunicação com o IARoteiro ficam no servidor.</p>
+                <div class="callout cyan" style="margin-top:16px;">
+                  <p>Dois detalhes do gabarito para anotar se você fizer diferente: a <strong>Interface Comm. IARoteiro</strong> só aparece na figura, e na camada de persistência; o <strong>Controlador</strong> também só aparece na figura. Pôr todos os módulos de negócio no servidor, como no slide 8 do Exercício 6, é uma alternativa justificável.</p>
+                </div>
               </div>
             </div>
             <div class="pv-rub reveal" data-rq="2.2" style="margin-top:28px;"></div>
@@ -16469,17 +16467,17 @@
           <div class="wrap">
             <div class="eyebrow">Onde é fácil perder ponto</div>
             <h2 class="reveal">Armadilhas desta prova</h2>
-            <p class="intro reveal">Não há comentários de correção de 2025 — esta lista junta os erros apontados nas correções de 2019 (P3) e de 2025 (P1) com as inconsistências deste enunciado.</p>
+            <p class="intro reveal">Esta lista junta o que o gabarito de 2025 mostra, os erros apontados nas correções de 2019 (P3) e de 2025 (P1) e as inconsistências deste enunciado.</p>
             <div class="def-grid three reveal">
-              <div class="def-card"><span class="dc-k">Q1 · enunciado</span><h3>Extensão no passo errado</h3><p>A extensão 1 aponta o passo 4, mas a busca de recursos é no passo 7. Anote a hipótese e posicione o fragmento depois das buscas.</p></div>
+              <div class="def-card"><span class="dc-k">Q1 · enunciado</span><h3>Extensão no passo errado</h3><p>A extensão 1 aponta o passo 4, mas a alocação de recursos é no passo 7. O gabarito trata a falta de recursos depois da alocação. Anote a hipótese.</p></div>
               <div class="def-card"><span class="dc-k">Q1 · enunciado</span><h3>"Inclusões: (preencher)"</h3><p>As duas fichas deixam o campo em aberto. Preencha — nem que seja "não há" — e justifique.</p></div>
               <div class="def-card"><span class="dc-k">Q1</span><h3>"Sistema" como linha de vida</h3><p>O sistema é o conjunto das classes. Quem recebe o pedido do ator é o controlador (ou a interface).</p></div>
               <div class="def-card"><span class="dc-k">Q1</span><h3>Sem controlador</h3><p>Sem a classe de controle a lógica do diagrama se perde — foi a crítica de 2019.</p></div>
               <div class="def-card"><span class="dc-k">Q1</span><h3>Classes que não participam</h3><p>Ponto turístico e ponto de encontro estão no diagrama de classes, mas Criar passeio não troca mensagens com eles.</p></div>
-              <div class="def-card"><span class="dc-k">Q2</span><h3>IARoteiro como classe do SCT</h3><p>É ator externo. O SCT tem uma classe/módulo de interface com ele — essa sim entra na arquitetura.</p></div>
+              <div class="def-card"><span class="dc-k">Q2</span><h3>IARoteiro como classe do SCT</h3><p>É ator externo. O SCT tem um módulo que fala com ele (no gabarito, o Solicitador e a Interface Comm. IARoteiro), e esse sim entra na arquitetura.</p></div>
               <div class="def-card"><span class="dc-k">Q2</span><h3>Passo interno virando tela</h3><p>"Sistema solicita a geração ao IARoteiro" não tem ação do ET: é função, não tela.</p></div>
               <div class="def-card"><span class="dc-k">Q2</span><h3>Elemento em duas camadas</h3><p>Cada elemento fica em uma camada só. Banco de dados é sempre persistência.</p></div>
-              <div class="def-card"><span class="dc-k">Q2</span><h3>Só uma figura</h3><p>A Figura 1 é obrigatória além das tabelas: a questão 2.3 pede o modelo com os elementos alocados.</p></div>
+              <div class="def-card"><span class="dc-k">Q1</span><h3>Recursos presos</h3><p>Nas duas saídas alternativas, o gabarito manda liberar os recursos já alocados. Encerrar sem liberar deixa veículo, motorista e guia reservados à toa.</p></div>
             </div>
           </div>
         </section>
@@ -16489,7 +16487,7 @@
           <div class="wrap">
             <div class="eyebrow">Fechamento</div>
             <h2 class="reveal">Sua nota estimada</h2>
-            <p class="intro reveal">Questão 1 com os valores do enunciado (1,5 + 3,5); questão 2 com os 5 pontos assumidos por este guia. É diagnóstico, não previsão.</p>
+            <p class="intro reveal">Questão 1 com os valores do enunciado (1,5 + 3,5); questão 2 com os 5 pontos assumidos por este guia, já que nem o enunciado nem o gabarito dão valor a ela. É diagnóstico, não previsão.</p>
             <div class="pv-final reveal">
               <div class="pv-bignum" id="q25FinalNum">0,0<small> / 10,0</small></div>
               <p id="q25FinalMsg">Marque os critérios nas autocorreções de cada questão para montar o diagnóstico.</p>
@@ -16517,7 +16515,7 @@
             <div class="eyebrow">Quiz</div>
             <h2 class="reveal">Certo ou errado?</h2>
             <div class="cls-box reveal">
-              <div class="cls-counter" id="q25QzCounter">Afirmação 1 de 9</div>
+              <div class="cls-counter" id="q25QzCounter">Afirmação 1 de 10</div>
               <div class="cls-stmt" id="q25QzStmt">—</div>
               <div class="cls-opts" id="q25QzOpts">
                 <button class="tab" data-q25qz="C">Certo</button>
@@ -16533,8 +16531,8 @@
         <div class="module-footer">
           <div class="wrap">
             <div class="refs">
-              PCS 3213 — 3ª Prova de 2025 · Sistema City Tour (enunciado)<br>
-              [1] Solução, critérios e armadilhas: propostos por este guia, sem documento oficial de correção<br>
+              PCS 3213 — 3ª Prova de 2025 · Sistema City Tour (enunciado e gabarito "Uma possível solução")<br>
+              [1] Responsabilidades da Tabela 1, critérios de autocorreção e armadilhas: escritos por este guia a partir do gabarito<br>
               [2] Módulos P1 · 11 (construção do diagrama de sequência), P3 · 03 e P3 · Exercício SGRB (arquitetura) e P1 · Prova 2025 deste guia
             </div>
             <div class="credit">P3 · Prova 2025 · PCS 3213 Engenharia de Software — EPUSP</div>
@@ -21978,42 +21976,42 @@
   /* ---------- P3 2025 · City Tour ---------- */
   makeExam('q25', 'page-prova-p3-2025', {
     '1.3': {pts:1.5, crit:[
-      {t:'Incluí a classe de controle do caso de uso.', w:0.4},
-      {t:'Incluí Roteiro, Agenda e Passeio.', w:0.4},
-      {t:'Incluí Veículo, Motorista e Guia.', w:0.3},
-      {t:'Escrevi a responsabilidade de cada uma, e não incluí ponto turístico, ponto de encontro nem "Sistema".', w:0.4}
+      {t:'Incluí Roteiro, Agenda e Passeio.', w:0.5},
+      {t:'Incluí Veículo, Motorista e Guia.', w:0.4},
+      {t:'Escrevi a responsabilidade de cada classe.', w:0.4},
+      {t:'Não incluí ponto turístico, ponto de encontro nem "Sistema".', w:0.2}
     ]},
     '1.4': {pts:3.5, crit:[
-      {t:'O ator só fala com o controlador (ou com a interface), nunca com as entidades.', w:0.5},
-      {t:'Consulta à agenda do roteiro e apresentação das datas com vaga.', w:0.5},
-      {t:'Atualização da agenda e criação do Passeio (mensagem de criação).', w:0.5},
-      {t:'Busca e reserva de um recurso de cada tipo (veículo, motorista, guia).', w:0.6},
-      {t:'Fragmento para a extensão 1 (recurso indisponível) com encerramento.', w:0.5},
-      {t:'Fragmento para a extensão 2 (GP não confirma) com encerramento.', w:0.5},
-      {t:'Anotei as hipóteses (passo da extensão 1, interface omitida etc.).', w:0.4}
+      {t:'O ator só fala com o :Controle, nunca com as entidades.', w:0.4},
+      {t:'O Roteiro consulta a Agenda e as datas disponíveis chegam ao GP.', w:0.5},
+      {t:'Ocupação da data na Agenda e criação do Passeio (mensagem de criação).', w:0.5},
+      {t:'Alocação de veículo, motorista e guia, com retorno de id ou "não existe".', w:0.6},
+      {t:'Fragmento para a falta de recursos (extensão 1), com liberação dos recursos e mensagem m3.', w:0.5},
+      {t:'Fragmento para o GP não confirmar (extensão 2), com liberação dos recursos e mensagem m2.', w:0.5},
+      {t:'Confirmação do GP com a mensagem m1, e hipótese do passo da extensão 1 anotada.', w:0.5}
     ]},
     '2.1': {pts:1.5, crit:[
-      {t:'View com uma tela para cada momento em que o ET age ou vê resultado.', w:0.5},
-      {t:'Um Controller para o caso de uso, chamado "Controlador".', w:0.4},
-      {t:'Model com Roteiro, Ponto Turístico, Ponto de Encontro e a interface com o IARoteiro — sem o IARoteiro como classe.', w:0.6}
+      {t:'View com as telas do ET: cadastro (pontos turísticos e de encontro), roteiro final e mensagem de cadastro realizado.', w:0.5},
+      {t:'Um Controller para o caso de uso.', w:0.4},
+      {t:'Model com módulos de função (cadastrar, solicitar à IA, gerar roteiro), sem o IARoteiro como classe.', w:0.6}
     ]},
     '2.2': {pts:3.5, crit:[
-      {t:'Tabela 2: telas na apresentação; controlador e módulos na lógica de negócios.', w:0.8},
-      {t:'Uma persistência (DB) para cada módulo de negócio com dados.', w:0.7},
+      {t:'Tabela 2: telas na apresentação; cadastrador, solicitador e gerador na lógica de negócios.', w:0.8},
+      {t:'Armazenadores (persistência) para os módulos que guardam dados: cadastrador e roteiros.', w:0.7},
       {t:'Nenhum elemento em duas camadas.', w:0.5},
-      {t:'Figura 1 com cliente (telas, controlador) e servidor (módulos, DBs).', w:0.9},
-      {t:'Comunicação com o IARoteiro indicada fora do SCT.', w:0.6}
+      {t:'Figura com cliente e servidor, cada um com as três camadas, ligados entre si.', w:0.9},
+      {t:'Comunicação com o IARoteiro representada (Interface Comm. IARoteiro).', w:0.6}
     ]}
   }, {top:'Prova praticamente fechada. Confira se as hipóteses estão anotadas — é o que separa uma solução certa de uma solução ambígua.',
-      weak:'Abra a solução proposta dessa questão e compare com a sua.'});
+      weak:'Abra o gabarito dessa questão e compare com a sua.'});
 
   makeClassifier('q25Pc', 'q25pc', [
-    {t:'Controlador do caso de uso Criar passeio', a:'S', w:'Recebe o pedido do GP e coordena as entidades.'},
-    {t:'Agenda', a:'S', w:'Passo 4: o sistema acessa a agenda do roteiro; passo 6: atualiza a agenda.'},
+    {t:'Controlador do caso de uso Criar passeio', a:'S', w:'Aparece no diagrama do gabarito como :Controle, que recebe o pedido do GP. A Tabela 1 do gabarito, porém, lista só as seis entidades.'},
+    {t:'Agenda', a:'S', w:'Passo 4: o Roteiro busca as datas na Agenda; passo 6: ocupa a data escolhida.'},
     {t:'Ponto turístico', a:'N', w:'Está no diagrama de classes, mas Criar passeio usa o roteiro pronto — nenhuma mensagem para os pontos.'},
-    {t:'Passeio', a:'S', w:'É criado no passo 6 e recebe os recursos.'},
+    {t:'Passeio', a:'S', w:'Criado pelo Roteiro no passo 6; é ele que aloca e libera os recursos.'},
     {t:'Sistema', a:'N', w:'O sistema é o conjunto das classes, nunca uma linha de vida.'},
-    {t:'Veículo', a:'S', w:'Passo 7: busca de um recurso do tipo de veículo pedido.'},
+    {t:'Veículo', a:'S', w:'Passo 7: o Passeio aloca um veículo do tipo pedido.'},
     {t:'Gerente de passeios', a:'S', w:'Participa como ator (linha de vida do ator), não como classe da Tabela 1. Se a Tabela 1 só pede classes, não liste o GP.'},
     {t:'Ponto de encontro', a:'N', w:'Mesmo caso do ponto turístico.'},
     {t:'Guia', a:'S', w:'Um dos três tipos de recurso alocados.'},
@@ -22021,45 +22019,44 @@
   ], {S:'participa', N:'não participa'}, 'Candidato');
 
   makeStepper('q25Seq', [
-    'O GP solicita <strong>criarPasseio()</strong> ao Controlador (passo 1).',
-    'O Controlador pede o roteiro e os tipos de veículo, motorista e guia (passo 2).',
-    'O GP informa os dados (passo 3).',
-    'O Controlador pede ao <strong>Roteiro</strong> as datas livres; o Roteiro consulta a sua <strong>Agenda</strong>, que devolve os pares (data, horário) com vaga (passo 4).',
-    'O Controlador apresenta as datas a partir da primeira com vaga.',
-    'O GP seleciona data e horário (passo 5).',
-    'O Controlador manda a <strong>Agenda</strong> registrar a data escolhida (passo 6, primeira metade).',
-    'E <strong>cria o Passeio</strong> do roteiro naquela data (passo 6, segunda metade).',
-    'Passo 7: busca um <strong>veículo</strong> disponível do tipo pedido…',
-    '…um <strong>motorista</strong>…',
-    '…e um <strong>guia</strong>.',
-    'Fragmento <strong>opt</strong> — extensão 1: se algum tipo não tem recurso, o sistema apresenta os tipos indisponíveis e encerra. A ficha diz "passo 4", mas a busca é no passo 7: hipótese anotada.',
-    'Reserva dos três recursos para o passeio (passo 7).',
-    'O Passeio recebe os recursos alocados.',
-    'Os recursos são apresentados e o sistema pede confirmação (passos 7 e 8).',
-    'Fragmento <strong>alt</strong>, primeiro operando: o GP confirma (passo 9) e o sistema apresenta o passeio criado (passo 10).',
-    'Segundo operando — extensão 2: o GP cancela e o caso de uso termina.'
-  ], 'Avance pelo diagrama proposto de Criar passeio. A interface do GP foi omitida.');
+    'O GP pede <strong>criar passeio</strong> ao :Controle (passo 1).',
+    'O :Controle solicita os dados: roteiro e tipos de recurso (passo 2).',
+    'O GP envia os dados (passo 3).',
+    'O :Controle pede ao <strong>Roteiro</strong> uma data disponível; o Roteiro repassa à sua <strong>Agenda</strong>, e a lista de datas disponíveis volta pelo mesmo caminho (passo 4).',
+    'O :Controle solicita ao GP a seleção da data.',
+    'O GP envia a data selecionada (passo 5).',
+    'O :Controle pede ao Roteiro para <strong>criar o passeio</strong>; o Roteiro manda a Agenda <strong>ocupar a data</strong> (passo 6).',
+    'O <strong>Roteiro cria o Passeio</strong>: quem tem a agenda e os dados do roteiro é quem cria (passo 6).',
+    'O Roteiro pede ao Passeio para <strong>alocar recursos</strong>; o Passeio tenta alocar um veículo e recebe o id ou "não existe" (passo 7).',
+    'O mesmo com o motorista…',
+    '…e com o guia. O Passeio devolve o resultado ao Roteiro.',
+    'ALT externo, operando <strong>[tem recursos]</strong>: o Roteiro avisa o :Controle que o passeio foi criado; o :Controle pede confirmação ao GP e recebe a resposta (passos 7 a 9).',
+    'ALT interno, <strong>[confirma]</strong>: o :Controle apresenta <strong>m1</strong>, passeio criado com sucesso (passo 10).',
+    '<strong>[não confirma]</strong>, extensão 2: o :Controle avisa o Roteiro, o Roteiro manda o Passeio <strong>liberar os recursos</strong> e o :Controle apresenta <strong>m2</strong>, criação cancelada pelo ator.',
+    'Operando <strong>[faltam recursos]</strong> do ALT externo, extensão 1: o Roteiro manda liberar os recursos alocados, avisa "passeio sem recursos" e o :Controle apresenta <strong>m3</strong>, não existem recursos dos tipos solicitados.'
+  ], 'Avance pelo diagrama do gabarito de Criar passeio. O GP foi desenhado como linha de vida; no gabarito, só as setas dele aparecem.');
 
   makeClassifier('q25Mv', 'q25mv', [
-    {t:'Tela de Cadastro de Roteiro, onde o ET escolhe os pontos', a:'V', w:'O ator age nela: View.'},
-    {t:'Controlador do caso de uso', a:'C', w:'Sincroniza a ação na View com as funções do Model.'},
-    {t:'Roteiro', a:'M', w:'Classe de negócio com os dados do roteiro.'},
-    {t:'IARoteiro', a:'X', w:'É ator externo: fica fora do SCT. O que entra é a interface com ele.'},
-    {t:'Interface IARoteiro (repassa o pedido e recebe o roteiro gerado)', a:'M', w:'Hipótese desta solução: módulo de negócio no Model, chamado pelo controlador. Não é interface com usuário.'},
-    {t:'Tela que mostra o roteiro gerado e pede confirmação', a:'V', w:'Resposta do sistema exibida ao ET (passo 6).'},
-    {t:'Ponto de Encontro', a:'M', w:'Classe de negócio.'},
-    {t:'"Sistema solicita a geração de um roteiro ao IARoteiro" (passo 4)', a:'X', w:'É passo interno, sem ação do usuário: vira função (de controlador/módulo), não um elemento próprio.'},
-    {t:'Mensagem "roteiro não gerado", com os motivos', a:'V', w:'Resposta exibida ao ET (extensão 1): precisa de tela.'}
+    {t:'Tela de cadastro de roteiro, onde o ET escolhe os pontos', a:'V', w:'O ator age nela: View.'},
+    {t:'Controlador do caso de uso', a:'C', w:'No gabarito, "Controller 1": sincroniza a ação na View com as funções do Model.'},
+    {t:'Cadastrador de roteiro', a:'M', w:'Módulo do Model no gabarito: cadastra o roteiro.'},
+    {t:'IARoteiro', a:'X', w:'É ator externo: fica fora do SCT. No gabarito, quem fala com ele é o Solicitador de roteiro para IA.'},
+    {t:'Solicitador de roteiro para IA', a:'M', w:'Está no Model do gabarito: pede ao IARoteiro a geração do roteiro.'},
+    {t:'Tela de roteiro final, que mostra o roteiro gerado', a:'V', w:'Resposta do sistema exibida ao ET (passo 6).'},
+    {t:'Gerador de roteiro', a:'M', w:'Módulo do Model no gabarito.'},
+    {t:'"Sistema solicita a geração de um roteiro ao IARoteiro" (passo 4)', a:'X', w:'É passo interno, sem ação do ET: vira função de um módulo (o Solicitador), não um elemento próprio.'},
+    {t:'Mensagem de cadastro realizado', a:'V', w:'No gabarito, "Msg de cadastro realizado" está na View.'}
   ], {V:'View', C:'Controller', M:'Model', X:'nenhum'}, 'Elemento');
 
   makeClassifier('q25Qz', 'q25qz', [
-    {t:'O IARoteiro é uma classe do Model do SCT.', a:'E', w:'É ator (sistema externo). O SCT tem um elemento de interface com ele.'},
+    {t:'O IARoteiro é uma classe do Model do SCT.', a:'E', w:'É ator externo. No gabarito, o Model tem o Solicitador de roteiro para IA, que fala com ele.'},
     {t:'No diagrama de Criar passeio, o GP envia mensagens diretamente para Agenda e Passeio.', a:'E', w:'O ator fala com o controlador (ou com a interface), que coordena as entidades.'},
-    {t:'A extensão 1 de Criar passeio cita o passo 4, mas faz sentido no passo 7.', a:'C', w:'Os recursos só são buscados no passo 7. É uma inconsistência a anotar como hipótese.'},
-    {t:'Controller e Model vão para a camada de lógica de negócios.', a:'C', w:'Regra do Exercício 6 (item 4b).'},
+    {t:'A extensão 1 de Criar passeio cita o passo 4, mas faz sentido no passo 7.', a:'C', w:'Os recursos só são alocados no passo 7, e o gabarito trata a falta de recursos depois da alocação. Anote como hipótese.'},
+    {t:'Controller e Model vão para a camada de lógica de negócios.', a:'C', w:'Regra do Exercício 6 (item 4b). No gabarito, o Controlador fica na lógica de negócios do cliente.'},
     {t:'Pontos turísticos participam do diagrama de sequência de Criar passeio.', a:'E', w:'O caso de uso usa o roteiro pronto; não há mensagem para os pontos.'},
     {t:'Cada passo da descrição detalhada gera uma tela no View.', a:'E', w:'Só os passos em que o ator age ou vê uma resposta. Passos internos viram funções.'},
-    {t:'As duas extensões de Criar passeio devem aparecer como fragmentos no diagrama.', a:'C', w:'São fluxos alternativos que encerram o caso de uso: opt/alt.'},
+    {t:'As duas extensões de Criar passeio devem aparecer como fragmentos no diagrama.', a:'C', w:'No gabarito viram dois ALT aninhados: [tem recursos]/[faltam recursos] e, dentro do primeiro, [confirma]/[não confirma].'},
+    {t:'No gabarito, é o :Controle que cria o Passeio.', a:'E', w:'Quem cria é o Roteiro, depois de mandar a Agenda ocupar a data.'},
     {t:'Um banco de dados pode ficar na camada de lógica, junto do seu módulo.', a:'E', w:'Bancos de dados formam a camada de persistência; cada elemento em uma camada só.'},
     {t:'"Inclusões: (preencher)" pode ficar em branco, porque não vale ponto.', a:'E', w:'A prova manda preencher; e a capa exige anotar as hipóteses. Escreva, nem que seja "não há".'}
   ], {C:'certo', E:'errado'}, 'Afirmação');

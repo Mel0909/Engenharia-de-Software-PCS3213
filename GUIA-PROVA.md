@@ -5,6 +5,7 @@
 > A ordem prioriza a **P3** (matéria mais recente). Depois vem P1 e P2, para questões integradoras.
 
 ## Índice
+- **PARTE 0 — PROVAS P3 ANTERIORES (2019 Lavanderia, 2025 City Tour) + RECEITAS** ← comece aqui na prova
 - **PARTE A — P3** (provável matéria da prova)
   - P3·01 Integração de Modelos (boia meteorológica)
   - P3·02 Projeto de Software (4 atividades, matriz modelo×atividade, 11 guias, 6 conceitos)
@@ -16,6 +17,8 @@
 - **PARTE B — P1**: processos, requisitos, casos de uso, SGRB (casos de uso e classes), modelo de classes, classificação, construção
 - **PARTE C — P1**: diagrama de sequência + provas resolvidas 2019 (Hotel) e 2025 (City Tour)
 - **PARTE D — P2**: estados, atividades, construção do modelo de atividade, processo de negócio (FlorDigi)
+- **PARTE E — Complementos dos PDFs originais** (apostila de construção do DS, seção 5 na íntegra; redações exatas dos slides P2/P3)
+- **PARTE F — Exercício 6 (arquitetura SGRB): enunciado-modelo e relatórios do grupo**
 
 ---
 
@@ -57,6 +60,183 @@
 | OO | unidade = **classe** (DTE ajuda); integração por componentes (mais simples primeiro, vira caixa preta) ou por casos de uso (**incluídos primeiro**, base nos DS) |
 | Sistema | recuperação de falhas, segurança, estresse (acima do projetado), carga/desempenho |
 | Regressão | reexecutar **subconjunto** de testes após alteração, escolhido pelo impacto |
+
+---
+
+# PARTE 0 — PROVAS P3 ANTERIORES (2019 e 2025) — FORMATO DA PROVA DE HOJE
+
+> Fontes: `Comentarios_P3_2019.pdf` (oficial), `Engenharia de Software - P3 2025.pdf` (só o enunciado) e os módulos "P3 · Prova 2019/2025" do index.html (a solução de 2025 é **proposta do guia**, sem gabarito oficial).
+
+## O que as P3 cobram (padrão)
+| Prova | Questões | Pesos |
+|---|---|---|
+| **P3 2019** (Lavanderia, 25/06/2019) | Q1.1 conjunto de classes adequado? · Q1.2 diagrama de classes · Q1.3 tabela responsabilidade/atributos · Q2 diagrama de sequência (com extensões) · Q3 qual classe merece DTE e seus estados | 1 + 2 + 2 · **4** · 1 (40% no DS) |
+| **P3 2025** (City Tour) | Q1: Tabela 1 classes+responsabilidade (1,5) e **diagrama de sequência** de "Criar passeio" (3,5) · Q2: de "Cadastrar roteiro": **Tabela 1 MVC** (View/Controller/Model), **Tabela 2 camadas** (Apresentação/Lógica de Negócios/Persistência), **Figura 1** arquitetura em camadas | Q1 = 5; Q2 sem valor (guia assume 5) |
+
+**Capa da prova (2025):** "1. Leia atentamente o enunciado. 2. Respostas claras e organizadas, sem ambiguidades. 3. **Todas as considerações sobre o enunciado e as hipóteses assumidas na solução devem ser anotadas na prova**." → SEMPRE escrever as hipóteses.
+
+**Q1 de 2025 manda seguir a "seção 5 (Construção do Diagrama de Sequência) da apostila Construção do Modelo Interação"** e identificar as classes participantes pelo diagrama de classes parcial dado.
+
+---
+
+## RECEITA RÁPIDA — Questão de diagrama de sequência
+1. Ler a descrição detalhada passo a passo; para cada passo perguntar "que classe guarda esse dado / faz essa ação?".
+2. **Classes participantes** = classe de **controle** do caso de uso + entidades que recebem mensagens. Excluir classes do diagrama de classes que o caso de uso não toca. **Nunca "Sistema"** como classe/linha de vida ("Sistema nunca é classe dele mesmo"; "o sistema é constituído por todas as classes que realizam os casos de uso").
+3. **Interface com usuário pode ser omitida** (recomendação das aulas; a solução oficial de 2019 omitiu). Se representar: ator ↔ Interface ↔ Controle → Controle comanda as demais.
+4. **Ator só fala com o controle (ou interface)**, nunca com entidades.
+5. Criação de objeto: mensagem «create» (ex.: criar Pedido / Passeio).
+6. Repetição por item → fragmento **loop** [para cada item]. Extensões → **opt** / **alt** com condição de guarda. Caso de uso incluído/estendido → chamar o caso de uso (ex.: "Cadastrar cliente").
+7. Tabela de classes: nome + responsabilidade ("Representa os …" para entidades; "Classe de controle que …").
+8. **Anotar hipóteses** (inconsistências do enunciado, interface omitida, etc.). Preencher "Inclusões" (mesmo que "não há").
+
+
+> **Convenção oficial da disciplina (apostila, seção 5):** o DS **começa no objeto de Controle**, que recebe a solicitação do ator através da Interface de Usuário, junto com os dados. Ator e Interface são **opcionais**; o diálogo Interface↔ator **não é apresentado** no diagrama. Quando o Controle precisa falar com o ator, a mensagem vai para a Interface. Na solução proposta de 2025 o ator aparece falando com o Controlador por simplificação — se omitir a Interface, escreva isso como hipótese.
+
+## RECEITA RÁPIDA — Questão de MVC + camadas
+1. **View**: uma tela por par **ação do ator + resposta do sistema** (e toda resposta exibida, inclusive mensagens de erro/extensão). Passo interno do sistema ≠ tela.
+2. **Controller**: "Controlador" (um por caso de uso).
+3. **Model**: classes de negócio (funções observáveis, acesso ao BD). **Ator externo (outro sistema) NÃO é classe** — o que entra é uma classe/módulo de **interface** com ele (ex.: "Interface IARoteiro") — anotar como hipótese.
+4. **Tabela 2**: View → Apresentação; Controller + Model → Lógica de Negócios; Persistência = **um DB por módulo de negócio com dados persistentes**.
+5. **Figura 1** (modelo do slide 8 do Ex. 6): **Cliente (Front)**: Apresentação = telas; Lógica = Controlador; Persistência = vazia. **Servidor (Backend)**: Apresentação = vazia; Lógica = Módulos; Persistência = DBs. Sistema externo fora, com seta ⇄.
+6. Cada elemento em **uma só camada**; BD sempre na persistência; entregar tabelas **e** figura.
+
+---
+
+## P3 2019 — Sistema de Gerência da Lavanderia (comentários oficiais)
+"A solução apresentada **não é gabarito**; é uma alternativa possível para o sistema." Cada prova corrigida individualmente.
+
+### Enunciado (resumo fiel)
+Cliente, ao ser cadastrado, recebe **cartão de identificação** (nome, RG, CPF, telefone, pelo menos; só após cadastro vira cliente). No balcão a **recepcionista** cadastra o pedido passando o cartão e informando tipos de peça e quantidades. Sistema calcula valor total, estima dia previsto de devolução, apresenta os dados do pedido (data e hora da entrega, dados do cliente, roupas com quantidade e preço unitário, valor total, previsão) e **imprime o comprovante**. Cliente consulta estado pelo site com CPF (recebe lista dos pedidos, seleciona um). Estados registrados pelos funcionários a cada tratamento: **recebido, lavando, passando, pronto, entregue**, pelo menos. Na retirada: recepcionista informa retirada, passa cartão, sistema lista pedidos, seleciona e registra (dados p/ análise de eficiência). Funcionários consultam cliente, pedido, preços por tipo de peça; mantêm cadastros. Gerente pede relatórios diários/semanais/mensais (solicitações e retiradas do período).
+
+**Caso de uso Registrar pedido** — Ator: recepcionista · Pré: recepcionista autenticada · 1 Recepcionista solicita registro de pedido. 2 Sistema pede dados do cliente. 3 Recepcionista passa o cartão na leitora. 4 Sistema apresenta tipos de roupa e solicita preenchimento (tipos e quantidade). 5 Recepcionista preenche e confirma. 6 Sistema calcula valor total, estima prazo (consultando dados existentes) e apresenta o pedido. 7 Sistema imprime comprovante. Pós: pedido registrado e comprovante impresso. **Extensões:** 1. cliente não trouxe o cartão (passo 3): a. recepcionista fornece CPF; b. sistema verifica cadastro; c. vai para passo 4. Extensão: cliente não cadastrado → desvia para **Cadastrar cliente** e vai para passo 4.
+
+### Q1.1 (1 pt) — "considerar Pedido, ItemPedido, Cliente, TipoRoupa, Comprovante. Verificar se o conjunto está adequado e complete se necessário"
+**Resposta oficial:** adequadas; **nenhuma classe acrescentada**. Comentários:
+1. "**O conjunto parece adequado**" **não é resposta correta** (precisa justificar).
+2. No Diagrama de Classes **não é necessário representar classes de interface com usuário nem de controle**.
+3. ItemPedido não aparece explicitamente no caso de uso, mas em provas/exercícios anteriores é a classe que fornece os itens de um pedido.
+4. TipoRoupa: tipos que a lavanderia aceita lavar (camisa, terno, lençol…).
+5. **Sistema não é classe**. O sistema é composto pelas classes.
+6. **Recepcionista** só pode ser classe se representar o ator.
+
+Treino "entra no diagrama de classes?": Pedido S · Sistema N · ItemPedido S · Recepcionista N · Controlador de Registrar pedido N (controle vai no DS, não no DC) · TipoRoupa S · Tela de registro N · Cliente S · Comprovante S (como controle).
+
+### Q1.2 (2 pt) — Diagrama de classes
+- **Cliente 1 —faz— 0..\* Pedido** (cliente pode ter vários ou nenhum; pedido é de um cliente).
+- **Pedido 1 —contém— 1..\* ItemPedido**: composição **ou** associação.
+- **ItemPedido 0..\* —é de— 1 TipoRoupa** (um tipo descreve vários itens de diversos pedidos).
+- **Comprovante** «controle»: recebe os dados e gera o comprovante ("usa os dados do pedido").
+Comentários: **muito importante nomear as associações**; classes acrescentadas em 1.1 devem aparecer; **se não sabe agregação/composição, use associação**; vários guardaram o Comprovante como dado — não precisa, dados do Pedido já estão armazenados.
+
+### Q1.3 (2 pt) — Tabela 1 (atributos de associação NÃO entram)
+| Classe | Responsabilidade | Atributos |
+|---|---|---|
+| Pedido | Representa os pedidos dos clientes | idPedido, data e hora da geração, data e hora previstas, data e hora reais |
+| ItemPedido | Representa um item de pedido | idItemPedido, quantidade |
+| Cliente | Representa os clientes | nome, RG, CPF, telefone |
+| TipoRoupa | Representa os tipos de roupa que a lavanderia lava | idTipoRoupa |
+| Comprovante | Classe de controle que gera um comprovante a partir de dados recebidos | variáveis locais necessárias para gerar comprovante |
+
+### Q2 (4 pt) — Classes extras + diagrama de sequência com extensões
+**Classes necessárias além da Tabela 1: a Classe de Controle do caso de uso**, que recebe e fornece dados à Classe de Interface (que pode ou não ser representada — na solução **não foi**, por recomendação das aulas).
+**Funcionamento oficial (15 passos):**
+1. Interface (não representada) envia *registrar pedido*.
+2. Controle solicita os dados do cliente à Interface.
+3. Interface recebe os dados do cliente pelo cartão ou pela recepcionista; **suposto que um dos dados do cartão é o CPF** → Controle recebe o CPF independentemente da forma.
+4. Controle → Cliente: *buscar cliente* (CPF).
+5. Cliente responde com dados do cliente ou "não achou".
+6. Se não tiver cadastro, Controle aciona o caso de uso **Cadastrar cliente** (fragmento opt).
+7. Controle → TipoRoupa: *listar tipos de roupa*.
+8. Controle pede à Interface a apresentação do formulário de pedido + tipos de roupa.
+9. Interface interage com a recepcionista e, no fim do preenchimento, envia os dados do pedido ao Controle.
+10. Controle **cria** objeto Pedido e envia *armazenar pedido* (dados).
+11. Pedido repete **para cada item** (loop): a. pede dados ao TipoRoupa; b. cria um ItemPedido; c. manda tipo, quantidade, valor unitário para armazenar.
+12. Pedido calcula valor total e estimativa de prazo (dados do TipoRoupa).
+13. Pedido envia dados do pedido ao Controle.
+14. Controle envia dados do pedido à Interface.
+15. Controle → Comprovante: *gerar comprovante*; Comprovante envia o comprovante (impressão).
+Mensagens no desenho do guia: 1 registrarPedido() · 2 pedir dados do cliente · 3 dadosCliente(cpf) · 4 buscarCliente(cpf) · 5 dados | não achou · opt[cliente não cadastrado] 6 Cadastrar cliente (caso de uso) · 7 listarTiposRoupa() · 8 tipos · 9 formulário + tipos · 10 dadosPedido(itens) · 11 «create» armazenarPedido(dados) · loop[para cada item] 12a obterDados(tipo)→preço, prazo; 12b «create» criar(tipo, qtd, valorUnit) · 13 calcularTotal(), estimarPrazo() · 14/15 dados do pedido · 16 gerarComprovante(dadosPedido) · 17 comprovante.
+Comentários: **Sistema nunca é classe dele mesmo**; vários não consideraram a classe de controle — **dificulta entender a lógica**.
+
+### Q3 (1 pt) — Classe com DTE
+**Pedido**: Recebido (acabou de ser criado, roupas na recepção) → Lavando (funcionário registra início da lavagem) → Passando (roupas começam a ser passadas) → Pronto (empacotadas, aguardando retirada) → Entregue (entregues ao cliente). Os estados estão no enunciado.
+
+### Rubrica (autocorreção do guia, baseada nos comentários)
+- 1.1: concluiu e justificou (0,4); papel de ItemPedido e TipoRoupa (0,3); não pôs Sistema/interface/controle/Recepcionista (0,3).
+- 1.2: Cliente 1–0..\* Pedido (0,4); Pedido 1–1..\* ItemPedido (0,5); ItemPedido 0..\*–1 TipoRoupa (0,4); nomes nas associações (0,4); Comprovante como controle (0,3).
+- 1.3: responsabilidades das 5 (0,8); atributos principais (0,8); sem atributos de associação (0,4).
+- 2: controle (+interface só fala com controle) (0,8); busca por CPF (0,6); extensão Cadastrar cliente (0,6); listar tipos antes (0,4); criar Pedido + ItemPedido em laço (0,8); total, prazo, comprovante (0,5); sem "Sistema" (0,3).
+- 3: Pedido (0,4); 5 estados (0,6).
+
+### Quiz certo/errado (2019)
+"Parece adequado" basta → **E** · DC precisa de interface e controle → **E** · Comprovante é controle, não depósito → **C** · Pedido–ItemPedido composição ou associação → **C** · Tabela 1 do Pedido deve ter atributo "cliente" → **E** · DS precisa da classe de controle além das da Tabela 1 → **C** · Interface obrigatória no DS → **E** · "Sistema" pode ser objeto no DS → **E** · DTE interessante é Pedido, estados no enunciado → **C**.
+
+---
+
+## P3 2025 — Sistema City Tour (SCT) — enunciado oficial + solução proposta pelo guia
+
+### Enunciado (resumo fiel)
+Agência de turismo; **roteiros** de diversos tipos (tema, duração, pontos turísticos). Cada roteiro tem **pontos turísticos** (identificação, localização, fotos, descrição sucinta, duração da visita) e **pontos de encontro** (hotéis, endereços de fácil acesso; início/fim em horários pré-estabelecidos); pontos podem fazer parte de diversos roteiros. **Especialistas em turismo** analisam mercado e mantêm roteiros (cadastro, alteração, exclusão). **Gerentes de passeios** mantêm passeios previstos/em andamento e resolvem problemas; criam passeio a partir de roteiro existente, com data e horário, alocando **um veículo** (van, automóvel, ônibus…), **um motorista e um guia**. Número máximo de participantes depende do tipo de veículo. Após alocação, passeio liberado para reservas. **Cliente** reserva pelo site (cadastrado com CPF, RG, nome, telefone, email); escolhe roteiro (lista) e passeio (data/horário); SCT apresenta valor por pessoa, pede nome e CPF dos participantes, valor total; após confirmação pede dados do cartão e contata a **instituição financeira**; com autorização, confirma reserva e envia comprovante. Desistência até 48 h antes (devolução). Passeio cancelado se, 48 h antes, não tiver número mínimo de reservas. No passeio, veículo passa nos pontos de encontro; **guia confirma chegada** pelo equipamento móvel; no fim registra os que ficam em cada ponto; guia registra incidentes, atrasos, acidentes etc. **Gerente da agência** acessa andamento e estatísticas.
+
+Casos de uso: 1 **Cadastrar roteiro** (especialista seleciona pontos; sistema pede ao sistema externo **IARoteiro** (IA) que analise coerência e gere itinerário otimizado por distância) · 2 **Criar passeio** · 3 Reservar vagas no passeio · 4 Registrar chegada no passeio · 5 Registrar saída do passeio · 6 Finalizar passeio.
+
+### Q1 — "Criar passeio" (descrição dada)
+Ator: Gerente de passeios (GP) · Pré: GP autenticado · 1 GP solicita criação. 2 Sistema solicita identificação do roteiro, tipos de veículo, motorista e guia. 3 GP fornece. 4 Sistema acessa a **agenda do roteiro** e apresenta a partir da primeira data com vaga (suposto que sempre existe algum par data/horário). 5 GP seleciona data e horário. 6 Sistema **atualiza a agenda** e **cria um passeio**. 7 Sistema busca **um recurso de cada tipo**, reserva-os e apresenta ao GP. 8 Sistema pede confirmação. 9 GP confirma. 10 Sistema apresenta o passeio criado. Pós: passeio criado e recursos atualizados. **Extensões:** 1. alguns tipos de recurso sem recurso disponível (**passo 4** [sic]) → apresenta os tipos não disponíveis e encerra; 2. GP não confirma e cancela (passo 8) → encerra. Inclusões: (preencher).
+
+**Diagrama de classes parcial dado:** Roteiro 1 —tem— 1 Agenda · Roteiro 1 —tem— 1..n Passeio · Passeio —tem— 0..1 Veículo · Passeio —tem— 0..1 Guia · Passeio —tem— 0..1 Motorista · Roteiro 1..n —tem— 1..n Ponto encontro · Roteiro 1..n —tem— 1..n Ponto turístico.
+
+**Tabela 1 proposta (1,5):**
+| Nome | Responsabilidade |
+|---|---|
+| Controlador (Criar passeio) | Classe de controle: recebe os pedidos do GP e coordena as demais na ordem do caso de uso |
+| Roteiro | Representa os roteiros; identifica o roteiro escolhido e dá acesso à sua agenda |
+| Agenda | Guarda os pares (data, horário) do roteiro: informa os disponíveis e registra o escolhido |
+| Passeio | Representa um passeio de um roteiro numa data/horário, com os recursos alocados |
+| Veículo | Representa os veículos; busca um disponível do tipo pedido e o reserva |
+| Motorista | Representa os motoristas; busca um disponível e o reserva |
+| Guia | Representa os guias; busca um disponível e o reserva |
+**Não participam:** Ponto turístico, Ponto de encontro (caso de uso usa o roteiro pronto), Sistema, IARoteiro. GP é ator (linha de vida do ator), não classe da tabela. Interface pode entrar se representada.
+
+**Diagrama de sequência proposto (3,5)** — linhas: GP (ator), :Controlador «controller», :Roteiro, :Agenda, :Passeio, :Veículo, :Motorista, :Guia
+1. GP→Ctrl criarPasseio() · 2. Ctrl→GP pedir roteiro e tipos de recurso · 3. GP→Ctrl informarDados(idRoteiro, tipos) · 4. Ctrl→Roteiro buscarDatasLivres(); Roteiro→Agenda consultarAgenda() → (data, horário) com vaga → datas livres · 5. Ctrl→GP datas a partir da 1ª com vaga · 6. GP→Ctrl selecionar(data, horário) · 7. Ctrl→Agenda atualizarAgenda(data, horário) · 8. Ctrl→Passeio «create» criar(roteiro, data, horário) · 9. Ctrl→Veículo buscarDisponível(tipo) → veículo | nenhum · 10. Ctrl→Motorista buscarDisponível() · 11. Ctrl→Guia buscarDisponível() · **opt [algum tipo sem recurso disponível]** (extensão 1): 12. Ctrl→GP tipos sem recurso · fim · 13. reservar(passeio) para Veículo, Motorista, Guia · 14. Ctrl→Passeio alocar(veículo, motorista, guia) · 15. Ctrl→GP recursos reservados, confirma? · **alt [GP confirma]**: 16 confirmar() → 17 passeio criado · **[GP cancela]** (extensão 2): 18 cancelar() → fim do caso de uso.
+**Hipóteses a anotar:** (1) extensão 1 diz "passo 4" mas os recursos só são buscados no passo 7 → fragmento depois das buscas; (2) passeio já criado no passo 6 — nas extensões teria de ser desfeito (descrição não pede; diagrama só encerra); (3) interface do GP omitida; ator fala direto com o controlador.
+
+Rubrica do guia: 1.3 — controle (0,4), Roteiro/Agenda/Passeio (0,4), Veículo/Motorista/Guia (0,3), responsabilidades sem pontos/Sistema (0,4). 1.4 — ator só fala com controlador (0,5); consulta agenda e datas (0,5); atualiza agenda e cria Passeio (0,5); busca e reserva de cada recurso (0,6); fragmento extensão 1 (0,5); fragmento extensão 2 (0,5); hipóteses anotadas (0,4).
+
+### Q2 — "Cadastrar roteiro" (MVC + camadas)
+Atores: Especialista em turismo (ET), IARoteiro · 1 ET solicita cadastro. 2 Sistema solicita pontos turísticos e de encontro. 3 ET fornece. 4 Sistema solicita geração ao IARoteiro. 5 IARoteiro analisa, gera e devolve. 6 Sistema apresenta resultado e pede confirmação. 7 ET confirma. 8 Sistema armazena e apresenta "cadastro realizado". Extensões: dados não configuram roteiro (passo 5) → mensagem com motivos, volta ao passo 2; ET não confirma (passo 7) → volta ao passo 2.
+
+**Tabela 1 MVC proposta:**
+| View (IHC) | Controller | Model |
+|---|---|---|
+| Tela de Cadastro de Roteiro (seleção dos pontos) | Controlador | Roteiro |
+| Tela de Confirmação do Roteiro (resultado gerado) | | Ponto Turístico |
+| Tela de Mensagem (cadastro realizado / roteiro não gerado) | | Ponto de Encontro |
+| | | Interface IARoteiro |
+(Tela de Mensagem pode ser parte da de Confirmação; toda resposta exibida ao ET precisa de tela.) **IARoteiro é ator externo, não classe** → hipótese: módulo "Interface IARoteiro" no Model, chamado pelo controlador (a aula não trata sistemas externos no MVC — anotar).
+
+**Tabela 2 proposta:**
+| Apresentação | Lógica de Negócios | Persistência |
+|---|---|---|
+| Tela de Cadastro de Roteiro | Controlador | DB Roteiro |
+| Tela de Confirmação do Roteiro | Módulo Roteiro | DB Ponto Turístico |
+| Tela de Mensagem | Módulo Ponto Turístico | DB Ponto de Encontro |
+| | Módulo Ponto de Encontro | |
+| | Módulo Interface IARoteiro | (sem DB: não guarda dados) |
+
+**Figura 1 proposta:** Cliente (Front): Apresentação = 3 telas; Lógica = Controlador; Persistência = vazia. Servidor (Backend): Apresentação = vazia; Lógica = Módulo Roteiro, Módulo Ponto Turístico, Módulo Ponto de Encontro, Módulo Interface IARoteiro ⇄ IARoteiro (externo, fora das colunas); Persistência = DB Roteiro, DB Ponto Turístico, DB Ponto de Encontro.
+
+Rubrica do guia: 2.1 (1,5) — tela por momento de ação/resultado (0,5), um "Controlador" (0,4), Model com Roteiro, Pontos e interface IARoteiro sem IARoteiro como classe (0,6). 2.2/2.3 (3,5) — telas na apresentação, controlador e módulos na lógica (0,8); DB por módulo com dados (0,7); nenhum elemento em duas camadas (0,5); Figura 1 cliente/servidor (0,9); comunicação com IARoteiro fora do SCT (0,6).
+
+### Armadilhas (2025)
+Extensão no passo errado (anotar) · "Inclusões: (preencher)" — preencher, nem que seja "não há" · "Sistema" como linha de vida · sem controlador · classes que não participam (pontos) · IARoteiro como classe do SCT · passo interno virando tela ("solicita geração ao IARoteiro" é função) · elemento em duas camadas (BD sempre persistência) · entregar só tabela sem Figura 1.
+
+### Treinos (gabarito)
+Participa de Criar passeio? Controlador S · Agenda S (passos 4 e 6) · Ponto turístico N · Passeio S · Sistema N · Veículo S · GP S como ator (não na Tabela 1) · Ponto de encontro N · Guia S · IARoteiro N (é de Cadastrar roteiro).
+View/Controller/Model? Tela de Cadastro de Roteiro V · Controlador C · Roteiro M · IARoteiro **nenhum** (externo) · Interface IARoteiro M (hipótese) · Tela que mostra roteiro gerado e pede confirmação V · Ponto de Encontro M · "Sistema solicita geração ao IARoteiro" **nenhum** (passo interno → função) · Mensagem "roteiro não gerado" V.
+
+### Quiz certo/errado (2025)
+IARoteiro é classe do Model → **E** · GP envia mensagens direto a Agenda e Passeio → **E** · extensão 1 cita passo 4 mas faz sentido no 7 → **C** · Controller e Model na lógica de negócios → **C** · pontos turísticos participam do DS de Criar passeio → **E** · cada passo gera uma tela → **E** · as duas extensões aparecem como fragmentos → **C** · BD pode ficar na lógica junto do módulo → **E** · "Inclusões: (preencher)" pode ficar em branco → **E**.
 
 ---
 
@@ -2758,3 +2938,537 @@ Fluxo: Registrar pedido (Comprador, raia da esquerda) → Embalar produto → Em
 5. Ator de "Marcar pedido como entregue" é o Encarregado de Entrega porque é quem usa o sistema naquele momento.
 6. Barra que junta "Armazenar pedido" e "chegada da hora" = **junção**: as duas condições precisam ocorrer (evento de tempo).
 7. Casos de uso da Tabela 1 vieram da descrição do ambiente (enunciado).
+
+
+---
+
+# PARTE E — Complementos dos PDFs originais (o que falta, difere ou está impreciso no GUIA-PROVA.md)
+
+> Só conteúdo dos PDFs. Trechos entre aspas ou em bloco de citação são a redação do PDF (texto extraído com pdftotext; erros de digitação do original foram mantidos). "Guia:" indica onde e como o GUIA-PROVA.md difere.
+
+---
+
+## 3 construção do modelo de interação 21-09-2025 (apostila, Selma Melnikoff, emissão 21-09-2026)
+
+### Seção 5 — Construção do Diagrama de Sequência (TEXTO INTEGRAL, referência citada na P3 2025)
+
+> **5. Construção do Diagrama de Sequência**
+>
+> Para a construção do Diagrama de Sequência, deve-se estudar inicialmente o material da aula de Modelo de Interação [1], ou a parte correspondente, por exemplo, do livro da referência [3].
+>
+> Em seguida, transcrever a lógica da descrição detalhada do caso de uso selecionado, executando os passos seguintes:
+> 1. Posicionar os objetos e as classes na linha horizontal superior do diagrama.
+> 2. A sequência completa de objetos se inicia com ator, objeto de Interface do Usuário e o objeto de Controle do caso de uso, a partir do canto superior esquerdo do diagrama.
+> 3. Adicionar outros objetos na mesma linha dos objetos mencionados anteriormente, à medida que a sua participação for necessária;
+> 4. Definir as mensagens necessárias entre o objeto de Controle e os demais objetos, e entre outros objetos.
+> 5. Utilizar os recursos de modularização quando for necessário (diagrama nomeado, opção, alternativas, repetição).
+> 6. Lembrar que o envio de uma mensagem é o acionamento da operação de um objeto que recebe a mensagem.
+> 7. Os atributos e as mensagens identificados devem ser incluídos, respectivamente, no conjunto de atributos e de operações das classes.
+> 8. Após a construção do diagrama de sequência, descrever as operações e definir as respectivas assinaturas.
+>
+> No entanto, a representação do ator e do objeto de Interface do Usuário no Diagrama de Sequência é opcional. No exemplo da seção 7, optou-se por não representar esses objetos, pois a troca de mensagens entre o ator e a Interface de Usuário implica em detalhar o projeto dessa interface, o que será feito mais adiante, com técnicas adequadas. No modelo de interações, o importante é definir a troca de mensagens entre os objetos e as classes participantes do caso de uso e não detalhar a Interface do Usuário.
+>
+> Dessa forma, convencionou-se, na disciplina, que o Diagrama de Sequência se inicia a partir do objeto de Controle, que recebe a solicitação do ator, através da Interface de Usuário, juntamente com os dados necessários para a execução do caso de uso. Para maiores detalhes, ver a apresentação (pptx) da aula de Construção do Diagrama de Sequência. O funcionamento do caso de uso é descrito através das seguintes trocas de mensagens:
+> 1. O ator aciona a Interface de Usuário e é iniciado o diálogo entre esses dois elementos para que o sistema obtenha os dados necessários para executar o caso de uso. Quando os dados necessários forem obtidos, a Interface de Usuário envia, para o objeto de Controle, a mensagem de solicitação da execução do caso de uso, juntamente com esses dados
+> 2. O Diagrama de Sequência se inicia com a mensagem de solicitação da execução do caso de uso chegando ao objeto de Controle, enviado pela Interface de Usuário.
+> 3. O objeto de Controle comanda a execução do caso de uso, através do envio das mensagens para os objetos e as classes participantes do caso de uso, recebe e processa as respectivas respostas, até atingir o objetivo do caso de uso.
+> 4. Durante a execução, o objeto de Controle precisa interagir com o ator. Nesse caso, a mensagem para o ator é enviada para a Interface de Usuário, que apresenta os dados para o ator e, eventualmente, recebe as suas respostas. O diálogo entre a Interface do Usuário e o ator também não é apresentado no diagrama.
+
+Diferenças em relação ao guia (Módulo 11, "Passo 3 por dentro: oito movimentos"):
+- Passo 1 do guia acrescenta "(exceto objetos criados durante a interação)" — **não está no passo 1 da apostila** (vem do exemplo da Fig. 6, onde Ocupação e Conta aparecem na altura do «create»).
+- Passo 3 do guia acrescenta "(esquerda→direita na ordem em que aparecem)"; a apostila diz só "na mesma linha ... à medida que a sua participação for necessária".
+- Passo 4 do guia acrescenta "(o Controle comanda; as entidades respondem)"; a apostila diz "entre o objeto de Controle e os demais objetos, **e entre outros objetos**" (ou seja, objetos não-Controle também podem trocar mensagens entre si — ex.: :Quarto cria Ocupação na Fig. 6).
+- Passo 5: a apostila nomeia os recursos em português — **diagrama nomeado, opção, alternativas, repetição**; os nomes de quadro ref/opt/alt/loop são do guia (na Fig. 5 aparecem escritos "OPT", "ALT"; na 7.3 a apostila fala em "quadro OPT", "quadro ALT", "quadro LOOP" e "quadro de referência").
+- Os 4 itens finais ("O funcionamento do caso de uso é descrito através das seguintes trocas de mensagens") estão no guia só parafraseados e espalhados; acima está a redação exata. Ponto que vale cobrar: **o diálogo Interface ↔ ator não é apresentado no diagrama nem no início nem no meio da execução**.
+
+### Seção 2 — Visão geral (redação exata dos trechos-chave)
+> "O Modelo de Interação é constituído por: 1. Diagramas de Interação (Diagramas de Sequência ou de Comunicação) 2. Descrição das operações das classes."
+> "Os Diagramas de Interação fornecem a representação gráfica da troca de mensagens entre objetos e classes que participam da realização dos casos de uso."
+> "As mensagens do diagrama de interação devem ter sua assinatura. A descrição da lógica das operações deve ser feita fora do diagrama, de uma forma textual sucinta. Quando necessário, essa descrição deve ser complementada com pseudocódigos, fluxogramas, Diagramas de Estado ou Diagramas de Atividade."
+> "Em geral, um Diagrama de Interação detalha o funcionamento de um caso de uso ou parte dele. Quando um caso de uso for considerado complexo, recomenda-se o uso de mais de um diagrama para seu detalhamento."
+
+Quais casos de uso detalhar (lista numerada exata da apostila — o guia tem um "Critério 3 (aula) – lógica não complexa" que **não está na apostila**):
+> 1. Os casos de uso de negócio relevantes devem ser detalhados;
+> 2. Quando existirem casos de uso semelhantes, pode-se detalhar um deles e, para os demais, referenciar o caso de uso detalhado e comentar as diferenças que podem existir em relação ao caso de uso referenciado.
+> 3. Com isso, os casos de uso semelhantes podem ter o seu detalhamento padronizado, melhorando o entendimento do sistema.
+> 4. Um exemplo é o conjunto de casos de uso para manipulação de um item (CRUD - create, read, update, delete). a. Cadastrar um cliente é diferente de cadastrar um produto, mas nos dois casos ocorrem os seguintes passos: i. Receber os dados do item a ser cadastrado (cliente ou produto); ii. Verificar a consistência dos dados recebidos; iii. Verificar e existência do item no cadastro; iv. Armazenar o item no sistema. b. A análise de consistência dos dados é diferente para cada item e os critérios devem ser explicitados para cada item.
+>
+> "Desta forma, é necessário inicialmente definir os casos de uso que serão detalhados através de Diagramas de Interação."
+> "Esse documento descreve a construção do Modelo de Interação, utilizando o Diagrama de Sequência, por ser mais utilizado na prática. O processo de construção desse modelo com o uso de Diagrama de Comunicação tem a mesma filosofia, porém com elementos específicos desse diagrama."
+
+Os 4 passos (redação exata):
+> 1. Definir o escopo do Diagrama de Sequência;
+> 2. Identificar os objetos e as classes que participam do escopo definido;
+> 3. Construir o Diagrama de Sequência, utilizando os seguintes elementos: a. Linha de vida para objetos e classes que participam do caso de uso; b. Ocorrência de execução para representar a execução das operações acionadas; c. Mensagens (com sua assinatura) para acionar os objetos e as classes, criar e destruir objetos; d. Pode-se ter mais de um diagrama de sequência para um caso de uso, dependendo da sua complexidade.
+> 4. Rever os Diagramas de Sequência em relação à respectiva descrição do caso de uso.
+>
+> "Note-se que os passos do procedimento nem sempre seguem rigorosamente a sequência proposta. A ordem pode ser alterada ou alguns passos podem ser realizados simultaneamente. No entanto, é importante que todos os passos sejam realizados."
+
+### Seção 3 — Definição do Escopo (texto integral)
+> "Escolhe-se um caso de uso, dentre o conjunto de casos de uso definidos para serem detalhados. Deve-se analisar o porte desse caso de uso para estimar o número de diagramas de sequência do caso de uso.
+> Se for necessário, divide-se o diagrama para que cada parte caiba numa folha A4. Pode-se usar o recurso de diagrama nomeado para sintetizar a lógica e descrever os diagramas parciais separadamente."
+
+### Seção 4 — Identificação dos Objetos e das Classes (texto integral)
+> 1. Recuperar as classes identificadas na descrição do caso de uso em questão, para a construção do Modelo de Classes. a. Se o passo de Revisão do Modelo de Classes, descrito no procedimento da construção de Modelo de Classes não foi executado, então, deve-se executar esse passo.
+> 2. Identificar as classes de software que ajudem a executar o caso de uso em questão (classes de fronteira, classes de controle, classes de acesso a dados etc.).
+> 3. Identificar os objetos que criam e destroem outros objetos.
+
+### Seção 6 — Revisão (texto integral)
+> "Os Diagramas de Sequência representam o detalhamento dos casos de uso que deram origem e, portanto, devem ser revistos em relação à descrição de casos de uso considerados.
+> 1. Verificar se o diagrama de sequência elaborado representa o caso de uso correspondente. No caso da divergência, ajustar o caso de uso ou o diagrama de sequência para ficarem consistentes (as opções apresentadas a seguir são exemplos e não necessariamente esgota as alternativas). a. O diagrama de sequência deu uma solução melhor; nesse caso, deve-se alterar a descrição do caso de uso. b. O modelo de casos de uso não foi consultado para a elaboração do diagrama de sequência; nesse caso, deve-se analisar o caso de uso e o diagrama de sequência e adequá-los um ao outro. c. A lógica do diagrama de sequência não está correta; nesse caso, deve-se corrigir o diagrama.
+> 2. Verificar se foram introduzidas classes novas de negócio; se sim, incluir as classes novas no modelo de classes.
+> 3. Verificar se os objetos do diagrama de sequência possuem as operações para atender as mensagens recebidas; se não, incluir as operações novas identificadas nas classes correspondentes, para poder atender as mensagens recebidas.
+> 4. Verificar se as classes possuem os atributos importantes necessários para executar a operação (não precisa incluir contadores, por exemplo); se não, incluir atributos identificados nas classes."
+
+### Seção 7.3 — trechos exatos sobre a convenção e as extensões
+> "O caso de uso "Reservar quarto" tem início quando o ator Recepcionista aciona o sistema através do comando de reserva de quarto. O objeto Interface de Usuário interage com o ator, obtém os dados necessários, faz a consistência inicial desses dados e aciona o objeto de Controle do caso de uso, através da mensagem reservar quarto, com os dados de reserva consistentes."
+> "Como a interação entre o ator e a Interface de Usuário depende do resultado projeto da interface do usuário, que ainda não foi realizado, não tem sentido ser incluída no Diagrama de Sequência. Em geral, o projeto das telas e da navegação nas telas é feito separadamente da lógica do caso de uso"
+> "Então, apesar de não ser uma regra rígida, recomenda-se a construção do Diagrama de Sequência a partir do objeto de Controle do caso de uso, que recebe a mensagem com os dados necessários para a reserva. Esses dados são os parâmetros de entrada da operação reservar quarto."
+> "Para construir o Diagrama de Sequência, é necessário compreender a descrição detalhada do caso de uso, observando as extensões juntamente com o caminho principal descrito através da sequência de eventos"
+> - "A extensão 1 corresponde à consistência inicial feita pela Interface do Usuário, portanto não será representada no diagrama, pois os dados enviados pela interface do Usuário são consistentes;"
+> - "A extensão 2 ... O cadastro pode ter sucesso ou não. Pela descrição do caso de uso, não se considera o insucesso do cadastro. No diagrama, o insucesso é informado, ao ator, através de uma mensagem. Essa alteração deve ser incorporada à descrição do caso de uso;"
+> - "A extensão 3 é executada quando não existe nenhum quarto com as condições solicitadas pelo cliente. Nesse caso, o sistema apresenta mensagem e encerra o caso de uso."
+>
+> "A extensão 2 é representada após a verificação da existência do cadastro do cliente através do quadro OPT. Esse quadro representa a execução do caso de uso "Cadastrar cliente" que não está detalhado neste diagrama. A verificação do sucesso do cadastro é feita através do quadro ALT apresentado a seguir (cadastrou/não cadastrou). Se houver problema no cadastro, o sistema apresenta a mensagem de erro e encerra o caso de uso. Se for permitir mais tentativas de cadastro do cliente, deve-se incluir um quadro LOOP que pode contabilizar o número de tentativas."
+> "A extensão 3 é representada através da parte lista vazia do quadro ALT interno (lista não vazia/lista vazia). Na parte lista não vazia ..., é dado o prosseguimento da reserva, cujo detalhe está descrito na Figura 6. Esse diagrama poderia estar embutido na Figura 5. A opção do uso do quadro de referência permite dar uma visão geral da lógica na Figura 5 e detalhamento da reserva propriamente dita na Figura 6."
+> "As mensagens emitidas pelo sistema são enviadas para a Interface do Usuário que as apresenta ao ator."
+> "As mensagens dos diagramas das Figuras 5 e 6 são operações das classes que são acionadas pelas classes solicitantes."
+> "Observe-se que foram incluídas as classes Controle e InterfaceUsuario que não haviam sido identificadas durante a análise dos casos de uso. Para identificar todas as operações das classes, é necessário analisar todos os casos de uso, mesmo que não sejam construídos os diagramas de sequência correspondentes."
+
+Notas de imprecisão do guia nesta parte:
+- Guia, "Entendimento das extensões", Ext. 3: "Alternativa da aula: permitir que o ator mude os dados em vez de encerrar → loop" — **não está na apostila** (na apostila o LOOP é citado só para mais tentativas de cadastro).
+- Na Fig. 5 da apostila os rótulos estão sem parâmetros ("procurar CPF", "procurar quarto", "lista quartos", "apresentar quartos", "número quarto", "apresentar mensagem m1/m2"); as assinaturas completas só aparecem na lista de operações. O guia escreve `procurar quarto(tipoQuarto, periodoReserva)` no passo 5 da Fig. 5 — o desenho não traz parâmetros.
+- Fig. 4 (redação dos rótulos): Recepcionista → Interface "reservar quarto"; Interface → Recepcionista "solicitar dados reserva"; Recepcionista → Interface "dados reserva"; Interface → Controle "reservar quarto (dados reserva)".
+- 7.2, frase de abertura não registrada no guia: "Se a construção do Modelo de Classes seguiu o procedimento apresentado na disciplina, as classes já foram identificadas nessa etapa. Se esse procedimento não foi aplicado, deve ser utilizado um procedimento para identificação das classes, selecionado pelos projetistas."
+- 7.4 exato: "Após a verificação do Diagrama de Sequência em relação à descrição do caso de uso "Reservar quarto", concluiu-se que os dois modelos estão coerentes, a menos do teste para verificar se o cadastro do cliente foi realizado sem erro no Diagrama de Sequência. Se essa opção for adotada, a descrição do caso de uso "Reservar quarto" deve ser alterada para ser coerente com o Diagrama de Sequência."
+
+---
+
+## 5 construcao modelo atividades 13-10-2026 (doc. Selma Melnikoff)
+
+### Seção 2 — redação exata
+> "O Modelo de Atividade pode ser construído para: 1. Detalhar as operações das classes; deve-se basear nos modelos de casos de uso, classes e de interação; 2. Descrever os processos de negócio; deve-se basear em documentos de descrição do negócio."
+> Passos: "1. Definir a operação da classe ou o processo de negócio a ser detalhado. 2. Construir o Diagrama de Atividade. 3. Verificar se o Diagrama de Atividade está aderente à descrição da operação ou do processo de negócio a ser detalhado."
+
+### Seção 3 — Escopo (exato)
+> "No caso de detalhamento de operação da classe, devem-se selecionar as operações, cujas descrições não fiquem muito claras, quando forem feitas através de texto ou pseudocódigo. Em geral, são operações que possuem lógicas complexas ou lógicas que envolvem concorrência. No caso da descrição do processo de negócio, devem-se selecionar os processos de negócio que sejam mais relevantes para o objetivo do negócio."
+
+### Seção 4.2 — passos exatos (processo de negócio)
+> 1. Identificar os participantes do processo a ser descrito;
+> 2. Posicionar o participante, que dispara o processo na raia mais à esquerda do diagrama;
+> 3. As raias dos demais participantes devem ser acrescentadas à direita, à medida que as atividades dos participantes forem sendo definidas.
+> 4. Ações, atividades e transições devem ser representadas nas respectivas raias dos participantes, para descrever a lógica do processo de negócio.
+
+### Seção 5 — Revisão (exato)
+> "O Diagrama de Atividade deve ser revisto em relação à descrição das operações das classes ou da descrição dos processos de negócio."
+(Os detalhes do guia "linha a linha", "aderência primeiro, crítica depois" e a lista de notação com "verbo no infinitivo" não estão no documento.)
+
+### Exemplo 6.2 (seguro) — detalhes do texto que o guia não traz
+- "Ao receber a solicitação, em geral, a seguradora poderia verificar se o segurado está com a situação em ordem: seguro contratado e pagamento em dia (não está no diagrama). 1. Se sim, a seguradora recolhe o automóvel e entrega para a oficina. 2. Se não, recusa o pedido."
+- Perda total: "avisa a seguradora que cobra a franquia do segurado (não está representado). **Franquia é um valor que sempre vai ser cobrado do segurado, quando ele aciona a seguradora.** Após o pagamento da franquia, a seguradora deposita o valor segurado na conta do segurado. Termina o processo."
+- Sem perda total: "1. A oficina conserta o automóvel e espera a liberação pela seguradora (**espera na barra de bifurcação**). 2. A seguradora cobra a franquia do segurado. O segurado, ao receber a cobrança paga a franquia, dentro do tempo esperado. Esse processo termina quando as duas atividades que chegam à barra de junção forem executadas." (o texto diz "barra de bifurcação" para a espera da oficina; o guia não menciona.)
+- Frase final exata: "Como pode ser observado, o diagrama de atividade pode apresentar maior ou menor detalhe do processo, dependendo do escopo a ser representado. O diagrama de atividade pode mostrar, também, os problemas que existem no processo de negócio."
+
+### Exemplo 6.1 — detalhe exato
+- "Nesse diagrama, a operação reservarSessões está pronta para ser iniciada, mas só inicia quando chega a solicitação de reserva feita pelo participante."
+- "Se existirem dados inconsistentes ou não existir vaga em alguma sessão, a operação emite a mensagem de dados inconsistentes e finaliza."
+- "Após a geração do boleto, é apresentado o objeto Inscrição, que teve o estado alterado para estado com reservas. Note que o objeto tem formato diferente das atividades." "Observe que esse diagrama tem 3 estados finais."
+- Figura 1 é "retirado da referência [2]" (Bezerra, 3ª ed., 2015).
+
+---
+
+## 11 modelo de estados 30-09-2026
+
+### Hotel — versão do slide "Reserva de Quarto de Hotel" (nomes de estado diferentes; o guia só traz a outra versão)
+> 1. Um cliente pede reserva de quarto no hotel.
+> 2. Se existir um quarto disponível, é criado um objeto Ocupação com estado **reserva provisória** e é disparada a cobrança da taxa de reserva. 1. Quando o cliente paga a taxa, seu estado vai para **reservado**.
+> 3. Se não existir quarto disponível, o objeto Ocupação fica no estado **pendente**. 1. Se um quarto for liberado, o sistema procura um objeto Ocupação com estado pendente. Seu estado vai para reserva provisória e é disparada a cobrança da taxa. 2. Quando o cliente pagar a taxa, o estado do objeto Ocupação vai para reservado.
+
+(No slide seguinte, "Estados do Objeto Ocupação", os nomes são "reserva provisória", "quarto reservado", "reserva pendente" — o guia usa só estes. O slide também mostra o diagrama de classes parcial do hotel junto.)
+
+### Frase exata de definição de "Estado de objeto de software"
+> "Um objeto de software também tem um estado em um instante e realiza transições para outros estados, em função do evento recebido."
+
+### Figura "Elementos do DTE" (rótulo como aparece)
+`estado 1 —— evento 1 (atributo) [condição 1] / [ação | atividade] ——> estado 2`, com estado inicial e estado final indicados. (O slide de "Transição" usa a forma `evento (lista-parâmetros) [guarda] / ação`, com legendas "nome do evento", "condição que deve estar satisfeita", "ação a ser executada na transição".)
+
+### ContaBancaria — pergunta do slide
+"E se quantia < saldo ou quantia > saldo?" (motiva o ponto de junção).
+
+### Exercício proposto no slide "Ciclo de Vida"
+> "Procure identificar os próximos estados de cada estado e o evento que causa essa transição, para descrever o ciclo de vida do objeto Portão."
+
+---
+
+## 12 modelo de atividades 06-10-2026
+
+### Figura "DS → DA" (slide "1. Modelagem de Operação")
+Diagrama de sequência genérico com `a: classe1`, `c: classe3`, `b: classe2` criado por `<<create>>` e destruído por `<<destroy>>`, mensagens `metodo1`, `metodo2`, `metodo3`; **cada ocorrência de execução (foco de controle) aponta para um "Diagrama de Atividades" próprio** — ilustra "detalha o foco de controle de um Diagrama de Sequência".
+
+### Exemplo reservarSessoes — versão do slide (difere da versão do doc. 5)
+> "O Sistema de Gerência de Eventos (seminário, congresso, workshop, etc.) dá suporte para a organização de um evento que pode conter sessões técnicas tais como palestras, workshop, mesa redonda."
+> "A classe Inscricao desse sistema tem uma operação que reserva as vagas em sessões técnicas selecionadas pelo participante e emite um boleto da inscrição."
+> "Ao receber a solicitação de reserva de vaga nas sessões técnicas, a operação analisa os conflitos de seus horários, reserva-as, calcula o valor e pede confirmação do usuário. Se o usuário confirmar, gera boleto; se o usuário cancelar, libera as sessões técnicas reservadas."
+Legendas na figura: "**Objeto resultante**" (Inscrição com reservas); "Método reservarSessoes — Classe Inscricao".
+
+### Representações informais (nomes exatos das caixas)
+- Reparo de buracos: Registrar buraco → Validar prioridade do buraco → Preencher OS → Programar reparo do buraco → Reparar buraco.
+- Floricultura virtual: Registrar pedido → Embalar produtos do pedido → Empacotar produtos do pedido → Entregar pedido → **Registrar entrega do pedido** (guia: "Registrar entrega").
+
+### Outros detalhes de redação
+- "Raias de Natação (swimlines): recurso para modelar interação entre elementos." / "Swimlines para delimitar as ações dos participantes".
+- "São apresentados dois exemplos de diagramas de atividades com **níveis diferentes de detalhamento**: a. Seguradora de automóvel b. Compra em uma loja".
+- Figura de elementos rotula: estado inicial, transição, condição, **objeto com estado**, barra de bifurcação (fork), barra de junção (join), estado final.
+
+---
+
+## Comentarios Processos Negocio 19-10-2026
+
+- Frase de abertura exata: "Esse documento tem a finalidade de relacionar a modelagem do processo de negócio com os modelos desenvolvidos até agora no projeto da disciplina."
+- "Observe-se que podem existir participantes além dos atores do sistema, em processos de negócio. Depende no nível de automação dos processos."
+- Detalhes da descrição do ambiente ausentes no guia: "**O sistema apresenta os produtos que satisfaçam as características ao comprador, para que ele selecione o produto desejado.**" Cor das flores: "cores mistas, vermelhas, brancas etc."; Preço: "faixas de preços definidas pela floricultura"; Presentes: "composição de flores ou plantas com complementos".
+- Tabela 1, cabeçalho e origem exatos: "Tabela 1 – Casos de Uso Principais das Funções e Atores" (colunas: No | Função/Caso de Uso Principal | Atores (caso de uso principal)). "Os casos de uso considerados são os casos de uso principais das funções que foram consideradas no enunciado da **2ª questão da Prova 2**. Esses casos de uso serão utilizados pelos atores, para utilizar o Sistema FlorDigi." "Observe-se que, a definição dos casos de uso foi baseada na descrição do ambiente (parte do enunciado da prova)."
+- Seção 4 exata: "A descrição do processo de negócio deve ser feita para definir, mais precisamente, o ambiente em que o sistema vai ser utilizado. O texto da seção 1 e a figura 1 da seção 2 são as opções possíveis da descrição. O diagrama de atividade pode ser uma outra alternativa de descrição, que introduz maior detalhamento, para apresentar a interação entre os participantes do processo de negócio."
+- (A Fig. 2 é imagem; o texto só diz "Esboço do Diagrama de Atividade — Versão 1" e remete a "diagrama atividade floricultura v1.pdf". O detalhamento de raias/fluxo no guia não é verificável pelo texto extraído.)
+
+---
+
+## 13 integracao Modelos 21-10-2026
+
+Sem lacunas relevantes: o guia (P3·01) cobre todo o texto do PDF. Únicos detalhes de redação:
+- O slide "Recursos para Modelagem" lista 6 modelos (casos de uso, classes, interação, estados, atividades, deployment) com a chave "Modelos básicos".
+- O slide "Uso de Modelos Básicos de UML": funções → Modelo de Casos de Uso; classes → Modelo de Classes; ambos → "Modelo Dinâmico" (interação entre objetos).
+- Rótulos dos DS como aparecem: "fim de 10 seg", "rep", "pedir dado", "armazenar dado"; "fim_60seg", "enviar dados 60 seg", "montar mensagem", "transmitir mensagem", "fim TX da mensagem", "fim TX".
+
+---
+
+## 14 projeto de software 03-11-2026
+
+Sem lacunas de conteúdo. Redações exatas úteis:
+- "Produtos Gerados na Análise: Como os modelos gerados durante a fase de análise são usados na fase de projeto? Principais modelos da fase de análise em UML — Casos de uso, Classes, Estados, Interação."
+- Projeto de Arquitetura (exato): "Os casos de uso permitem identificar os sub-sistemas do sistema. As classes permitem preencher os sub-sistemas. As classes permitem definir os componentes da arquitetura, através da afinidade entre elas."
+- Projeto de Componentes (exato): "Os componentes podem ser definidos a partir do Diagrama de Classes. A análise do Modelo de Classes permite decompor uma classe de análise em classes de projeto, ou para agrupar as classes em componentes. Os Diagramas de Sequência e de Transição de Estados podem ser usados para identificar métodos das classes."
+- Projeto de Interface (exato): "Os casos de uso apresentam a visão inicial da Interface Humano-Computador (IHC). Os Diagramas de Sequência pode ser base do projeto da IHC ou servem para rever a IHC. A navegação de telas pode ser representada através de Diagramas de Transição de Estados. As interfaces com sistemas externos são identificadas através das classes de interface."
+- Projeto de Dados (exato): "Os casos de uso permitem entender o uso de dados pelo sistema. As classes persistentes definem os dados a serem armazenados no Banco de Dados. O projeto de banco de dados consiste em organizar os dados a serem armazenados, para que o seu acesso e sua atualização sejam eficientes."
+- Abstração (slide hotel, exato): "Funções do sistema: fornecem a visão macroscópica do funcionamento do sistema. Casos de uso: fornecem o detalhamento das funções, do ponto de vista dos atores. Classes: são elementos básicos do sistema que permitem a execução dos casos de uso. Diagramas estudados: cada um deles fornece uma visão específica do sistema." (os exemplos "reservar quartos", "registrar as despesas da estadia" e a ilustração da classe Conta no guia não estão no PDF.)
+- Modularidade, item 4 exato: "Manutenção: 1. Significa fazer mudanças, teste e depuração. 2. A organização por componentes ajuda essas atividades."
+
+---
+
+## 15 projeto de arquitetura 09-11-2026
+
+Sem lacunas de conteúdo. Redações exatas:
+- Objetivos: "Estilo: é a forma como um sistema é estruturado. Padrão: é a descrição de um estilo através de regras pré-estabelecidas."
+- "Estilo de arquitetura de software é um conceito derivado da construção civil. Um estilo permite reconhecer a estrutura do software. Padrão de arquitetura é um estilo de arquitetura descrito de uma forma padronizada."
+- Definição exata: "A arquitetura de um sistema "intensive-software" é a estrutura ou as estruturas do sistema, composta pelos elementos de software, as propriedades externas e visíveis destes elementos e a relação entre a estrutura(s) e as propriedades externas."
+- Princípios, como aparecem (2 slides). "Alguns Princípios": A arquitetura deve mapear os requisitos · A arquitetura é a base da construção · Dados são importantes para o projeto das funções · Módulos devem funcionar independentemente · Módulos devem ser fracamente acoplados e também com o ambiente externo · Interfaces devem ser cuidadosamente projetadas · Interfaces com o usuário são a chave do negócio. "Princípios": A arquitetura fornece uma visão de alto nível do sistema (estrutura e funcionamento) · A arquitetura evidencia as decisões de projeto que podem causar impactos no desenvolvimento e no sistema · A representação da arquitetura de software melhora a comunicação entre os participantes do desenvolvimento.
+- MVC, problema (exato): "A IHC deve **agir** imediatamente com as operações realizadas com os dados." / Solução: "MVC divide uma aplicação interativa em três elementos: o view, o model e o controller."
+
+---
+
+## 16 projeto IHC 16-11-2026
+
+### Itens ausentes ou com redação diferente no guia
+- Slide do Yourdon: "Atualmente é interface humano-computador" — citação: "... a interface homem-máquina é uma parte do sistema que causa maiores reações emocionais do usuário" (Yourdon).
+- Definição exata de inferência (o guia resume): "(Inferência é uma dedução feita com base em informações ou um raciocínio que usa dados disponíveis para se chegar a uma conclusão.)"
+- Tópicos relevantes (exato): "1. Usabilidade — Requisito não funcional relacionado com facilidade de uso e aprendizagem de uso do sistema. 2. Balanceamento de tarefas — Distribuição de tarefas entre usuário e sistema."
+- Slide "Processo de Elaboração de uma Arquitetura" nesta aula (e na 17): Casos de Usos → Diagrama de Classes → Diagrama de Sequência → **Padrão MVC** → **Padrão Camadas**, agrupados como "**modelos de análise**" (os três primeiros) e "**padrões de arquitetura**" (os dois últimos). (Na aula 15 os dois últimos aparecem como "Tabela MVC" e "Modelo em Camadas".)
+- Análise e modelagem: a anotação do slide é "Não lembra casos de uso?" ao lado de "Eventos iniciadores de tarefa, metas da tarefa, procedimento a realizar, finalização da tarefa".
+- Regra 1: a anotação "**Quando for possível.**" fica entre os itens d e e no slide (o guia a liga ao item e; a posição no PDF é ambígua).
+- Regra 2d: a anotação "Vocabulário do negócio" fica ao lado de d/e.
+- Recuperação de erro (exato): "Antes da codificação, devem ser definidos: Erros a serem detetados; Condições de erro que podem ser recuperadas; Condições que não podem ser recuperadas."
+- Tempo de resposta (exato): "Intervalos de tempo muito curtos (menores que 0,5 seg), para resposta do usuário, podem causar: Erros frequentes. Falta de tempo para pensar adequadamente."
+- Atributos visuais: "Cuidado com cores, fundos e formatos!" — exemplos: FUNDO REVERSO, COR, PADRÃO DE LINHAS, TEXTURA, HACHURAS, FORMAS (o guia omite "COR").
+- Resumo (perguntas do slide): "O que é importante para projetar a IHC? Quais são as atividades para desenvolvimento da IHC? Como se pode obter uma boa IHC?"
+
+---
+
+## 17 Projeto Dados 22-11-2026
+
+Sem lacunas de conteúdo. Redações exatas:
+- Atividades típicas: a chave "Definição inicial dos dados" abrange 1. Levantamento e 2. Análise; "Projeto de dados" fica no 3. Projeto.
+- "Objetos transientes — Existe somente durante uma seção de uso do sistema. Objetos de controle e de fronteira são transientes. Objetos persistentes — Têm existência que perdura ao longo das sessões de uso do sistema. Objetos de entidade são persistentes."
+- "As atividades de desenvolvimento de banco de dados estão integradas nas atividades de desenvolvimento de sistema."
+- Fases como no slide: Banco de Dados: Análise/Modelagem Dados · Projeto BD · Implement. BD · Teste Acesso Dados; Sistema de Software: Análise de Requisitos · Projeto · Implement. · Teste.
+- Resumo (perguntas): "Quais são as atividades do projeto de dados? O que é classe persistente? Qual é o principal objetivo do projeto de dados?" (O slide **não define** "classe persistente" explicitamente; só define objetos transientes/persistentes.)
+
+---
+
+## 18 teste software 23-11-2026
+
+### Diferenças/lacunas
+- Teste exaustivo, redação do slide: "Existem aproximadamente 10^14 **passos** possíveis que devem ser executados nesse programa" (no texto extraído aparece "1.014", superscrito perdido); "2 loops aninhados que executa de 1 a 20 vezes cada um, **dependendo das condições especificadas na entrada**"; "Depois de algumas declarações básicas de dados"; o processador "consegue **desenvolver**, executar e avaliar o resultado de um caso de teste em 1 mseg". O slide **não** traz as linhas de 1 s e 1 µs da tabela do guia (são do simulador).
+- Regressão — contexto omitido no guia: "**Durante os testes de integração e de validação, podem ocorrer inclusão, eliminação e alteração, da parte do software em teste, causando problemas na parte que já estava funcionando.**" Depois: "Testes de regressão realizam a reexecução de um subconjunto de testes já realizados, após alterações de software, para assegurar que não ocorreram efeitos colaterais." Slide "Importância dos documentos": "A avaliação deve ser feita baseando-se nos documentos de projeto e de teste. O uso de ferramentas para automação de testes auxiliam nos testes de regressão. Os dados de entrada e de saída e o procedimento são armazenados no ambiente de teste. Testes são realizados e os resultados são avaliados automaticamente."
+- Exemplos de testes de sistema — **lista do slide**: "Teste de recuperação de falhas · Teste de segurança de acesso · Teste de carga · Teste de desempenho". Depois há slides próprios para "Testes de Estresse" e "Teste de Carga" (este define "Desempenho: relacionado ao uso de recursos do sistema"). O guia lista "recuperação, segurança, estresse, carga/desempenho".
+- Segurança de acesso: título "(Security)"; "Por que? Porque podem existir pessoas com más intenções: funcionários descontentes ou hackers..."
+- Estresse (exato): "Executar com a demanda não típica de recursos. Submeter o software a taxas de funcionamento maior que as projetadas (se necessário): aumentar a taxa de interrupções; aumentar a taxa de entrada de dados; exceder o limite da memória; derrubar o sistema operacional; aumentar o acesso a disco."
+- Carga (exato): "Testar a carga do software durante a sua execução, no contexto do sistema integrado. Teste de carga e de estresse são difíceis de realizar manualmente, precisa-se de uma ferramenta que simule cenários com múltiplos usuários."
+- Princípio 6 — anotações laterais do slide: "**O que e quando testar?**", "**Viabilidade de testar requisitos**", "**Como testar?**" (correspondência sugerida pela posição: testabilidade ↔ viabilidade de testar requisitos; planejamento ↔ o que e quando testar; casos de teste ↔ como testar). Redação exata: "a. Avaliação da testabilidade: pode ser feita desde a fase de análise. b. Planejamento de teste: 1. Pode ser iniciado quando o modelo de requisitos estiver completo e completado quando o modelo de projeto estiver definido. c. Casos de teste: 1. Contém dados de entradas e saída e procedimentos para teste. 2. Podem ser completados quando o modelo de projeto estiver consolidado."
+- Princípio 12b exato (o guia omite a justificativa): "Modelos bem feitos e revisados: **estruturam o software e deixa a sua lógica clara**."
+- Princípio 3: anotação "Análise de documentos e códigos" (= revisões técnicas). Princípio 5: anotação "Será comentado posteriormente". Princípio 8b: anotação "Custo maior".
+- Avaliação da qualidade (exato): "Permite a construção de software de forma a manter o nível de qualidade especificado inicialmente." Qualidade: "**De forma intuitiva**, software que apresentou poucos erros durante os testes, realizados através de bom plano de testes, tem probabilidade de ter qualidade melhor."
+- Figura da estratégia (rótulos exatos): Código → Unidade → "Teste de algoritmos e estrutura de dados"; Projeto → Integração → "Teste de interface entre unidades"; Requisitos → Validação → "Teste de requisitos de software"; Sistema → Teste de Sistema → "Teste de requisitos de sistema".
+- Teste de integração (exato): "É realizado através do teste dos casos de uso. O teste de um caso de uso avalia a integração das operações das classes acionadas apenas por esse caso de uso. Portanto, é necessário testar todos os casos de uso do sistema." / "Devem-se testar dois tipos de integração — Integração por componentes — Integração por casos de uso. A definição dos testes devem considerar resultados de projeto: diagramas de componentes e diagramas de sequência que consideram classes e componentes."
+- Resumo (perguntas): "Qual é o objetivo principal de teste? Por que é importante organizar os testes? É possível prever a duração de testes? O que é estratégia de teste? Os tipos de testes foram bem compreendidos?"
+
+
+---
+
+# PARTE F — Exercício 6 (arquitetura SGRB): enunciado-modelo e relatórios do grupo
+
+## Modelo do enunciado do Exercício 6
+
+Fonte: "6 descrição de arquitetura 10-11-2026 -modelo.docx" (o mesmo texto do enunciado aparece no início dos 3 relatórios, .docx e .pdf).
+
+Cabeçalho: "PCS3213 – Engenharia de Software / Sistema de Gerência de Reparo de Buracos - 2026 / Exercício 6 – Enunciado / Elaboração do Modelo de Arquitetura".
+
+### Enunciado (redação exata)
+"Aplicar o procedimento para a construção de um modelo de arquitetura para os casos de uso do Sistema de Gerência de Reparo de Buracos.
+
+Para a construção de um modelo de arquitetura serão utilizados dois "Patterns" ou modelos arquitetônicos: o modelo MVC e o modelo em camadas, e serão realizadas as seguintes atividades:
+1. Identificação dos elementos do modelo MVC: utilizando os conceitos básicos deste modelo;
+2. Identificação dos módulos da arquitetura em camadas: utilizando os conceitos básicos do modelo em camadas e os elementos do modelo MVC;
+3. Elaboração de um modelo de arquitetura: na fase final do exercício, os grupos devem elaborar um modelo web cliente – servidor, considerando um modelo padrão.
+
+Para o desenvolvimento do exercício, é necessário elaborar os diagramas de sequência dos casos de uso "Cadastrar cidadão", "Registrar buraco", e "Preencher ordem de serviço".
+Esses diagramas de sequência serão utilizados na definição da arquitetura em camadas.
+As descrições detalhadas desses casos de uso estão apresentadas no Apêndice A;"
+
+### Procedimento (redação exata, com a numeração dos itens)
+
+**1. Definição dos elementos do modelo MVC** — "Os elementos do modelo MVC são os seguintes:"
+- **1a.** "View: são os elementos ou classes correspondentes às interfaces humano computador ou as telas do sistema. Cada tela pode estar associada a um ou muitas classes (funções) do Model;"
+- **1b.** "Controller: estas classes realizam a sincronização entre as classes da View e as classes do Model. Desta forma, qualquer ação realizada pelo usuário do sistema nas telas do View é associada com uma classe (função), do Model."
+- **1c.** "Model: são as classes processadoras ou classes de negócios que executam as funções apresentadas nas telas do View. No Model estão os acessos ao banco de dados;"
+
+**2. Identificação dos elementos do MVC** — "Utilize os casos de uso do Apêndice A e os diagramas de sequência elaborados pela equipe. Para cada caso de uso, identifique os elementos do MVC:"
+- **2a.** "Para a identificação das classes ou telas do View, utilize a sequência de eventos de cada caso de uso do apêndice A. Considere a existência de uma tela quando há uma ação do usuário e uma resposta do sistema. Crie um nome adequado para a tela e, para isso, relacione o nome com o a ação e a resposta do sistema. Preencha a coluna 1 da tabela 1."
+- **2b.** "Relação entre o diagrama de sequência e o MVC. A relação entre o diagrama de sequência e o modelo MVC está na divisão do diagrama de sequência em domínios e os elementos de cada domínio correspondem aos elementos do MVC. Na figura a seguir, pode-se observar duas linhas tracejadas, dividindo o diagrama de sequência em três áreas. A área da esquerda, denominada de domínio do View, corresponde aos usuários externos do sistema, onde estão as telas do View; a área central corresponde ao domínio do Controller, onde estão as classes de controle; a área da direita corresponde ao domínio do Model, onde estão as classes de negócio."
+  - Figura do item 2b (imagem): duas linhas verticais vermelhas tracejadas; à esquerda "Domínio do View" com o ator "Usuário"; ao centro "Domínio do Controller" com a linha de vida ":Controle"; à direita "Domínio do Model" com "Laboratório" e "Medicamento". Mensagens visíveis (cortadas): Usuário → :Controle "[cad]astrar [medica]mento"; :Controle → Laboratório "buscar laboratório".
+- **2c.** "Utilizando a explicação do item b, identifique as classes dos domínios do Model e do Controller e preencha a coluna 2 e 3 da tabela 1. Mantenha o nome do controller como "Controller" ou nomeie, simplesmente, com o nome de "Controlador"."
+
+**3. Definição das camadas do modelo de arquitetura em camadas**
+- **3a.** "Camada de apresentação: constituída dos módulos que representam as telas do sistema;"
+- **3b.** "Camada de lógica de negócios: constituída dos módulos que processam as funções do sistema, denominados de módulos de negócio. Nessa camada podem-se alocar classes complementares que operam internamente no sistema (opcional);"
+- **3c.** "Camada de persistência: constituídas dos módulos que representam os bancos de dados utilizados pelos módulos da camada de lógica de negócio."
+
+**4. Identificação dos módulos da arquitetura em camadas**
+- **4a.** "As classes da coluna View da tabela 1 são consideradas módulos da camada de apresentação. As classes View tem a mesma responsabilidade dos módulos da camada de apresentação. São as telas;"
+- **4b.** "As classes da coluna Controller e da coluna Model são consideradas módulos da camada de lógica de negócio. Cabe ressaltar que as classes Controller realizam funções internas do sistema e as Classes model realizam funções que podem ser observadas externamente pelos usuários;"
+- **4c.** "As classes da camada de persistência são criadas a partir dos módulos de negócios da camada de lógica de negócios; para cada módulo de negócio crie uma classe de dados ou de persistência."
+- **4d.** "Com as informações do item a, b, c preencha a tabela 2."
+
+**5. Modelo da arquitetura do Sistema de Gerência de Reparo de Buracos** — "Utilize a Figura 1 como base para criar um modelo de arquitetura para o Sistema de Gerência de Reparo de Buracos. Aloque os módulos da tabela 2 na figura 1."
+
+### Modelo do relatório (formato pedido)
+"Sistema de Gerência de Reparo de Buracos — Relatório do Modelo de Arquitetura (3 relatórios por grupo)" [destacado em amarelo]. "Cada subgrupo terá X membros do grupo." Tabela "Participantes do Grupo": colunas **Nº USP | Nome** (3 linhas vazias).
+
+Seções do relatório:
+1. **"1. Identificação dos elementos do modelo MVC"** — **"Tabela 1 – Elementos ou Classes do MVC"**, 3 colunas: **View (IHC) | Controller | Model**. Primeira célula da coluna View já vem com "Tela de " (para completar); 7 linhas no total.
+2. **"2. Identificação dos módulos dos elementos da arquitetura em camadas"** — **"Tabela 2. Elementos da arquitetura em camadas"**, 3 colunas: **Apresentação | Lógica de Negócios | Persistência**; 3 linhas vazias.
+3. **"3. Modelo de Arquitetura em Camadas"** — **"Figura 1. Elementos da arquitetura em camadas"**. Imagem-modelo: dois blocos lado a lado, **"Cliente (Front)"** à esquerda e **"Servidor (Backend)"** à direita, cada um dividido em três faixas horizontais (cinza claro → escuro) rotuladas ao centro, entre os blocos: **Apresentação**, **Lógica de Negócios**, **Persistência**. Embaixo, uma seta horizontal de duas pontas (canal de comunicação) ligada a cada bloco por uma seta vertical dupla.
+4. **"4. Modelo de Arquitetura Tecnológica em Camadas"** — itens (redação exata):
+   - **a.** "Utilize o link: https://roadmap.sh/dashboard para identificar tecnologias referentes à arquitetura do item 3;"
+   - **b.** "Selecione as tecnologias adequadas para implementar os elementos de cada camada da arquitetura da figura 1;"
+   - **c.** "Aloque os nomes das tecnologias utilizando o modelo da figura 1"
+   (O modelo não traz rótulo de figura para este item.)
+
+### Apêndice A (resumo fiel)
+- **Cadastrar cidadão** — Ator: Cidadão. Evento iniciador: solicitação de cadastro do cidadão. Pré: tela inicial com solicitação de cadastro. Sequência: 1 Cidadão solicita seu cadastro. 2 Sistema solicita os dados do cidadão. 3 Cidadão fornece os seus dados (nome, CPF, RG, endereço, número do celular). 4 Sistema verifica se cidadão está cadastrado. 5 Sistema verifica a consistência dos demais dados. 6 Sistema armazena os dados do novo cidadão e apresenta a mensagem de confirmação. Pós: cidadão cadastrado e mensagem apresentada. Extensões: 1 (passo 4) cidadão está cadastrado → mensagem de cidadão já cadastrado e termina; 2 (passo 5) erros no preenchimento → apresenta os erros e volta para o passo 3. Inclusões: Buscar cidadão (passo 4).
+- **Registrar buraco** — Ator: Cidadão. Pré: Cidadão autenticado. Sequência: 1 solicita registro de buraco. 2 Sistema solicita os dados do buraco. 3 Cidadão fornece os dados (endereço do buraco, dimensão aproximada, localização na via (meio ou meio-fio), nível de obstrução de trânsito na via (alto, médio, baixo) e uma foto do buraco (opcional)). 4 Sistema verifica se o buraco não está cadastrado. 5 Sistema armazena os dados do buraco e apresenta confirmação do registro. Pós: buraco registrado, confirmação apresentada. Extensão: 1 (passo 4) buraco já cadastrado → sistema contabiliza a reclamação, apresenta mensagem e encerra. Inclusões: Buscar buraco (passo 4).
+- **Preencher Ordem de Serviço** — Ator: Funcionário de Manutenção. Descrição: "Atribui os recursos necessários na ordem de serviço do buraco considerado." Pré: Funcionário de Manutenção autenticado. Sequência: 1 solicita preenchimento da OS. 2 Sistema apresenta o conjunto de OS que precisam ser preenchidas. 3 Funcionário seleciona uma OS. 4 Sistema acessa os dados do buraco. 5 Funcionário analisa os dados do buraco e preenche a OS com os recursos necessários (material, equipamentos, equipe, veículo). 6 Sistema verifica se existem os recursos necessários. 7 Sistema armazena a OS com recursos alocados e apresenta para o Funcionário. Pós: OS preenchida com os recursos e apresentada. Extensões: 1 (passo 2) não existem OS a ser preenchidas → mensagem e encerra; 2 (passo 6) não existem todos os recursos → a. mensagem de recursos não suficientes; b. Funcionário altera o preenchimento da OS; c. sistema desvia para o passo 6. Inclusões: 1 Listar Ordens de Serviço sem preenchimento (passo 2); 2 Buscar Buraco (passo 4).
+
+---
+
+## Relatórios do grupo
+
+Estrutura comum aos 3 relatórios (.docx e .pdf têm o mesmo conteúdo): repetem o enunciado e o Apêndice A; após "Relatório do Modelo de Arquitetura" acrescentam a linha "Caso de uso: <nome>"; mantêm literalmente "Cada subgrupo terá X membros do grupo."; tabela de participantes preenchida (Cadastrar cidadão: 2 membros; Registrar buraco e Preencher OS: os mesmos 3 membros). Cada relatório tem, na seção 1, um parágrafo introdutório, o diagrama de sequência ("Diagrama de Sequência – <caso de uso>") e uma linha "Parâmetros:"; na seção 4 acrescentam uma figura rotulada **"Figura 2. Tecnologias da arquitetura em camadas"**.
+
+Texto introdutório (igual nos 3, trocando nome/ator): "Diagrama de sequência do caso de uso <X> (ator: <ator>), dividido nos domínios do View, do Controller e do Model. As classes do domínio do Controller e do domínio do Model correspondem às colunas 2 e 3 da Tabela 1."
+
+Convenção gráfica dos diagramas: cabeçalhos vermelhos "Domínio do View | Domínio do Controller | Domínio do Model" separados por duas linhas verticais vermelhas tracejadas; ator (boneco) no domínio do View; ":Controlador" no domínio do Controller (barra de ativação contínua do início ao fim); objetos do Model com nome sublinhado; mensagens síncronas com seta cheia, retornos tracejados com seta aberta; numeração sequencial contínua (inclusive dentro dos fragmentos).
+
+### 1. Cadastrar cidadão
+
+**Diagrama de sequência** — linhas de vida: **Cidadão** (ator, domínio do View) | **:Controlador** (Controller) | **:Cidadão** (Model).
+1. Cidadão → :Controlador: `solicitarCadastro()`
+2. :Controlador ⇢ Cidadão: `formulário de cadastro`
+3. Cidadão → :Controlador: `cadastrarCidadão(dadosCidadão)`
+4. :Controlador → :Cidadão: `buscarCidadão(CPF)`
+5. :Cidadão ⇢ :Controlador: `resultado da busca`
+- **alt** [cidadão já cadastrado]
+  6. :Controlador ⇢ Cidadão: `mensagem "cidadão já cadastrado"`
+- ---- [cidadão não cadastrado]
+  7. :Controlador → :Cidadão: `verificarConsistência(dados)`
+  8. :Cidadão ⇢ :Controlador: `resultado da verificação`
+  - **alt** (aninhado) [dados inconsistentes] volta ao passo 3
+    9. :Controlador ⇢ Cidadão: `erros de preenchimento`
+  - ---- [dados consistentes]
+    10. :Controlador → :Cidadão: `criar(dados)`
+    11. :Controlador ⇢ Cidadão: `mensagem de confirmação`
+
+Linha abaixo do diagrama: "Parâmetros: cadastrarCidadão(dadosCidadão): dadosCidadão = nome, CPF, RG, endereço e número do celular (passo 3)."
+
+**Tabela 1 – Elementos ou Classes do MVC**
+
+| View (IHC) | Controller | Model |
+|---|---|---|
+| Tela de Cadastro do Cidadão | Controlador | — |
+| Tela de Confirmação do Cadastro | Controlador | Cidadão (buscarCidadão, verificarConsistência, criar) |
+
+**Tabela 2. Elementos da arquitetura em camadas**
+
+| Apresentação | Lógica de Negócios | Persistência |
+|---|---|---|
+| Tela de Cadastro do Cidadão | Controlador do Cadastro de Cidadão | DB Cidadão |
+| Tela de Confirmação do Cadastro | Módulo Cidadão | |
+
+**Figura 1 (módulos)**
+
+| Camada | Cliente (Front) | Servidor (Backend) |
+|---|---|---|
+| Apresentação | Tela de Cadastro do Cidadão; Tela de Confirmação do Cadastro | (vazia) |
+| Lógica de Negócios | Controlador do Cadastro de Cidadão | Módulo Cidadão |
+| Persistência | (vazia) | DB Cidadão |
+
+Seta de comunicação embaixo sem rótulo.
+
+**Figura 2 (tecnologias)** — mesma figura nos 3 relatórios:
+
+| Camada | Cliente (Front) | Servidor (Backend) |
+|---|---|---|
+| Apresentação | HTML5 + CSS3; React; React Native | API REST; Zod |
+| Lógica de Negócios | Next.js; TypeScript | Node.js; Next.js; TypeScript |
+| Persistência | localStorage | MongoDB; Prisma; Amazon S3 |
+
+Rótulo sob a seta de comunicação: "HTTPS · REST/JSON · autenticação por token (JWT)".
+
+### 2. Registrar buraco
+
+**Diagrama de sequência** — linhas de vida: **Cidadão** (ator) | **:Controlador** | **:Buraco** (Model).
+1. Cidadão → :Controlador: `solicitarRegistroBuraco()`
+2. :Controlador ⇢ Cidadão: `formulário do buraco`
+3. Cidadão → :Controlador: `registrarBuraco(dadosBuraco)`
+4. :Controlador → :Buraco: `buscarBuraco(endereço)`
+5. :Buraco ⇢ :Controlador: `resultado da busca`
+- **alt** [buraco já cadastrado]
+  6. :Controlador → :Buraco: `contabilizarReclamação()`
+  7. :Controlador ⇢ Cidadão: `mensagem "reclamação registrada"`
+- ---- [buraco não cadastrado]
+  8. :Controlador → :Buraco: `criar(dados, cidadão)`
+  9. :Controlador ⇢ Cidadão: `confirmação do registro`
+
+Linha: "Parâmetros: registrarBuraco(dadosBuraco): dadosBuraco = endereço do buraco, dimensão aproximada, localização na via (meio ou meio-fio), nível de obstrução (alto, médio, baixo) e foto opcional (passo 3)."
+
+**Tabela 1**
+
+| View (IHC) | Controller | Model |
+|---|---|---|
+| Tela de Registro de Buraco | Controlador | — |
+| Tela de Confirmação do Registro | Controlador | Buraco (buscarBuraco, criar, contabilizarReclamação) |
+
+**Tabela 2**
+
+| Apresentação | Lógica de Negócios | Persistência |
+|---|---|---|
+| Tela de Registro de Buraco | Controlador do Registro de Buraco | DB Buraco |
+| Tela de Confirmação do Registro | Módulo Buraco | |
+
+**Figura 1 (módulos)**
+
+| Camada | Cliente (Front) | Servidor (Backend) |
+|---|---|---|
+| Apresentação | Tela de Registro de Buraco; Tela de Confirmação do Registro | (vazia) |
+| Lógica de Negócios | Controlador do Registro de Buraco | Módulo Buraco |
+| Persistência | (vazia) | DB Buraco |
+
+**Figura 2 (tecnologias)** — idêntica à de Cadastrar cidadão (HTML5 + CSS3, React, React Native | API REST, Zod; Next.js, TypeScript | Node.js, Next.js, TypeScript; localStorage | MongoDB, Prisma, Amazon S3; "HTTPS · REST/JSON · autenticação por token (JWT)").
+
+### 3. Preencher ordem de serviço
+
+**Diagrama de sequência** — linhas de vida: **Funcionário de Manutenção** (ator) | **:Controlador** | **:OrdemServiço**, **:Buraco**, **:Recurso** (Model, nessa ordem da esquerda para a direita).
+1. Funcionário → :Controlador: `solicitarPreenchimentoOS()`
+2. :Controlador → :OrdemServiço: `listarOSPendentes()`
+3. :OrdemServiço ⇢ :Controlador: `OSs pendentes`
+- **alt** [não há OS a preencher]
+  4. :Controlador ⇢ Funcionário: `mensagem "não há OS a preencher"`
+- ---- [há OS a preencher]
+  5. :Controlador ⇢ Funcionário: `lista de OSs`
+  6. Funcionário → :Controlador: `selecionarOS(idOS)`
+  7. :Controlador → :Buraco: `buscarBuraco(idBuraco)`
+  8. :Buraco ⇢ :Controlador: `dados do buraco`
+  9. :Controlador ⇢ Funcionário: `OS com os dados do buraco`
+  10. Funcionário → :Controlador: `preencherOS(recursos)`
+  - **loop** [até os recursos serem suficientes]
+    11. :Controlador → :Recurso: `verificarRecursos(recursos)`
+    12. :Recurso ⇢ :Controlador: `resultado da verificação`
+    - **alt** [recursos insuficientes] (um só operando, sem "else")
+      13. :Controlador ⇢ Funcionário: `mensagem "recursos insuficientes"`
+      14. Funcionário → :Controlador: `alterarOS(recursos)`
+  15. :Controlador → :OrdemServiço: `alocarRecursos(recursos)` (após o loop, dentro do operando [há OS a preencher])
+  16. :Controlador ⇢ Funcionário: `OS preenchida`
+
+Linha: "Parâmetros: preencherOS(recursos): recursos = material, equipamentos, equipe e veículo (passo 5)."
+
+**Tabela 1**
+
+| View (IHC) | Controller | Model |
+|---|---|---|
+| Tela de Ordens de Serviço Pendentes | Controlador | OrdemServiço (listarOSPendentes) |
+| Tela de Preenchimento da OS | Controlador | Buraco (buscarBuraco) |
+| Tela de Confirmação da OS | Controlador | Recurso (verificarRecursos); OrdemServiço (alocarRecursos) |
+
+**Tabela 2** (linhas lidas horizontalmente como estão no relatório)
+
+| Apresentação | Lógica de Negócios | Persistência |
+|---|---|---|
+| Tela de Ordens de Serviço Pendentes | Controlador da Ordem de Serviço | DB Ordem de Serviço |
+| Tela de Preenchimento da OS | Módulo Ordem de Serviço | DB Buraco |
+| Tela de Confirmação da OS | Módulo Buraco | DB Recurso |
+| | Módulo Recurso | |
+
+**Figura 1 (módulos)**
+
+| Camada | Cliente (Front) | Servidor (Backend) |
+|---|---|---|
+| Apresentação | Tela de Ordens de Serviço Pendentes; Tela de Preenchimento da OS; Tela de Confirmação da OS | (vazia) |
+| Lógica de Negócios | Controlador da Ordem de Serviço | Módulo Ordem de Serviço; Módulo Buraco; Módulo Recurso |
+| Persistência | (vazia) | DB Ordem de Serviço; DB Buraco; DB Recurso |
+
+**Figura 2 (tecnologias)** — idêntica às outras duas.
+
+---
+
+## Diferenças em relação à solução do guia
+
+Comparação com "Módulo P3·04 — Exercício 6" do GUIA-PROVA.md. Em geral o guia reproduz a solução do grupo (mesmas telas, mesmos nomes de módulos/DBs, mesma alocação e mesmas tecnologias). Divergências encontradas:
+
+### Forma de entrega
+1. **Um relatório por caso de uso × visão consolidada.** O grupo fez 3 relatórios separados, cada um com Tabela 2 e Figura 1 só do seu caso de uso. O guia apresenta a Tabela 2 e a Figura 1 consolidadas dos 3 casos (7 telas + 3 controladores no cliente; 4 módulos + 4 DBs no servidor). Também traz a quebra por caso de uso, que coincide com o grupo.
+2. **Rótulo da figura de tecnologias.** O grupo chamou de "Figura 2. Tecnologias da arquitetura em camadas". O guia chama de "Figura 1 com tecnologias". O enunciado (item 4c) diz só "utilizando o modelo da figura 1", sem numerar a nova figura.
+3. **Tabela 1 com coluna "Caso de uso".** A Tabela 1 do guia tem uma 1ª coluna "Caso de uso"; o próprio guia avisa que no relatório ela não vai. O grupo usou só as 3 colunas do modelo (View (IHC) | Controller | Model).
+
+### Diagramas de sequência
+4. **Extensões.** O guia lista os fluxos principais e diz que as extensões ficam "fora do desenho" (recomendando desenhá-las como **alt** no relatório). O grupo desenhou todas as extensões: alt aninhados em Cadastrar cidadão, alt em Registrar buraco e alt + **loop** + alt em Preencher OS. Por isso a numeração das mensagens difere (grupo: 11, 9 e 16 mensagens; guia: 9, 7 e 13).
+5. **Rótulos de retorno.** Grupo: "resultado da busca" / "resultado da verificação" (genéricos). Guia: "não encontrado" / "dados consistentes" (Cadastrar), "não cadastrado" (Registrar), "recursos disponíveis" (Preencher OS).
+6. **Parâmetros.** Grupo: `cadastrarCidadão(dadosCidadão)`, `buscarCidadão(CPF)`, `registrarBuraco(dadosBuraco)`. Guia: `cadastrarCidadão(dados)`, `buscarCidadão(cpf)`, `registrarBuraco(dados)`. O grupo também acrescentou a linha "Parâmetros:" explicando o conteúdo do parâmetro.
+7. **Nome da função de listagem de OS.** Grupo: `listarOSPendentes()` (diagrama e Tabela 1). Guia: `listarOSsemPreenchimento()` (diagrama e Tabela 1). O Apêndice A chama a inclusão de "Listar Ordens de Serviço sem preenchimento" e não decide o nome da mensagem; o guia diz que "nomes de mensagem são sugestão".
+8. **Mensagem `alterarOS(recursos)`.** Existe só no diagrama do grupo (mensagem 14, extensão 2b: "Funcionário de Manutenção altera o preenchimento da ordem de serviço"). O guia só descreve a extensão em texto.
+9. **Mensagens de extensão nomeadas.** Grupo: `mensagem "cidadão já cadastrado"`, `erros de preenchimento`, `mensagem "reclamação registrada"`, `mensagem "não há OS a preencher"`, `mensagem "recursos insuficientes"`. O guia não dá nomes de mensagem para as extensões (exceto `contabilizarReclamação()`, igual nos dois).
+10. **Rótulos da resposta final.** Grupo, Preencher OS msg 9: "OS com os dados do buraco"; guia: "OS + dados do buraco". Iguais em: "formulário de cadastro", "formulário do buraco", "mensagem de confirmação", "confirmação do registro", "lista de OSs", "OS preenchida", "dados do buraco".
+
+### Tabelas 1 e 2
+11. **Funções na coluna Model.** Grupo: sem parâmetros, ex.: "Cidadão (buscarCidadão, verificarConsistência, criar)". Guia: com parâmetros, ex.: "Cidadão · buscarCidadão(cpf), verificarConsistência(dados), criar(dados)". Conteúdo igual, exceto pelo nome listarOSPendentes × listarOSsemPreenchimento (item 7).
+12. **Tabela 2 de Preencher OS.** O grupo lista **Módulo Buraco** e **DB Buraco** explicitamente nesse relatório. Na tabela consolidada, o guia põe "(Módulo Buraco, já listado)" e não repete o DB Buraco na linha de Preencher OS, mas na quebra "por caso de uso" diz "3 módulos (OS, Buraco, Recurso) e 3 DBs", o que coincide com o grupo.
+13. **Nome da tela na Tabela 2.** O grupo escreve por extenso "Tela de Ordens de Serviço Pendentes"; a tabela consolidada do guia abrevia "Tela de OSs Pendentes" (na Tabela 1 e na Figura 1 o guia usa o nome completo).
+14. **Linhas da Tabela 2.** O grupo dispõe os itens em linhas lado a lado sem correspondência (ex.: "Tela de Confirmação da OS | Módulo Buraco | DB Recurso"). O guia agrupa por caso de uso, com itens separados por ";".
+
+### Figuras
+15. **Figura 1 (módulos).** A alocação é igual: telas na apresentação do cliente, controlador na lógica do cliente, módulos na lógica do servidor, DBs na persistência do servidor, e apresentação do servidor e persistência do cliente vazias. A única diferença é ser por caso de uso (grupo) × consolidada (guia).
+16. **Figura de tecnologias.** As mesmas tecnologias e o mesmo rótulo de comunicação "HTTPS · REST/JSON · autenticação por token (JWT)". O guia acrescenta comentários que **não estão na figura do grupo**: MongoDB com os 4 DBs como coleções e índice geoespacial 2dsphere; Prisma = acesso ao banco; S3 = fotos; localStorage guarda só o token; API REST via API Routes do Next.js e Zod como validação/contrato; papéis de React (web, prefeitura) e React Native (app do cidadão); e alternativas (Vue/Angular/Flutter, Express/NestJS, Spring Boot, Django/FastAPI, PostgreSQL + PostGIS/MySQL). O guia também anota que a apresentação do servidor fica "vazia no slide 8"; o grupo a preencheu com API REST e Zod.
+
+### Pontos que o enunciado decide
+- Nome do Controller na Tabela 1 = "Controlador": grupo e guia seguem o item 2c.
+- Uma classe de persistência por módulo de negócio (item 4c): o grupo cumpre em todos os relatórios (Cidadão→DB Cidadão; Buraco→DB Buraco; OS, Buraco, Recurso→3 DBs). O guia também.
+- Controller e Model na Lógica de Negócios (item 4b): ambos cumprem.
+- Nenhuma divergência entre grupo e guia contraria a redação do enunciado. As diferenças são de nomes, de nível de detalhe e de forma de entrega.

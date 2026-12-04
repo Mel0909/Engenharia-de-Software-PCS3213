@@ -45,6 +45,7 @@
 | SGRB: tela | **ação do usuário + resposta do sistema** = 1 tela; passo só do sistema = função do Model |
 | SGRB: regra 4c | 1 classe de persistência (DB) por módulo de negócio → 4 DBs (Cidadão, Buraco, OS, **Recurso**) |
 | SGRB Figura 1 | cliente: 7 telas (apresentação) + 3 controladores (lógica); servidor: 4 módulos (lógica) + 4 DBs (persistência) |
+| Gabarito P3 2025 (estilo do prof.) | DS: Controle→Roteiro→Agenda; Roteiro **cria** Passeio; Passeio aloca Veículo/Motorista/Guia; 2 ALT aninhados; liberar recursos nas saídas; m1/m2/m3 listadas fora. MVC: Model = módulos-função (Cadastrador, Solicitador p/ IA, Gerador); persistência = "Armazenador de X" |
 | Usabilidade | RNF de facilidade de uso e aprendizagem: aprendizado, desempenho, baixa taxa de erros, satisfação, retenção |
 | Balanceamento | descritível → sistema; inferência → homem; **homem não é backup** |
 | 3 regras IHC | usuário no controle · não sobrecarregar memória · consistência |
@@ -65,7 +66,7 @@
 
 # PARTE 0 — PROVAS P3 ANTERIORES (2019 e 2025) — FORMATO DA PROVA DE HOJE
 
-> Fontes: `Comentarios_P3_2019.pdf` (oficial), `Engenharia de Software - P3 2025.pdf` (só o enunciado) e os módulos "P3 · Prova 2019/2025" do index.html (a solução de 2025 é **proposta do guia**, sem gabarito oficial).
+> Fontes: `Comentarios_P3_2019.pdf` (oficial), `Engenharia de Software - P3 2025.pdf` + **`Engenharia de Software - gabarito P3 2025.pdf` (gabarito oficial, "uma possível solução")** e os módulos "P3 · Prova 2019/2025" do index.html.
 
 ## O que as P3 cobram (padrão)
 | Prova | Questões | Pesos |
@@ -89,16 +90,26 @@
 7. Tabela de classes: nome + responsabilidade ("Representa os …" para entidades; "Classe de controle que …").
 8. **Anotar hipóteses** (inconsistências do enunciado, interface omitida, etc.). Preencher "Inclusões" (mesmo que "não há").
 
+9. **Estilo do gabarito 2025:** o :Controle conversa com o ator e **delega à entidade "dona"** (Controle→Roteiro); dali a mensagem **segue as associações** do diagrama de classes (Roteiro→Agenda; Roteiro **cria** Passeio; Passeio→Veículo/Motorista/Guia). Não ponha o Controle falando com todo mundo se há uma cadeia natural.
+10. Respostas tracejadas com resultado ("idVeiculo/não existe", "lista de datas disponíveis"). Mensagens ao ator como **"apresentar m1/m2/m3"** e listar fora do diagrama o texto de cada mX.
+11. Extensões que encerram depois de algo já feito → **desfazer** (ex.: "liberar recursos") dentro do fragmento; pode usar quadro de referência (diagrama nomeado) para a sub-rotina repetida.
+12. Extensões com passo inconsistente → posicione onde faz sentido e **anote a hipótese** (gabarito 2025 tratou "passo 4" depois da alocação do passo 7).
 
-> **Convenção oficial da disciplina (apostila, seção 5):** o DS **começa no objeto de Controle**, que recebe a solicitação do ator através da Interface de Usuário, junto com os dados. Ator e Interface são **opcionais**; o diálogo Interface↔ator **não é apresentado** no diagrama. Quando o Controle precisa falar com o ator, a mensagem vai para a Interface. Na solução proposta de 2025 o ator aparece falando com o Controlador por simplificação — se omitir a Interface, escreva isso como hipótese.
+> **Convenção oficial da disciplina (apostila, seção 5):** o DS **começa no objeto de Controle**, que recebe a solicitação do ator através da Interface de Usuário, junto com os dados. Ator e Interface são **opcionais**; o diálogo Interface↔ator **não é apresentado** no diagrama. Quando o Controle precisa falar com o ator, a mensagem vai para a Interface. **No gabarito oficial de 2025** a Interface foi omitida e o GP nem tem caixa: as setas do ator entram/saem pela esquerda do :Controle (criar passeio, solicitar dados, dados, apresentar m1…). Faça assim e anote a hipótese.
 
 ## RECEITA RÁPIDA — Questão de MVC + camadas
-1. **View**: uma tela por par **ação do ator + resposta do sistema** (e toda resposta exibida, inclusive mensagens de erro/extensão). Passo interno do sistema ≠ tela.
-2. **Controller**: "Controlador" (um por caso de uso).
-3. **Model**: classes de negócio (funções observáveis, acesso ao BD). **Ator externo (outro sistema) NÃO é classe** — o que entra é uma classe/módulo de **interface** com ele (ex.: "Interface IARoteiro") — anotar como hipótese.
-4. **Tabela 2**: View → Apresentação; Controller + Model → Lógica de Negócios; Persistência = **um DB por módulo de negócio com dados persistentes**.
-5. **Figura 1** (modelo do slide 8 do Ex. 6): **Cliente (Front)**: Apresentação = telas; Lógica = Controlador; Persistência = vazia. **Servidor (Backend)**: Apresentação = vazia; Lógica = Módulos; Persistência = DBs. Sistema externo fora, com seta ⇄.
-6. Cada elemento em **uma só camada**; BD sempre na persistência; entregar tabelas **e** figura.
+1. **View**: uma tela por par **ação do ator + resposta do sistema**, e toda resposta exibida (ex.: "Msg de cadastro realizado"; incluir a de erro/extensão é boa hipótese). Passo interno do sistema ≠ tela.
+2. **Controller**: um por caso de uso — nome genérico ("Controller 1" no gabarito 2025; "Controlador" no Ex. 6).
+3. **Model** — dois estilos aceitos, **declare qual usa**:
+   - **Estilo do gabarito 2025 (professor):** módulos **com nome de função** do caso de uso — "Cadastrador de roteiro", "Solicitador de roteiro para IA", "Gerador de roteiro".
+   - **Estilo do Ex. 6 / roteiro da aula 17:** classes de negócio do domínio (Cidadão, Buraco, OrdemServiço, Recurso) com suas funções.
+   - **Ator externo (outro sistema) NÃO é classe**: o que entra é um módulo que fala com ele ("Solicitador de roteiro para IA"; na figura, "Interface Comm. IARoteiro").
+4. **Tabela 2**: View → Apresentação; Model (+ Controller) → Lógica de Negócios; Persistência = **"Armazenador de X"/"DB X" para cada módulo que guarda dados** (módulo que só repassa — ex. Solicitador — não tem).
+5. **Figura** (cliente/servidor, 3 camadas cada, ligados por barramento/rede):
+   - **Gabarito 2025:** Cliente = telas | Controlador + Gerador de Roteiro | Armazenador de Roteiros; Servidor = (vazia) | Cadastrador + Solicitador | Armazenador cadastrador + Interface Comm. IARoteiro.
+   - **Slide 8 do Ex. 6:** Cliente = telas | controladores | (vazia); Servidor = (vazia) | módulos de negócio | DBs.
+   - Qualquer dos dois, com justificativa. Sistema externo fora do SCT, com seta.
+6. Cada elemento em **uma só camada**; armazenador/BD sempre na persistência; entregar **tabelas e figura**.
 
 ---
 
@@ -173,70 +184,87 @@ Comentários: **Sistema nunca é classe dele mesmo**; vários não consideraram 
 
 ---
 
-## P3 2025 — Sistema City Tour (SCT) — enunciado oficial + solução proposta pelo guia
+## P3 2025 — Sistema City Tour (SCT) — GABARITO OFICIAL ("Uma Possível Solução")
+> Fonte: `Engenharia de Software - gabarito P3 2025.pdf`. É "uma possível solução" (não gabarito único). Nem o enunciado nem o gabarito dão valor à Q2 (guia assume 5).
 
 ### Enunciado (resumo fiel)
-Agência de turismo; **roteiros** de diversos tipos (tema, duração, pontos turísticos). Cada roteiro tem **pontos turísticos** (identificação, localização, fotos, descrição sucinta, duração da visita) e **pontos de encontro** (hotéis, endereços de fácil acesso; início/fim em horários pré-estabelecidos); pontos podem fazer parte de diversos roteiros. **Especialistas em turismo** analisam mercado e mantêm roteiros (cadastro, alteração, exclusão). **Gerentes de passeios** mantêm passeios previstos/em andamento e resolvem problemas; criam passeio a partir de roteiro existente, com data e horário, alocando **um veículo** (van, automóvel, ônibus…), **um motorista e um guia**. Número máximo de participantes depende do tipo de veículo. Após alocação, passeio liberado para reservas. **Cliente** reserva pelo site (cadastrado com CPF, RG, nome, telefone, email); escolhe roteiro (lista) e passeio (data/horário); SCT apresenta valor por pessoa, pede nome e CPF dos participantes, valor total; após confirmação pede dados do cartão e contata a **instituição financeira**; com autorização, confirma reserva e envia comprovante. Desistência até 48 h antes (devolução). Passeio cancelado se, 48 h antes, não tiver número mínimo de reservas. No passeio, veículo passa nos pontos de encontro; **guia confirma chegada** pelo equipamento móvel; no fim registra os que ficam em cada ponto; guia registra incidentes, atrasos, acidentes etc. **Gerente da agência** acessa andamento e estatísticas.
+Agência de turismo; **roteiros** de diversos tipos (tema, duração, pontos turísticos). Cada roteiro tem **pontos turísticos** (identificação, localização, fotos, descrição sucinta, duração da visita) e **pontos de encontro** (hotéis, endereços de fácil acesso; início/fim em horários pré-estabelecidos); pontos podem estar em diversos roteiros. **Especialistas em turismo** analisam mercado e mantêm roteiros (cadastro, alteração, exclusão). **Gerentes de passeios** mantêm passeios e resolvem problemas; criam passeio a partir de roteiro existente com data e horário, alocando **um veículo** (van, automóvel, ônibus…), **um motorista e um guia**. Nº máximo de participantes depende do tipo de veículo. Após alocação, passeio liberado para reservas. **Cliente** reserva pelo site (cadastrado com CPF, RG, nome, telefone, email); escolhe roteiro e passeio (data/horário); SCT apresenta valor por pessoa, pede nome e CPF dos participantes, valor total; após confirmação pede cartão e contata a **instituição financeira**; com autorização confirma reserva e envia comprovante. Desistência até 48 h antes (devolução). Passeio cancelado se, 48 h antes, não tiver nº mínimo de reservas. No passeio, **guia confirma chegada** nos pontos de encontro pelo equipamento móvel; no fim registra os que ficam; registra incidentes, atrasos, acidentes etc. **Gerente da agência** acessa andamento e estatísticas.
+Casos de uso: 1 **Cadastrar roteiro** (sistema externo **IARoteiro** analisa coerência e gera itinerário otimizado por distância) · 2 **Criar passeio** · 3 Reservar vagas · 4 Registrar chegada · 5 Registrar saída · 6 Finalizar passeio.
 
-Casos de uso: 1 **Cadastrar roteiro** (especialista seleciona pontos; sistema pede ao sistema externo **IARoteiro** (IA) que analise coerência e gere itinerário otimizado por distância) · 2 **Criar passeio** · 3 Reservar vagas no passeio · 4 Registrar chegada no passeio · 5 Registrar saída do passeio · 6 Finalizar passeio.
+### Q1 (5 pt) — "Criar passeio"
+Ator: Gerente de passeios (GP) · Pré: GP autenticado · 1 GP solicita criação. 2 Sistema solicita identificação do roteiro, tipos de veículo, motorista e guia. 3 GP fornece. 4 Sistema acessa a **agenda do roteiro** e apresenta a partir da primeira data com vaga (suposto que sempre há par data/horário). 5 GP seleciona data e horário. 6 Sistema **atualiza a agenda** e **cria um passeio**. 7 Sistema busca **um recurso de cada tipo**, reserva-os e apresenta. 8 Pede confirmação. 9 GP confirma. 10 Apresenta o passeio criado. Pós: passeio criado e recursos atualizados. **Extensões:** 1. tipos sem recurso disponível (**passo 4** [sic]) → apresenta tipos não disponíveis e encerra; 2. GP não confirma (passo 8) → encerra. Inclusões: (preencher).
+**Diagrama de classes parcial dado:** Roteiro 1 —tem— 1 Agenda · Roteiro 1 —tem— 1..n Passeio · Passeio 1 —tem— 0..1 Veículo / 0..1 Guia / 0..1 Motorista · Roteiro 1..n —tem— 1..n Ponto encontro · Roteiro 1..n —tem— 1..n Ponto turístico.
 
-### Q1 — "Criar passeio" (descrição dada)
-Ator: Gerente de passeios (GP) · Pré: GP autenticado · 1 GP solicita criação. 2 Sistema solicita identificação do roteiro, tipos de veículo, motorista e guia. 3 GP fornece. 4 Sistema acessa a **agenda do roteiro** e apresenta a partir da primeira data com vaga (suposto que sempre existe algum par data/horário). 5 GP seleciona data e horário. 6 Sistema **atualiza a agenda** e **cria um passeio**. 7 Sistema busca **um recurso de cada tipo**, reserva-os e apresenta ao GP. 8 Sistema pede confirmação. 9 GP confirma. 10 Sistema apresenta o passeio criado. Pós: passeio criado e recursos atualizados. **Extensões:** 1. alguns tipos de recurso sem recurso disponível (**passo 4** [sic]) → apresenta os tipos não disponíveis e encerra; 2. GP não confirma e cancela (passo 8) → encerra. Inclusões: (preencher).
-
-**Diagrama de classes parcial dado:** Roteiro 1 —tem— 1 Agenda · Roteiro 1 —tem— 1..n Passeio · Passeio —tem— 0..1 Veículo · Passeio —tem— 0..1 Guia · Passeio —tem— 0..1 Motorista · Roteiro 1..n —tem— 1..n Ponto encontro · Roteiro 1..n —tem— 1..n Ponto turístico.
-
-**Tabela 1 proposta (1,5):**
+**Q1.3 Tabela 1 (1,5) — GABARITO:** lista só **Roteiro, Agenda, Passeio, Veículo, Guia, Motorista** (coluna de responsabilidade em branco no gabarito; o :Controle aparece no DS mas não na tabela — incluí-lo não deve custar ponto). Responsabilidades (escritas pelo guia a partir das mensagens):
 | Nome | Responsabilidade |
 |---|---|
-| Controlador (Criar passeio) | Classe de controle: recebe os pedidos do GP e coordena as demais na ordem do caso de uso |
-| Roteiro | Representa os roteiros; identifica o roteiro escolhido e dá acesso à sua agenda |
-| Agenda | Guarda os pares (data, horário) do roteiro: informa os disponíveis e registra o escolhido |
-| Passeio | Representa um passeio de um roteiro numa data/horário, com os recursos alocados |
-| Veículo | Representa os veículos; busca um disponível do tipo pedido e o reserva |
-| Motorista | Representa os motoristas; busca um disponível e o reserva |
-| Guia | Representa os guias; busca um disponível e o reserva |
-**Não participam:** Ponto turístico, Ponto de encontro (caso de uso usa o roteiro pronto), Sistema, IARoteiro. GP é ator (linha de vida do ator), não classe da tabela. Interface pode entrar se representada.
+| Roteiro | Busca as datas disponíveis na sua agenda, ocupa a data escolhida, **cria o passeio** e pede a alocação (ou liberação) dos recursos |
+| Agenda | Guarda as datas e horários do roteiro: devolve a lista de datas disponíveis e ocupa a data escolhida |
+| Passeio | Representa o passeio criado; **aloca** veículo, motorista e guia e, se preciso, **libera** os recursos |
+| Veículo | Aloca um veículo disponível do tipo pedido e devolve o id (ou "não existe"); libera quando pedido |
+| Motorista | Aloca um motorista disponível e devolve o id (ou "não existe"); libera quando pedido |
+| Guia | Aloca um guia disponível e devolve o id (ou "não existe"); libera quando pedido |
+| (:Controle) | (opcional) classe de controle: recebe o pedido do GP, conversa com ele e delega ao Roteiro |
+Não participam: Ponto turístico, Ponto de encontro (caso de uso usa o roteiro pronto), "Sistema", IARoteiro.
 
-**Diagrama de sequência proposto (3,5)** — linhas: GP (ator), :Controlador «controller», :Roteiro, :Agenda, :Passeio, :Veículo, :Motorista, :Guia
-1. GP→Ctrl criarPasseio() · 2. Ctrl→GP pedir roteiro e tipos de recurso · 3. GP→Ctrl informarDados(idRoteiro, tipos) · 4. Ctrl→Roteiro buscarDatasLivres(); Roteiro→Agenda consultarAgenda() → (data, horário) com vaga → datas livres · 5. Ctrl→GP datas a partir da 1ª com vaga · 6. GP→Ctrl selecionar(data, horário) · 7. Ctrl→Agenda atualizarAgenda(data, horário) · 8. Ctrl→Passeio «create» criar(roteiro, data, horário) · 9. Ctrl→Veículo buscarDisponível(tipo) → veículo | nenhum · 10. Ctrl→Motorista buscarDisponível() · 11. Ctrl→Guia buscarDisponível() · **opt [algum tipo sem recurso disponível]** (extensão 1): 12. Ctrl→GP tipos sem recurso · fim · 13. reservar(passeio) para Veículo, Motorista, Guia · 14. Ctrl→Passeio alocar(veículo, motorista, guia) · 15. Ctrl→GP recursos reservados, confirma? · **alt [GP confirma]**: 16 confirmar() → 17 passeio criado · **[GP cancela]** (extensão 2): 18 cancelar() → fim do caso de uso.
-**Hipóteses a anotar:** (1) extensão 1 diz "passo 4" mas os recursos só são buscados no passo 7 → fragmento depois das buscas; (2) passeio já criado no passo 6 — nas extensões teria de ser desfeito (descrição não pede; diagrama só encerra); (3) interface do GP omitida; ator fala direto com o controlador.
+**Q1.4 Diagrama de sequência (3,5) — GABARITO (transcrito da Figura 1 "uma versão")**
+Linhas de vida (esq.→dir.): **:Controle, Roteiro, Agenda, [Passeio — criado no meio], Veículo, Motorista, Guia**. O **GP não tem caixa** — só as setas entrando/saindo pela esquerda do :Controle. Respostas tracejadas.
+1. (GP) → :Controle: **criar passeio**
+2. :Controle → (GP): **solicitar dados** · (GP) → :Controle: **dados** (tracejada)
+3. :Controle → Roteiro: **buscar data disponível** → Roteiro → Agenda: **buscar data disponível** → Agenda ⇢ Roteiro: **lista de datas disponíveis** → Roteiro ⇢ :Controle: **lista de datas disponíveis**
+4. :Controle → (GP): **solicitar seleção** · (GP) ⇢ :Controle: **data selecionada**
+5. :Controle → Roteiro: **criar passeio** → Roteiro → Agenda: **ocupar data** (retorno sem rótulo)
+6. Roteiro → **Passeio: criar** (seta tracejada até a caixa Passeio, que nasce nessa altura = criação de objeto)
+7. Roteiro → Passeio: **alocar recursos** → Passeio → Veículo: **alocar veículo** ⇢ **idVeiculo/não existe** → Passeio → Motorista: **alocar motorista** ⇢ **idMotorista/não existe** → Passeio → Guia: **alocar guia** ⇢ **idGuia/não existe** → Passeio ⇢ Roteiro (retorno sem rótulo)
+8. **ALT externo** — operando **[tem recursos]**: Roteiro ⇢ :Controle **passeio criado** → :Controle → (GP) **pedir confirmação** → (GP) ⇢ :Controle **resposta**
+   - **ALT interno** — **[confirma]**: :Controle → (GP) **apresentar m1**
+   - **[não confirma]**: :Controle → Roteiro **não confirma** → Roteiro → Passeio **liberar recursos** → quadro **"Liberar recursos"** (cobre Passeio..Guia — referência/diagrama nomeado) → :Controle → (GP) **apresentar m2**
+   - operando **[faltam recursos]** (extensão 1): Roteiro → Passeio **liberar recursos** → quadro **"Liberar recursos"** → Roteiro ⇢ :Controle **passeio sem recursos** → :Controle → (GP) **apresentar m3**
+**Mensagens do sistema (listadas FORA do diagrama):** **m1**: passeio criado com sucesso · **m2**: criação do passeio cancelado pelo ator · **m3**: não existem recursos de tipos solicitados.
 
-Rubrica do guia: 1.3 — controle (0,4), Roteiro/Agenda/Passeio (0,4), Veículo/Motorista/Guia (0,3), responsabilidades sem pontos/Sistema (0,4). 1.4 — ator só fala com controlador (0,5); consulta agenda e datas (0,5); atualiza agenda e cria Passeio (0,5); busca e reserva de cada recurso (0,6); fragmento extensão 1 (0,5); fragmento extensão 2 (0,5); hipóteses anotadas (0,4).
+**Lições do gabarito para o DS:**
+- **Delegação em cadeia** seguindo as associações do diagrama de classes: o :Controle fala só com o ator e com o **Roteiro**; o Roteiro fala com a Agenda e **cria** o Passeio; o **Passeio aloca** os recursos (Passeio tem Veículo/Motorista/Guia). Quem tem a associação é quem manda a mensagem.
+- Quem **cria** o objeto é quem o "possui" (Roteiro 1—1..n Passeio).
+- Extensões viram **ALT aninhados**; a falta de recursos é tratada **depois da alocação** (passo 7), não no passo 4 → anotar como hipótese.
+- Nas saídas alternativas, **liberar os recursos já alocados** (evita recursos presos), usando um quadro de referência "Liberar recursos".
+- Mensagens ao ator escritas como **"apresentar mX"** com a lista de mX à parte.
+- Retornos tracejados com o resultado ("idVeiculo/não existe").
 
 ### Q2 — "Cadastrar roteiro" (MVC + camadas)
-Atores: Especialista em turismo (ET), IARoteiro · 1 ET solicita cadastro. 2 Sistema solicita pontos turísticos e de encontro. 3 ET fornece. 4 Sistema solicita geração ao IARoteiro. 5 IARoteiro analisa, gera e devolve. 6 Sistema apresenta resultado e pede confirmação. 7 ET confirma. 8 Sistema armazena e apresenta "cadastro realizado". Extensões: dados não configuram roteiro (passo 5) → mensagem com motivos, volta ao passo 2; ET não confirma (passo 7) → volta ao passo 2.
+Atores: ET, IARoteiro · 1 ET solicita cadastro. 2 Sistema solicita pontos turísticos e de encontro. 3 ET fornece. 4 Sistema solicita geração ao IARoteiro. 5 IARoteiro analisa, gera e devolve. 6 Sistema apresenta resultado e pede confirmação. 7 ET confirma. 8 Sistema armazena e apresenta "cadastro realizado". Extensões: dados não configuram roteiro (passo 5) → mensagem com motivos, volta ao 2; ET não confirma (passo 7) → volta ao 2. (No gabarito a numeração saiu 9–16 e extensões 3–4 — erro de formatação.)
 
-**Tabela 1 MVC proposta:**
+**Q2.1 Tabela 1 MVC — GABARITO:**
 | View (IHC) | Controller | Model |
 |---|---|---|
-| Tela de Cadastro de Roteiro (seleção dos pontos) | Controlador | Roteiro |
-| Tela de Confirmação do Roteiro (resultado gerado) | | Ponto Turístico |
-| Tela de Mensagem (cadastro realizado / roteiro não gerado) | | Ponto de Encontro |
-| | | Interface IARoteiro |
-(Tela de Mensagem pode ser parte da de Confirmação; toda resposta exibida ao ET precisa de tela.) **IARoteiro é ator externo, não classe** → hipótese: módulo "Interface IARoteiro" no Model, chamado pelo controlador (a aula não trata sistemas externos no MVC — anotar).
+| Cadastro de roteiro com pontos turísticos e pontos de encontro | **Controller 1** | **Cadastrador de roteiro** |
+| Tela de roteiro final | | **Solicitador de roteiro para IA rot** (IARoteiro) |
+| Msg de cadastro realizado | | **Gerador de roteiro** |
+→ **O Model do gabarito são MÓDULOS COM NOME DE FUNÇÃO** (Cadastrador, Solicitador, Gerador), **não entidades** (Roteiro, Pontos). Controller com nome genérico ("Controller 1"). Não há tela para "roteiro não gerado" (incluí-la é boa hipótese). O IARoteiro não é classe; quem fala com ele é o Solicitador.
 
-**Tabela 2 proposta:**
+**Q2.2 Tabela 2 — GABARITO:**
 | Apresentação | Lógica de Negócios | Persistência |
 |---|---|---|
-| Tela de Cadastro de Roteiro | Controlador | DB Roteiro |
-| Tela de Confirmação do Roteiro | Módulo Roteiro | DB Ponto Turístico |
-| Tela de Mensagem | Módulo Ponto Turístico | DB Ponto de Encontro |
-| | Módulo Ponto de Encontro | |
-| | Módulo Interface IARoteiro | (sem DB: não guarda dados) |
+| Tela de cadastro roteiro | Cadastrador de Roteiros | Armazenador do cadastrador |
+| Tela de gerador de roteiro | Solicitador de roteiros | (vazio — não guarda dados) |
+| | Gerador de Roteiro | Armazenador de roteiros |
+→ Persistência com nome **"Armazenador de/do X"**, um por módulo que guarda dados. O Controller não aparece na Tabela 2 (só na figura).
 
-**Figura 1 proposta:** Cliente (Front): Apresentação = 3 telas; Lógica = Controlador; Persistência = vazia. Servidor (Backend): Apresentação = vazia; Lógica = Módulo Roteiro, Módulo Ponto Turístico, Módulo Ponto de Encontro, Módulo Interface IARoteiro ⇄ IARoteiro (externo, fora das colunas); Persistência = DB Roteiro, DB Ponto Turístico, DB Ponto de Encontro.
+**Q2.3 Figura 2 — GABARITO ("uma possível versão"):** dois blocos, **Cliente (Front)** e **Servidor (Backend)**, cada um com 3 faixas (Apresentação / Lógica de Negócios / Persistência), ligados por **barramento** (seta horizontal dupla embaixo, com setas verticais de cada lado).
+| Camada | Cliente (Front) | Servidor (Backend) |
+|---|---|---|
+| Apresentação | Tela de Cadastro de Roteiro; Tela de Gerador de Roteiro | (vazia) |
+| Lógica de Negócios | **Controlador**; **Gerador de Roteiro** | **Cadastrador de Roteiro**; **Solicitador de Roteiro** |
+| Persistência | **Armazenador de Roteiros** | **Armazenador cadastrador**; **Interface Comm. IARoteiro** |
+→ Diferente do slide 8 do Ex. 6: o gabarito põe **um módulo de negócio (Gerador) e seu armazenador no cliente**, e a **interface de comunicação com o IARoteiro na persistência do servidor**. Pôr todos os módulos no servidor (como o slide 8) é alternativa justificável — anote.
 
-Rubrica do guia: 2.1 (1,5) — tela por momento de ação/resultado (0,5), um "Controlador" (0,4), Model com Roteiro, Pontos e interface IARoteiro sem IARoteiro como classe (0,6). 2.2/2.3 (3,5) — telas na apresentação, controlador e módulos na lógica (0,8); DB por módulo com dados (0,7); nenhum elemento em duas camadas (0,5); Figura 1 cliente/servidor (0,9); comunicação com IARoteiro fora do SCT (0,6).
+### Armadilhas (2025, com o gabarito)
+Extensão 1 no passo errado (gabarito trata após alocação — anotar) · "Inclusões: (preencher)" — preencher ("não há") · "Sistema" como linha de vida · ator falando com entidades · classes que não participam (pontos) · IARoteiro como classe do SCT · passo interno virando tela · elemento em duas camadas · entregar só tabelas sem figura · **esquecer de liberar recursos nas saídas alternativas** · achar que é o :Controle que cria o Passeio (no gabarito é o **Roteiro**).
 
-### Armadilhas (2025)
-Extensão no passo errado (anotar) · "Inclusões: (preencher)" — preencher, nem que seja "não há" · "Sistema" como linha de vida · sem controlador · classes que não participam (pontos) · IARoteiro como classe do SCT · passo interno virando tela ("solicita geração ao IARoteiro" é função) · elemento em duas camadas (BD sempre persistência) · entregar só tabela sem Figura 1.
-
-### Treinos (gabarito)
-Participa de Criar passeio? Controlador S · Agenda S (passos 4 e 6) · Ponto turístico N · Passeio S · Sistema N · Veículo S · GP S como ator (não na Tabela 1) · Ponto de encontro N · Guia S · IARoteiro N (é de Cadastrar roteiro).
-View/Controller/Model? Tela de Cadastro de Roteiro V · Controlador C · Roteiro M · IARoteiro **nenhum** (externo) · Interface IARoteiro M (hipótese) · Tela que mostra roteiro gerado e pede confirmação V · Ponto de Encontro M · "Sistema solicita geração ao IARoteiro" **nenhum** (passo interno → função) · Mensagem "roteiro não gerado" V.
+### Rubrica de autocorreção (guia, a partir do gabarito)
+1.3: Roteiro/Agenda/Passeio (0,5); Veículo/Motorista/Guia (0,4); responsabilidades (0,4); sem pontos/"Sistema" (0,2). 1.4: ator só fala com :Controle (0,4); Roteiro consulta Agenda e datas chegam ao GP (0,5); ocupa data e cria Passeio (0,5); alocação dos 3 recursos com id/"não existe" (0,6); fragmento faltam recursos + liberar + m3 (0,5); fragmento não confirma + liberar + m2 (0,5); confirma + m1 e hipótese da ext. 1 (0,5). 2.1: telas do ET (0,5); um Controller (0,4); Model com módulos de função sem IARoteiro como classe (0,6). 2.2/2.3: telas na apresentação, cadastrador/solicitador/gerador na lógica (0,8); armazenadores para módulos com dados (0,7); figura cliente/servidor com 3 camadas ligados (0,9); comunicação com IARoteiro representada (0,6).
 
 ### Quiz certo/errado (2025)
-IARoteiro é classe do Model → **E** · GP envia mensagens direto a Agenda e Passeio → **E** · extensão 1 cita passo 4 mas faz sentido no 7 → **C** · Controller e Model na lógica de negócios → **C** · pontos turísticos participam do DS de Criar passeio → **E** · cada passo gera uma tela → **E** · as duas extensões aparecem como fragmentos → **C** · BD pode ficar na lógica junto do módulo → **E** · "Inclusões: (preencher)" pode ficar em branco → **E**.
+IARoteiro é classe do Model → **E** · extensão 1 cita passo 4 mas faz sentido no 7 → **C** · Controller e Model na lógica de negócios → **C** (no gabarito o Controlador fica na lógica do cliente) · as duas extensões aparecem como fragmentos → **C** (dois ALT aninhados) · no gabarito é o :Controle que cria o Passeio → **E** (é o Roteiro) · GP envia mensagens direto a Agenda e Passeio → **E** · pontos turísticos participam do DS → **E** · cada passo gera uma tela → **E** · BD pode ficar na lógica junto do módulo → **E** · "Inclusões" pode ficar em branco → **E**.
 
 ---
 
